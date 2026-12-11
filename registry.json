@@ -1,0 +1,1161 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "befship-ui",
+  "homepage": "https://github.com/befship/ui",
+  "items": [
+    {
+      "name": "utils",
+      "type": "registry:lib",
+      "title": "Utils",
+      "description": "cn() helper — clsx + tailwind-merge",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "src/lib/utils.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "colors",
+      "type": "registry:lib",
+      "title": "Colors",
+      "description": "System palettes + product Brand / Functional / Neutral tokens",
+      "files": [
+        {
+          "path": "src/tokens/colors.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "styles",
+      "type": "registry:theme",
+      "title": "Styles",
+      "description": "Ant Design kit CSS variables and Tailwind theme (import into your app CSS)",
+      "files": [
+        {
+          "path": "src/styles.css",
+          "type": "registry:file",
+          "target": "~/src/styles/befship-ui.css"
+        }
+      ]
+    },
+    {
+      "name": "alert",
+      "type": "registry:ui",
+      "title": "Alert",
+      "description": "Static feedback banner — types, description, closable, icon",
+      "files": [
+        {
+          "path": "src/components/ui/alert.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "befship/ui/icon",
+        "befship/ui/utils"
+      ]
+    },
+    {
+      "name": "anchor",
+      "type": "registry:ui",
+      "title": "Anchor",
+      "description": "In-page scroll links — affix, offset, highlight",
+      "files": [
+        {
+          "path": "src/components/ui/anchor.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "befship/ui/utils"
+      ]
+    },
+    {
+      "name": "autocomplete",
+      "type": "registry:ui",
+      "title": "Autocomplete",
+      "description": "Input suggestions — options, filter, customize input",
+      "files": [
+        {
+          "path": "src/components/ui/autocomplete.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@radix-ui/react-popover",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "befship/ui/utils"
+      ]
+    },
+    {
+      "name": "avatar",
+      "type": "registry:ui",
+      "title": "Avatar",
+      "description": "Image / icon / letter — sizes, shapes, Avatar.Group",
+      "files": [
+        {
+          "path": "src/components/ui/avatar.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "befship/ui/icon",
+        "befship/ui/utils"
+      ]
+    },
+    {
+      "name": "badge",
+      "type": "registry:ui",
+      "title": "Badge",
+      "description": "Count / status / dot / ribbon — overflow, showZero, colors",
+      "files": [
+        {
+          "path": "src/components/ui/badge.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "befship/ui/utils"
+      ]
+    },
+    {
+      "name": "breadcrumb",
+      "type": "registry:ui",
+      "title": "Breadcrumb",
+      "description": "Hierarchy location trail with separator, icon, dropdown",
+      "files": [
+        {
+          "path": "src/components/ui/breadcrumb.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "befship/ui/icon",
+        "befship/ui/utils"
+      ]
+    },
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "description": "Trigger an operation — primary / default / dashed / text / link, danger, ghost, loading",
+      "files": [
+        {
+          "path": "src/components/ui/button.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@radix-ui/react-slot",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "befship/ui/icon",
+        "befship/ui/utils"
+      ]
+    },
+    {
+      "name": "calendar",
+      "type": "registry:ui",
+      "title": "Calendar",
+      "description": "Date data container — month / year, fullscreen, cell render",
+      "files": [
+        {
+          "path": "src/components/ui/calendar.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "befship/ui/icon",
+        "befship/ui/utils"
+      ]
+    },
+    {
+      "name": "card",
+      "type": "registry:ui",
+      "title": "Card",
+      "description": "Content container — title, cover, actions, Meta, tabs, loading",
+      "files": [
+        {
+          "path": "src/components/ui/card.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "befship/ui/utils"
+      ]
+    },
+    {
+      "name": "carousel",
+      "type": "registry:ui",
+      "title": "Carousel",
+      "description": "Sliding content — autoplay, fade, dot positions",
+      "files": [
+        {
+          "path": "src/components/ui/carousel.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "befship/ui/utils"
+      ]
+    },
+    {
+      "name": "cascader",
+      "type": "registry:ui",
+      "title": "Cascader",
+      "description": "Cascade selection — expand trigger, changeOnSelect, sizes",
+      "files": [
+        {
+          "path": "src/components/ui/cascader.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@radix-ui/react-popover",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "befship/ui/icon",
+        "befship/ui/utils"
+      ]
+    },
+    {
+      "name": "checkbox",
+      "type": "registry:ui",
+      "title": "Checkbox",
+      "description": "Multi-select boolean — checked, indeterminate, group layout",
+      "files": [
+        {
+          "path": "src/components/ui/checkbox.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "befship/ui/icon",
+        "befship/ui/utils"
+      ]
+    },
+    {
+      "name": "collapse",
+      "type": "registry:ui",
+      "title": "Collapse",
+      "description": "Expandable panels — accordion, ghost, expand icon, extra",
+      "files": [
+        {
+          "path": "src/components/ui/collapse.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "befship/ui/icon",
+        "befship/ui/utils"
+      ]
+    },
+    {
+      "name": "comment",
+      "type": "registry:ui",
+      "title": "Comment",
+      "description": "Feedback discussion — author, avatar, actions, nested",
+      "files": [
+        {
+          "path": "src/components/ui/comment.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "befship/ui/utils"
+      ]
+    },
+    {
+      "name": "datepicker",
+      "type": "registry:ui",
+      "title": "Datepicker",
+      "description": "Date / range / month / year — sizes, showTime, format",
+      "files": [
+        {
+          "path": "src/components/ui/datepicker.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@radix-ui/react-popover",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "befship/ui/icon",
+        "befship/ui/utils"
+      ]
+    },
+    {
+      "name": "descriptions",
+      "type": "registry:ui",
+      "title": "Descriptions",
+      "description": "Read-only field groups — bordered, layout, sizes, span",
+      "files": [
+        {
+          "path": "src/components/ui/descriptions.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "befship/ui/utils"
+      ]
+    },
+    {
+      "name": "divider",
+      "type": "registry:ui",
+      "title": "Divider",
+      "description": "Horizontal / vertical rules with optional title, dashed, orientation",
+      "files": [
+        {
+          "path": "src/components/ui/divider.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "befship/ui/utils"
+      ]
+    },
+    {
+      "name": "drawer",
+      "type": "registry:ui",
+      "title": "Drawer",
+      "description": "Edge panel — placements, extra, footer",
+      "files": [
+        {
+          "path": "src/components/ui/drawer.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "befship/ui/icon",
+        "befship/ui/utils"
+      ]
+    },
+    {
+      "name": "dropdown",
+      "type": "registry:ui",
+      "title": "Dropdown",
+      "description": "Trigger overlay menu — placement, arrow, click/hover",
+      "files": [
+        {
+          "path": "src/components/ui/dropdown.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@radix-ui/react-dropdown-menu",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "befship/ui/icon",
+        "befship/ui/utils"
+      ]
+    },
+    {
+      "name": "empty",
+      "type": "registry:ui",
+      "title": "Empty",
+      "description": "Empty state placeholder — image presets, description, extra",
+      "files": [
+        {
+          "path": "src/components/ui/empty.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "befship/ui/utils"
+      ]
+    },
+    {
+      "name": "form",
+      "type": "registry:ui",
+      "title": "Form",
+      "description": "Data collection — layout, rules, validateStatus, useForm",
+      "files": [
+        {
+          "path": "src/components/ui/form.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "befship/ui/icon",
+        "befship/ui/utils"
+      ]
+    },
+    {
+      "name": "grid",
+      "type": "registry:ui",
+      "title": "Grid",
+      "description": "24-column flex Row / Col with gutter, offset, responsive spans",
+      "files": [
+        {
+          "path": "src/components/ui/grid.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "befship/ui/utils"
+      ]
+    },
+    {
+      "name": "icon",
+      "type": "registry:ui",
+      "title": "Icon",
+      "description": "System icons from kit paths — outlined / filled / twoTone (786 glyphs)",
+      "files": [
+        {
+          "path": "src/components/ui/icon.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/icons/registry.json",
+          "type": "registry:file",
+          "target": "~/src/icons/registry.json"
+        },
+        {
+          "path": "src/icons/names.json",
+          "type": "registry:file",
+          "target": "~/src/icons/names.json"
+        }
+      ],
+      "registryDependencies": [
+        "befship/ui/utils"
+      ],
+      "dependencies": [
+        "class-variance-authority"
+      ]
+    },
+    {
+      "name": "image",
+      "type": "registry:ui",
+      "title": "Image",
+      "description": "Previewable image — placeholder, fallback, PreviewGroup",
+      "files": [
+        {
+          "path": "src/components/ui/image.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "befship/ui/icon",
+        "befship/ui/utils"
+      ]
+    },
+    {
+      "name": "input-number",
+      "type": "registry:ui",
+      "title": "InputNumber",
+      "description": "Numeric input — step, min/max, formatter, addon",
+      "files": [
+        {
+          "path": "src/components/ui/input-number.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "befship/ui/icon",
+        "befship/ui/utils"
+      ]
+    },
+    {
+      "name": "input",
+      "type": "registry:ui",
+      "title": "Input",
+      "description": "Text field — sizes, affix, addon, Search / Password / TextArea",
+      "files": [
+        {
+          "path": "src/components/ui/input.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "befship/ui/icon",
+        "befship/ui/utils"
+      ]
+    },
+    {
+      "name": "layout",
+      "type": "registry:ui",
+      "title": "Layout",
+      "description": "Page shell — Layout / Header / Sider / Content / Footer",
+      "files": [
+        {
+          "path": "src/components/ui/layout.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "befship/ui/icon",
+        "befship/ui/utils"
+      ]
+    },
+    {
+      "name": "list",
+      "type": "registry:ui",
+      "title": "List",
+      "description": "Related content list — sizes, Meta, loadMore, grid",
+      "files": [
+        {
+          "path": "src/components/ui/list.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "befship/ui/utils"
+      ]
+    },
+    {
+      "name": "menu",
+      "type": "registry:ui",
+      "title": "Menu",
+      "description": "Inline / vertical / horizontal navigation with themes",
+      "files": [
+        {
+          "path": "src/components/ui/menu.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "befship/ui/icon",
+        "befship/ui/utils"
+      ]
+    },
+    {
+      "name": "message",
+      "type": "registry:ui",
+      "title": "Message",
+      "description": "Global light feedback — success/error/info/warning/loading",
+      "files": [
+        {
+          "path": "src/components/ui/message.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "befship/ui/icon",
+        "befship/ui/utils"
+      ]
+    },
+    {
+      "name": "modal",
+      "type": "registry:ui",
+      "title": "Modal",
+      "description": "Dialog overlay — confirm helpers, footer, async OK",
+      "files": [
+        {
+          "path": "src/components/ui/modal.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "befship/ui/button",
+        "befship/ui/icon",
+        "befship/ui/utils"
+      ]
+    },
+    {
+      "name": "notification",
+      "type": "registry:ui",
+      "title": "Notification",
+      "description": "Corner notification — placements, duration, icons",
+      "files": [
+        {
+          "path": "src/components/ui/notification.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "befship/ui/icon",
+        "befship/ui/utils"
+      ]
+    },
+    {
+      "name": "page-header",
+      "type": "registry:ui",
+      "title": "PageHeader",
+      "description": "Page title bar with back, breadcrumb, extra, content",
+      "files": [
+        {
+          "path": "src/components/ui/page-header.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "befship/ui/icon",
+        "befship/ui/utils"
+      ]
+    },
+    {
+      "name": "pagination",
+      "type": "registry:ui",
+      "title": "Pagination",
+      "description": "Page navigation — size, total, changer, jumper, simple",
+      "files": [
+        {
+          "path": "src/components/ui/pagination.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "befship/ui/icon",
+        "befship/ui/utils"
+      ]
+    },
+    {
+      "name": "popconfirm",
+      "type": "registry:ui",
+      "title": "Popconfirm",
+      "description": "Lightweight confirm popover — placements, OK/Cancel",
+      "files": [
+        {
+          "path": "src/components/ui/popconfirm.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@radix-ui/react-popover",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "befship/ui/button",
+        "befship/ui/icon",
+        "befship/ui/popover",
+        "befship/ui/utils"
+      ]
+    },
+    {
+      "name": "popover",
+      "type": "registry:ui",
+      "title": "Popover",
+      "description": "Rich floating card — title, content, click/hover/focus",
+      "files": [
+        {
+          "path": "src/components/ui/popover.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@radix-ui/react-popover",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "befship/ui/utils"
+      ]
+    },
+    {
+      "name": "progress",
+      "type": "registry:ui",
+      "title": "Progress",
+      "description": "Operation progress — line / circle / dashboard, status",
+      "files": [
+        {
+          "path": "src/components/ui/progress.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "befship/ui/icon",
+        "befship/ui/utils"
+      ]
+    },
+    {
+      "name": "radio",
+      "type": "registry:ui",
+      "title": "Radio",
+      "description": "Single-select — group layout, button / solid styles",
+      "files": [
+        {
+          "path": "src/components/ui/radio.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "befship/ui/utils"
+      ]
+    },
+    {
+      "name": "rate",
+      "type": "registry:ui",
+      "title": "Rate",
+      "description": "Star rating — count 3–5, half star, clear, custom character",
+      "files": [
+        {
+          "path": "src/components/ui/rate.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "befship/ui/icon",
+        "befship/ui/utils"
+      ]
+    },
+    {
+      "name": "result",
+      "type": "registry:ui",
+      "title": "Result",
+      "description": "Operation result page — status, subTitle, extra",
+      "files": [
+        {
+          "path": "src/components/ui/result.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "befship/ui/icon",
+        "befship/ui/utils"
+      ]
+    },
+    {
+      "name": "segmented",
+      "type": "registry:ui",
+      "title": "Segmented",
+      "description": "Single-option control — sizes, block, icons, disabled",
+      "files": [
+        {
+          "path": "src/components/ui/segmented.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "befship/ui/utils"
+      ]
+    },
+    {
+      "name": "select",
+      "type": "registry:ui",
+      "title": "Select",
+      "description": "Dropdown select — search, multiple, tags, option groups, sizes",
+      "files": [
+        {
+          "path": "src/components/ui/select.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@radix-ui/react-popover",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "befship/ui/icon",
+        "befship/ui/utils"
+      ]
+    },
+    {
+      "name": "skeleton",
+      "type": "registry:ui",
+      "title": "Skeleton",
+      "description": "Loading placeholder — avatar, paragraph, Button/Input/Image, active",
+      "files": [
+        {
+          "path": "src/components/ui/skeleton.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "befship/ui/utils"
+      ]
+    },
+    {
+      "name": "slider",
+      "type": "registry:ui",
+      "title": "Slider",
+      "description": "Range value — dual thumb, marks, tooltip, vertical, icons",
+      "files": [
+        {
+          "path": "src/components/ui/slider.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@radix-ui/react-slider",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "befship/ui/utils"
+      ]
+    },
+    {
+      "name": "space",
+      "type": "registry:ui",
+      "title": "Space",
+      "description": "Unified spacing between children — size presets, direction, align",
+      "files": [
+        {
+          "path": "src/components/ui/space.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "befship/ui/utils"
+      ]
+    },
+    {
+      "name": "statistic",
+      "type": "registry:ui",
+      "title": "Statistic",
+      "description": "Highlight numbers — prefix/suffix, precision, Countdown, trend",
+      "files": [
+        {
+          "path": "src/components/ui/statistic.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "befship/ui/icon",
+        "befship/ui/utils"
+      ]
+    },
+    {
+      "name": "switch",
+      "type": "registry:ui",
+      "title": "Switch",
+      "description": "Immediate on/off toggle — size, text/icon children, loading",
+      "files": [
+        {
+          "path": "src/components/ui/switch.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "befship/ui/icon",
+        "befship/ui/utils"
+      ]
+    },
+    {
+      "name": "table",
+      "type": "registry:ui",
+      "title": "Table",
+      "description": "Structured data grid — sizes, sort, filter, selection, expandable, pagination",
+      "files": [
+        {
+          "path": "src/components/ui/table.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "befship/ui/checkbox",
+        "befship/ui/empty",
+        "befship/ui/icon",
+        "befship/ui/pagination",
+        "befship/ui/utils"
+      ]
+    },
+    {
+      "name": "tabs",
+      "type": "registry:ui",
+      "title": "Tabs",
+      "description": "View switching — line / card / editable-card, positions",
+      "files": [
+        {
+          "path": "src/components/ui/tabs.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "befship/ui/icon",
+        "befship/ui/utils"
+      ]
+    },
+    {
+      "name": "tag",
+      "type": "registry:ui",
+      "title": "Tag",
+      "description": "Categorize / markup — colors, closable, CheckableTag",
+      "files": [
+        {
+          "path": "src/components/ui/tag.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "befship/ui/colors",
+        "befship/ui/icon",
+        "befship/ui/utils"
+      ]
+    },
+    {
+      "name": "timeline",
+      "type": "registry:ui",
+      "title": "Timeline",
+      "description": "Vertical time sequence — mode, color, pending, reverse",
+      "files": [
+        {
+          "path": "src/components/ui/timeline.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "befship/ui/icon",
+        "befship/ui/utils"
+      ]
+    },
+    {
+      "name": "timepicker",
+      "type": "registry:ui",
+      "title": "Timepicker",
+      "description": "Time / range — sizes, format columns, 12h, steps",
+      "files": [
+        {
+          "path": "src/components/ui/timepicker.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@radix-ui/react-popover",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "befship/ui/icon",
+        "befship/ui/utils"
+      ]
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:ui",
+      "title": "Tooltip",
+      "description": "Simple text tip — placements, colors, arrow",
+      "files": [
+        {
+          "path": "src/components/ui/tooltip.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "befship/ui/utils"
+      ]
+    },
+    {
+      "name": "transfer",
+      "type": "registry:ui",
+      "title": "Transfer",
+      "description": "Double-column move — search, oneWay, footer, disabled items",
+      "files": [
+        {
+          "path": "src/components/ui/transfer.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "befship/ui/button",
+        "befship/ui/checkbox",
+        "befship/ui/icon",
+        "befship/ui/input",
+        "befship/ui/utils"
+      ]
+    },
+    {
+      "name": "tree-select",
+      "type": "registry:ui",
+      "title": "TreeSelect",
+      "description": "Tree selection — treeData, multiple, checkable, async load",
+      "files": [
+        {
+          "path": "src/components/ui/tree-select.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@radix-ui/react-popover",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "befship/ui/checkbox",
+        "befship/ui/icon",
+        "befship/ui/select",
+        "befship/ui/utils"
+      ]
+    },
+    {
+      "name": "tree",
+      "type": "registry:ui",
+      "title": "Tree",
+      "description": "Hierarchical list — checkable, showLine, showIcon, directory, async load",
+      "files": [
+        {
+          "path": "src/components/ui/tree.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "befship/ui/checkbox",
+        "befship/ui/icon",
+        "befship/ui/utils"
+      ]
+    },
+    {
+      "name": "typography",
+      "type": "registry:ui",
+      "title": "Typography",
+      "description": "Title / Text / Paragraph / Link with hierarchy, copyable, ellipsis",
+      "files": [
+        {
+          "path": "src/components/ui/typography.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@radix-ui/react-slot",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "befship/ui/icon",
+        "befship/ui/utils"
+      ]
+    },
+    {
+      "name": "upload",
+      "type": "registry:ui",
+      "title": "Upload",
+      "description": "Select / drag / picture-card — fileList, progress, maxCount",
+      "files": [
+        {
+          "path": "src/components/ui/upload.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "befship/ui/button",
+        "befship/ui/icon",
+        "befship/ui/utils"
+      ]
+    }
+  ]
+}

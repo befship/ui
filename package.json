@@ -25,7 +25,10 @@
     "typecheck": "tsc -p tsconfig.app.json --noEmit",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
-    "extract:icons": "python3 .cursor/skills/antd-figma-to-shadcn/scripts/extract_icons.py icon.json --out-dir src/icons"
+    "extract:icons": "python3 .cursor/skills/antd-figma-to-shadcn/scripts/extract_icons.py icon.json --out-dir src/icons",
+    "registry:generate": "node scripts/generate-registry.mjs",
+    "registry:build": "npm run registry:generate && npx --yes shadcn@latest build ./registry.json --output ./public/r",
+    "registry:validate": "npx --yes shadcn@latest registry validate ./registry.json"
   },
   "peerDependencies": {
     "react": "^18.0.0 || ^19.0.0",
