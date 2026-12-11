@@ -1,0 +1,54 @@
+{
+  "sourcePage": "PageHeader",
+  "sourceFile": "figma/pageHeader.json",
+  "componentSetId": "76005:86767",
+  "componentSetName": "Page-Header",
+  "codePath": "src/components/ui/page-header.tsx",
+  "llmPath": "components/page-header/llm.txt",
+  "axes": {
+    "Breadcrumb": {
+      "figma": "VARIANT",
+      "options": ["true", "false"],
+      "prop": "breadcrumb"
+    },
+    "Extra": {
+      "figma": "VARIANT",
+      "options": ["true", "false"],
+      "prop": "extra"
+    },
+    "Content": {
+      "figma": "VARIANT",
+      "options": ["true", "false"],
+      "prop": "children"
+    },
+    "Tabs": {
+      "figma": "VARIANT",
+      "options": ["true", "false"],
+      "prop": "footer"
+    }
+  },
+  "relatedComponentSets": ["Components/Heading-Left", ".Page-Header(Legacy)"],
+  "relatedAxes": {
+    "Components/Heading-Left": {
+      "Back Button": { "prop": "onBack / backIcon" },
+      "Avatar": { "prop": "avatar" },
+      "Subtitle": { "prop": "subTitle" },
+      "Tag": { "prop": "tags" }
+    }
+  },
+  "tokens": {
+    "padding": "16 24",
+    "titleSize": 20,
+    "titleWeight": 500,
+    "titleLineHeight": 28,
+    "subtitleSize": 14,
+    "subtitleColor": "rgba(0,0,0,0.45)",
+    "backGap": 16,
+    "headingGap": 12
+  },
+  "textStats": {
+    "principles": 79,
+    "usage": 58
+  },
+  "variantCount": 16
+}

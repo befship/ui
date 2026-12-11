@@ -1,0 +1,38 @@
+{
+  "sourcePage": "Icon",
+  "sourceFile": "icon.json",
+  "componentSetId": null,
+  "codePath": "src/components/ui/icon.tsx",
+  "registryPath": "src/icons/registry.json",
+  "llmPath": "components/icon/llm.txt",
+  "themes": {
+    "outlined": 419,
+    "filled": 217,
+    "twoTone": 150
+  },
+  "axes": {
+    "theme": {
+      "figma": "sheet frames Outlined / Filled / Two Tone",
+      "prop": "theme"
+    },
+    "name": {
+      "figma": "COMPONENT.name",
+      "prop": "name",
+      "format": "kebab-case"
+    }
+  },
+  "tokens": {
+    "designCanvas": "1024x1024",
+    "contourStroke": "72px",
+    "demoColors": {
+      "black": "#000000",
+      "white": "#FFFFFF",
+      "blue6": "#1890FF"
+    }
+  },
+  "textStats": {
+    "principles": 62,
+    "usage": 0,
+    "note": "Icon page uses Principles + theme sheets instead of Usage/Components titles"
+  }
+}

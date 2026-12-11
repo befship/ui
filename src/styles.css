@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+/*
+  Ant Design Open Source kit tokens (from button.json Components matrix).
+  Visual: Ant Design · API shape: shadcn-like
+*/
+@theme inline {
+  --color-background: #ffffff;
+  --color-foreground: rgba(0, 0, 0, 0.85);
+  --color-foreground-secondary: rgba(0, 0, 0, 0.45);
+
+  --color-primary: #1890ff;
+  --color-primary-hover: #40a9ff;
+  --color-primary-foreground: #ffffff;
+  --color-primary-bg: #e6f7ff;
+
+  --color-destructive: #ff4d4f;
+  --color-destructive-hover: #ff7875;
+  --color-destructive-foreground: #ffffff;
+
+  --color-border: #d9d9d9;
+  --color-divider: rgba(0, 0, 0, 0.06);
+  --color-muted: #f5f5f5;
+  --color-muted-foreground: rgba(0, 0, 0, 0.25);
+  --color-accent: #fafafa;
+
+  --color-layout-header: #001529;
+  --color-layout-sider: #001529;
+  --color-layout-trigger: #002140;
+  --color-layout-body: #f0f2f5;
+
+  --radius-sm: 2px;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue",
+    Arial, "Noto Sans", sans-serif;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+}

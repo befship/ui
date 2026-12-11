@@ -1,0 +1,63 @@
+{
+  "sourcePage": "Dropdown",
+  "sourceFile": "figma/dropdown.json",
+  "componentSetId": "47416:1668",
+  "componentSetName": "Dropdown-Menu",
+  "codePath": "src/components/ui/dropdown.tsx",
+  "llmPath": "components/dropdown/llm.txt",
+  "axes": {
+    "Arrow": {
+      "figma": "VARIANT",
+      "options": [
+        "no arrow",
+        "top left",
+        "top center",
+        "top right",
+        "bottom left",
+        "bottom center",
+        "bottom right"
+      ],
+      "prop": "arrow + placement"
+    },
+    "Items": {
+      "figma": "VARIANT",
+      "options": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"],
+      "prop": "menu.items.length"
+    }
+  },
+  "relatedComponentSets": [
+    "Components/Dropdown/Menu-Item",
+    "Dropdown-Trigger"
+  ],
+  "relatedAxes": {
+    "Components/Dropdown/Menu-Item": {
+      "Icon": { "prop": "item.icon" },
+      "Hover": { "map": "CSS / Radix highlighted" },
+      "Selected": { "prop": "menu.selectedKeys" },
+      "Danger": { "prop": "item.danger" },
+      "Disabled": { "prop": "item.disabled" },
+      "Checkable": { "prop": "menu.selectable" },
+      "Arrow": { "map": "submenu chevron" }
+    },
+    "Dropdown-Trigger": {
+      "Size": { "options": ["large", "medium", "small"], "note": "style the trigger child (e.g. Button size)" },
+      "Disabled": { "prop": "disabled" }
+    }
+  },
+  "tokens": {
+    "menuRadius": 2,
+    "menuPaddingY": 4,
+    "itemHeight": 32,
+    "itemPadding": "5 12",
+    "itemGap": 8,
+    "hoverBg": "#f5f5f5",
+    "selectedBg": "#e6f7ff",
+    "danger": "#ff4d4f",
+    "shadow": "0 3px 6px -4px rgba(0,0,0,.12), 0 6px 16px 0 rgba(0,0,0,.08), 0 9px 28px 8px rgba(0,0,0,.05)"
+  },
+  "textStats": {
+    "principles": 5,
+    "usage": 57
+  },
+  "variantCount": 78
+}

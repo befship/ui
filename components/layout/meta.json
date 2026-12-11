@@ -1,0 +1,40 @@
+{
+  "sourcePage": "Layout",
+  "sourceFile": "figma/layout.json",
+  "componentSetId": null,
+  "componentSetName": null,
+  "ignoredComponentSets": ["Icon-Wrapper"],
+  "codePath": "src/components/ui/layout.tsx",
+  "llmPath": "components/layout/llm.txt",
+  "axes": {
+    "Regions": {
+      "figma": "Usage Component Overview",
+      "options": ["Layout", "Header", "Sider", "Content", "Footer"],
+      "prop": "compound members"
+    },
+    "HeaderHeight": {
+      "figma": "Usage Specification",
+      "options": [64, 80, 48, 56],
+      "prop": "height",
+      "default": 64
+    },
+    "SiderWidth": {
+      "figma": "Usage Specification",
+      "formula": "200+8n",
+      "prop": "width",
+      "default": 200
+    }
+  },
+  "tokens": {
+    "headerBg": "#001529",
+    "siderBg": "#001529",
+    "triggerBg": "#002140",
+    "bodyBg": "#f0f2f5",
+    "gridUnit": 8
+  },
+  "textStats": {
+    "principles": 33,
+    "usage": 105
+  },
+  "notes": "Layout API from Usage Component Overview; Icon-Wrapper on page is unrelated chrome."
+}

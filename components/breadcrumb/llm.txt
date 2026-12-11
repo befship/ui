@@ -1,0 +1,95 @@
+# Breadcrumb
+
+> A breadcrumb displays the current location within a hierarchy. It allows going back to states higher up in the hierarchy.
+
+**Source**: Ant Design Open Source kit · page `Breadcrumb` (`figma/breadcrumb.json`)
+**Import**: `import { Breadcrumb } from "@/components/ui/breadcrumb"`
+**Visual**: Ant Design kit · **API shape**: shadcn-like
+
+## Principles
+
+- Principles frame is empty on this page; constraints come from Usage + Components.
+
+## When to use
+
+- When the system has more than two layers in a hierarchy.
+- When you need to inform the user of where they are.
+- When the user may need to navigate back to a higher level.
+
+## Do & Don't
+
+| Do | Don't |
+| --- | --- |
+| Place icons in front of the text | Replace the whole trail with a single back button when hierarchy matters |
+| Customize separator when product language needs it | Hide the current page from the trail |
+
+## Examples
+
+### Basic
+
+```tsx
+import { Breadcrumb } from "@/components/ui/breadcrumb"
+
+export function Example() {
+  return (
+    <Breadcrumb
+      items={[
+        { title: "Home", href: "/" },
+        { title: "Application List", href: "/apps" },
+        { title: "An Application" },
+      ]}
+    />
+  )
+}
+```
+
+### Separator / Icon / Dropdown
+
+```tsx
+<Breadcrumb separator=">" items={[/* … */]} />
+<Breadcrumb items={[{ title: "Home", icon: <HomeIcon />, href: "/" }, /* … */]} />
+<Breadcrumb
+  items={[
+    { title: "Home", href: "/" },
+    { title: "List", menu: { items: [{ key: "1", label: "General" }] } },
+    { title: "Current" },
+  ]}
+/>
+```
+
+## API Reference
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `items` | `BreadcrumbItemType[]` | | Trail items (Figma Count) |
+| `separator` | `ReactNode` | `"/"` | Usage separator |
+| `maxItems` | `number` | | Collapse middle (Figma Count=4+) |
+| `itemRender` | `(item, params) => ReactNode` | | Custom item render / router |
+| `className` | `string` | | |
+
+### BreadcrumbItemType
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `title` | `ReactNode` | Label |
+| `href` / `path` | `string` | Link target |
+| `icon` | `ReactNode` | Figma Icon |
+| `menu` | `{ items }` | Figma Dropdown |
+| `onClick` | `fn` | Click handler |
+
+## Variants (design)
+
+| Figma | Prop |
+| --- | --- |
+| Count=2/3/4/4+ | `items` / `maxItems` |
+| Link Icon/Current/Dropdown | `icon` / last item / `menu` |
+
+## Accessibility
+
+- Root is `<nav aria-label="breadcrumb">` with ordered list
+- Current page uses `aria-current="page"` and is not a link
+
+## Related
+
+- `Dropdown` (overlay for dropdown crumbs)
+- `PageHeader` (often composes Breadcrumb)

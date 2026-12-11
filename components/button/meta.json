@@ -1,0 +1,71 @@
+{
+  "sourcePage": "Button",
+  "sourceFile": "button.json",
+  "componentSetId": "34701:197",
+  "componentSetName": "Button",
+  "codePath": "src/components/ui/button.tsx",
+  "llmPath": "components/button/llm.txt",
+  "axes": {
+    "Type": {
+      "figma": "VARIANT",
+      "options": ["primary", "secondary", "dashed", "link", "text"],
+      "prop": "variant",
+      "default": "secondary"
+    },
+    "Size": {
+      "figma": "VARIANT",
+      "options": ["large", "medium", "small"],
+      "prop": "size",
+      "map": { "small": "sm", "medium": "default", "large": "lg" }
+    },
+    "Shape": {
+      "figma": "VARIANT",
+      "options": ["standard", "circle", "square"],
+      "prop": "shape",
+      "map": { "standard": "default", "circle": "circle", "square": "square" }
+    },
+    "Danger": {
+      "figma": "VARIANT",
+      "options": ["false", "true"],
+      "prop": "danger"
+    },
+    "Ghost": {
+      "figma": "VARIANT",
+      "options": ["false", "true"],
+      "prop": "ghost"
+    },
+    "State": {
+      "figma": "VARIANT",
+      "options": ["normal", "hover or press", "disabled", "active", "animating"],
+      "map": {
+        "normal": "default styles",
+        "hover or press": "CSS :hover",
+        "active": "CSS :active",
+        "disabled": "disabled prop",
+        "animating": "loading prop"
+      }
+    }
+  },
+  "tokens": {
+    "primary": "#1890ff",
+    "primaryHover": "#40a9ff",
+    "danger": "#ff4d4f",
+    "dangerHover": "#ff7875",
+    "border": "#d9d9d9",
+    "text": "rgba(0,0,0,0.85)",
+    "textDisabled": "rgba(0,0,0,0.25)",
+    "bgDisabled": "#f5f5f5",
+    "radius": 2,
+    "sizes": {
+      "sm": { "height": 22, "paddingX": 7, "fontSize": 14 },
+      "default": { "height": 32, "paddingX": 15, "fontSize": 14 },
+      "lg": { "height": 40, "paddingX": 15, "fontSize": 16 }
+    }
+  },
+  "textStats": {
+    "principles": 75,
+    "usage": 104
+  },
+  "variantCount": 205,
+  "relatedComponentSets": ["Button-Group"]
+}

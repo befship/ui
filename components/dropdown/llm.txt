@@ -1,0 +1,85 @@
+# Dropdown
+
+> Dropdown provides more flexibility for the number of options, allowing a user to select one or multiple values from a list of options.
+
+**Source**: Ant Design Open Source kit · page `Dropdown` (`figma/dropdown.json`)
+**Import**: `import { Dropdown } from "@/components/ui/dropdown"`
+**Visual**: Ant Design kit · **API shape**: Radix DropdownMenu + Ant Design tokens
+
+## Principles
+
+- Used when there are more than five options.
+- Options are listed with logical sorting and content should be fully displayed.
+
+## When to use
+
+- When there are more than a few options to choose from, wrap the trigger so that hovering or clicking reveals a dropdown menu to execute an action.
+
+## Do & Don't
+
+| Do | Don't |
+| --- | --- |
+| Prefer Dropdown over a long flat button row when options > 5 | Truncate option labels inside the menu |
+| Use danger styling for destructive actions | Mix hover and click triggers without clear affordance |
+
+## Examples
+
+### Basic / Placement / Arrow
+
+```tsx
+<Dropdown menu={{ items: [{ key: "1", label: "1st menu item" }] }} trigger={["hover"]}>
+  <Button variant="link">Hover me</Button>
+</Dropdown>
+
+<Dropdown placement="bottomLeft" arrow menu={{ items }}>
+  <Button>Click me</Button>
+</Dropdown>
+```
+
+### Divider / disabled / danger
+
+```tsx
+<Dropdown
+  menu={{
+    items: [
+      { key: "1", label: "1st" },
+      { key: "d", type: "divider" },
+      { key: "2", label: "Disabled", disabled: true },
+      { key: "3", label: "Delete", danger: true },
+    ],
+  }}
+>
+  <Button>Actions</Button>
+</Dropdown>
+```
+
+## API Reference
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `menu.items` | `DropdownMenuItemType[]` | | Menu content |
+| `menu.onClick` | `(info) => void` | | Item click |
+| `menu.selectedKeys` | `Key[]` | | Selected keys |
+| `placement` | `bottomLeft \| bottom \| bottomRight \| topLeft \| top \| topRight` | `bottomLeft` | Usage Placement |
+| `arrow` | `boolean` | `false` | Figma Arrow |
+| `trigger` | `("click"\|"hover"\|"contextMenu")[]` | `["click"]` | Usage Trigger mode |
+| `disabled` | `boolean` | `false` | |
+| `open` / `onOpenChange` | controlled | | |
+
+## Variants (design)
+
+| Figma | Prop |
+| --- | --- |
+| Arrow=no arrow / positions | `arrow` + `placement` |
+| Items=1…12 | `menu.items` |
+| Menu-Item Danger/Disabled/Icon | `danger` / `disabled` / `icon` |
+
+## Accessibility
+
+- Built on Radix Dropdown Menu (keyboard, focus trap, aria)
+- Disabled items use `data-disabled`
+
+## Related
+
+- `Menu` for persistent navigation (not overlay)
+- `Button` as common trigger

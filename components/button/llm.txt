@@ -1,0 +1,132 @@
+# Button
+
+> To trigger an operation. Guide users to achieve the desired actions; prevent users from making mistakes.
+
+**Source**: Ant Design Open Source kit · page `Button` (`button.json`)
+**Import**: `import { Button } from "@/components/ui/button"`
+**Visual**: Ant Design kit · **API shape**: shadcn-like (`cva` + `asChild`)
+
+## Principles
+
+- Guide users to achieve the desired actions.
+- Prevent users from making mistakes.
+- Emphasize complete / recommend actions with **Primary**; at most **one primary** per button group / section.
+- If unsure, **Default (secondary)** is the safe choice.
+- Icon-only buttons need a **Tooltip** (or `aria-label`) to explain meaning.
+- Place buttons by importance / reading flow (F / Z patterns); group related actions; keep space between grouped buttons so they are not confused with toggles.
+
+## When to use
+
+A button means an operation (or a series of operations). Clicking triggers corresponding business logic.
+
+| Kind | Meaning |
+| --- | --- |
+| Primary | Main action; one primary at most in one section |
+| Default (`secondary`) | Series of actions without priority |
+| Dashed | Commonly used for adding content |
+| Text | Most secondary action (e.g. table row actions) |
+| Link | External links |
+
+Additional flags from Usage:
+
+| Flag | Meaning |
+| --- | --- |
+| `danger` | Risky actions (delete, authorize) |
+| `ghost` | Complex / dark / colored backgrounds |
+| `disabled` | Action unavailable |
+| `loading` | Show spinner; avoid double submit |
+
+## Do & Don't
+
+| Do | Don't |
+| --- | --- |
+| Emphasize the primary action with a single Primary | Put more than one Primary in the same group |
+| Use Default when there is no primary action | Put two icons in the same button without clear meaning |
+| Order by importance; less important to the right / bottom | Collapse discovery by ignoring reading flow |
+| Use Danger to warn destructive intent | Style destructive actions as quiet Text without warning when risk is high |
+
+## Examples
+
+### Basic
+
+```tsx
+import { Button } from "@/components/ui/button"
+
+export function Example() {
+  return (
+    <div className="flex gap-2">
+      <Button variant="primary">Primary</Button>
+      <Button variant="secondary">Default</Button>
+      <Button variant="dashed">Dashed</Button>
+      <Button variant="text">Text</Button>
+      <Button variant="link">Link</Button>
+    </div>
+  )
+}
+```
+
+### Danger / Ghost / Loading
+
+```tsx
+<Button variant="primary" danger>
+  Delete
+</Button>
+<Button variant="primary" ghost>
+  Ghost
+</Button>
+<Button variant="primary" loading>
+  Saving
+</Button>
+```
+
+### Icon-only
+
+```tsx
+// Principles: icon-only needs Tooltip / aria-label
+<Button variant="primary" shape="circle" aria-label="Settings">
+  <SettingsIcon />
+</Button>
+<Button variant="secondary" shape="square" aria-label="Search">
+  <SearchIcon />
+</Button>
+```
+
+## API Reference
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `variant` | `'primary' \| 'secondary' \| 'dashed' \| 'link' \| 'text'` | `'secondary'` | Figma `Type` (`secondary` = Default button) |
+| `size` | `'sm' \| 'default' \| 'lg'` | `'default'` | Figma `Size` small / medium / large |
+| `shape` | `'default' \| 'circle' \| 'square'` | `'default'` | Figma `Shape` |
+| `danger` | `boolean` | `false` | Figma `Danger` |
+| `ghost` | `boolean` | `false` | Figma `Ghost` |
+| `loading` | `boolean` | `false` | Usage loading; Figma `State=animating` |
+| `disabled` | `boolean` | `false` | Native disabled / Figma `State=disabled` |
+| `asChild` | `boolean` | `false` | Radix Slot |
+| `className` | `string` | | Merge classes |
+| `children` | `ReactNode` | | Label / icons |
+
+Hover / pressed map to CSS (`:hover`), not props.
+
+## Variants (design)
+
+| Figma | Prop |
+| --- | --- |
+| `Type=primary\|secondary\|dashed\|link\|text` | `variant` |
+| `Size=small\|medium\|large` | `size=sm\|default\|lg` |
+| `Shape=standard\|circle\|square` | `shape=default\|circle\|square` |
+| `Danger=true` | `danger` |
+| `Ghost=true` | `ghost` |
+| `State=animating` | `loading` |
+
+Primary fill `#1890ff` / hover `#40a9ff`; danger `#ff4d4f` / hover `#ff7875`; radius `2px` (kit).
+
+## Accessibility
+
+- Native `button` semantics; `disabled` / `loading` set `aria-disabled` / `aria-busy`
+- Icon-only: require `aria-label` or Tooltip (Principles)
+- Loading: spinner + no pointer events to avoid double submit (Usage)
+
+## Related
+
+- `Button-Group` COMPONENT_SET exists on the same Figma page — not generated in this pass

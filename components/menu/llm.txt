@@ -1,0 +1,86 @@
+# Menu
+
+> A versatile menu for navigation.
+
+**Source**: Ant Design Open Source kit · page `Menu` (`figma/menu.json`)
+**Import**: `import { Menu } from "@/components/ui/menu"`
+**Visual**: Ant Design kit · **API shape**: items API (Ant Design–like)
+
+## Principles
+
+- Navigation shows where users are and where they can go.
+- Goals: discoverability and efficiency — multiple access points, shortcuts, escape pods (e.g. logo home).
+- Prefer light-weight information architecture; consider user flow as well as hierarchy.
+- Navigation paths: lateral, downward, reverse, associative.
+- Categories: global / reverse / in-page / downward / associative navigation. Side menus are a common global form.
+
+## When to use
+
+- Top navigation provides site categories and functions; side navigation provides multi-level structure.
+- Pair with Layout for complete app chrome.
+
+## Do & Don't
+
+| Do | Don't |
+| --- | --- |
+| Use `inline` in sider; `horizontal` in header | Nest more than three levels without strong IA need |
+| Collapse inline menu in narrow sider (`inlineCollapsed`) | Keep every submenu open when `openCurrentOnly` is intended |
+
+## Examples
+
+### Inline / Horizontal / Dark / Collapsed
+
+```tsx
+<Menu
+  mode="inline"
+  defaultSelectedKeys={["1"]}
+  defaultOpenKeys={["2"]}
+  items={[
+    { key: "1", label: "Navigation One", icon: <Mail /> },
+    {
+      key: "2",
+      label: "Navigation Two",
+      children: [
+        { key: "2-1", label: "Option 1" },
+        { key: "2-2", label: "Option 2" },
+      ],
+    },
+  ]}
+/>
+
+<Menu mode="horizontal" items={items} />
+<Menu theme="dark" mode="inline" items={items} />
+<Menu mode="inline" inlineCollapsed items={items} />
+```
+
+## API Reference
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `mode` | `"inline" \| "vertical" \| "horizontal"` | `"inline"` | Figma Mode |
+| `theme` | `"light" \| "dark"` | `"light"` | Usage Menu Themes |
+| `inlineCollapsed` | `boolean` | `false` | Figma Collapsed |
+| `items` | `MenuItemType[]` | | |
+| `selectedKeys` / `defaultSelectedKeys` | `Key[]` | | |
+| `openKeys` / `defaultOpenKeys` | `Key[]` | | |
+| `openCurrentOnly` | `boolean` | `false` | Usage: open current submenu only |
+| `onSelect` / `onOpenChange` / `onClick` | fn | | |
+
+## Variants (design)
+
+| Figma | Prop |
+| --- | --- |
+| Mode=inline/vertical/horizontal | `mode` |
+| Collapsed | `inlineCollapsed` |
+| Item Selected/Hovered | `selectedKeys` / CSS |
+| Leaf / group labels | `type: "group"` children |
+
+## Accessibility
+
+- `role="menu"` / `menuitem`; selected uses `aria-current`
+- Submenus expose `aria-expanded`
+
+## Related
+
+- `Layout` / `LayoutSider` for app shell
+- `Dropdown` for ephemeral action menus

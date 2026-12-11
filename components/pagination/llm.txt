@@ -1,0 +1,77 @@
+# Pagination
+
+> A long list can be divided into several pages using Pagination, and only one page will be loaded at a time.
+
+**Source**: Ant Design Open Source kit · page `Pagination` (`figma/pagination.json`)
+**Import**: `import { Pagination } from "@/components/ui/pagination"`
+**Visual**: Ant Design kit · **API shape**: shadcn-like
+
+## Principles
+
+- Principles frame is empty on this page; constraints come from Usage + Components.
+
+## When to use
+
+- When it will take a long time to load/render all items.
+- If you want to browse the data by navigating through pages.
+
+## Do & Don't
+
+| Do | Don't |
+| --- | --- |
+| Use mini (`size="sm"`) in dense tables/toolbars | Show size changer when total pages is always tiny |
+| Prefer controlled `current` for URL-synced lists | Disable without communicating empty state |
+
+## Examples
+
+### Basic / More / Changer / Jumper
+
+```tsx
+<Pagination total={50} />
+<Pagination total={500} defaultCurrent={6} />
+<Pagination total={500} showSizeChanger showQuickJumper showTotal />
+```
+
+### Mini / Simple
+
+```tsx
+<Pagination size="sm" total={50} />
+<Pagination simple total={50} />
+```
+
+## API Reference
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `current` | `number` | | Controlled page |
+| `defaultCurrent` | `number` | `1` | |
+| `total` | `number` | `0` | |
+| `pageSize` | `number` | | |
+| `defaultPageSize` | `number` | `10` | |
+| `size` | `"default" \| "sm"` | `"default"` | Figma medium/small |
+| `disabled` | `boolean` | `false` | Figma State |
+| `simple` | `boolean` | `false` | Usage Simple mode |
+| `showTotal` | `boolean \| fn` | | Figma Total-text |
+| `showSizeChanger` | `boolean` | `false` | Figma Options |
+| `showQuickJumper` | `boolean` | `false` | Usage Jumper |
+| `onChange` | `(page, pageSize) => void` | | |
+| `onShowSizeChange` | `(current, size) => void` | | |
+
+## Variants (design)
+
+| Figma | Prop |
+| --- | --- |
+| Size=medium/small | `size` default/sm |
+| Total-text | `showTotal` |
+| Options | `showSizeChanger` |
+| Item Active/Hovered | `aria-current` / CSS `:hover` |
+| Ellipsis hover | jump ±5 pages |
+
+## Accessibility
+
+- Root `role="navigation"` with labeled prev/next/page buttons
+- Active page: `aria-current="page"`
+
+## Related
+
+- Table / List consumers typically own `total` + fetch

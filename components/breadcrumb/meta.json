@@ -1,0 +1,39 @@
+{
+  "sourcePage": "Breadcrumb",
+  "sourceFile": "figma/breadcrumb.json",
+  "componentSetId": "48683:100519",
+  "componentSetName": "Breadcrumb",
+  "codePath": "src/components/ui/breadcrumb.tsx",
+  "llmPath": "components/breadcrumb/llm.txt",
+  "axes": {
+    "Count": {
+      "figma": "VARIANT",
+      "options": ["2", "3", "4", "4+"],
+      "prop": "items.length / maxItems",
+      "map": { "4+": "maxItems collapse with ellipsis" }
+    }
+  },
+  "relatedComponentSets": ["Components/Link"],
+  "relatedAxes": {
+    "Components/Link": {
+      "Icon": { "prop": "item.icon" },
+      "Current": { "map": "last item (aria-current=page)" },
+      "Dropdown": { "prop": "item.menu" },
+      "Text": { "prop": "item.title" }
+    }
+  },
+  "tokens": {
+    "height": 22,
+    "fontSize": 14,
+    "lineHeight": 22,
+    "link": "rgba(0,0,0,0.45)",
+    "current": "rgba(0,0,0,0.85)",
+    "separator": "rgba(0,0,0,0.45)",
+    "iconGap": 4
+  },
+  "textStats": {
+    "principles": 0,
+    "usage": 34
+  },
+  "variantCount": 4
+}

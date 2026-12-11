@@ -1,0 +1,51 @@
+{
+  "sourcePage": "Menu",
+  "sourceFile": "figma/menu.json",
+  "componentSetId": "96899:0",
+  "componentSetName": "Menu",
+  "codePath": "src/components/ui/menu.tsx",
+  "llmPath": "components/menu/llm.txt",
+  "axes": {
+    "Mode": {
+      "figma": "VARIANT",
+      "options": ["inline", "vertical", "horizontal"],
+      "prop": "mode"
+    },
+    "Item count": {
+      "figma": "VARIANT",
+      "options": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"],
+      "prop": "items.length"
+    },
+    "Collapsed": {
+      "figma": "VARIANT",
+      "options": ["true", "false"],
+      "prop": "inlineCollapsed"
+    }
+  },
+  "relatedComponentSets": [
+    "Inline-Menu-Item/1st-Level",
+    "Inline-Menu-Item/2nd-Level",
+    "Inline-Menu-Item/3rd-Level",
+    "Vertical-Menu-Item/1st-Level",
+    "Horizontal-Submenu-Item/1st-Level",
+    ".Leaf-Level"
+  ],
+  "tokens": {
+    "itemHeightInline": 40,
+    "itemHeightHorizontal": 46,
+    "paddingInline": 24,
+    "paddingVertical": 16,
+    "paddingHorizontal": 20,
+    "iconGap": 10,
+    "selectedBg": "#e6f7ff",
+    "selectedText": "#1890ff",
+    "selectedBar": "#1890ff",
+    "collapsedWidth": 80,
+    "groupLabel": "rgba(0,0,0,0.45)"
+  },
+  "textStats": {
+    "principles": 75,
+    "usage": 42
+  },
+  "variantCount": 40
+}

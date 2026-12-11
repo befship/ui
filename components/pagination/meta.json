@@ -1,0 +1,51 @@
+{
+  "sourcePage": "Pagination",
+  "sourceFile": "figma/pagination.json",
+  "componentSetId": "78091:88623",
+  "componentSetName": "Pagination",
+  "codePath": "src/components/ui/pagination.tsx",
+  "llmPath": "components/pagination/llm.txt",
+  "axes": {
+    "Size": {
+      "figma": "VARIANT",
+      "options": ["medium", "small"],
+      "prop": "size",
+      "map": { "medium": "default", "small": "sm" }
+    },
+    "Total-text": {
+      "figma": "VARIANT",
+      "options": ["true", "false"],
+      "prop": "showTotal"
+    },
+    "Options#163047:30": {
+      "figma": "BOOLEAN",
+      "defaultValue": true,
+      "prop": "showSizeChanger"
+    },
+    "State": {
+      "figma": "VARIANT",
+      "options": ["normal", "disabled"],
+      "map": { "disabled": "disabled prop" }
+    }
+  },
+  "relatedComponentSets": [
+    "Components/Pagination-Item",
+    "Components/Pagination-Prev",
+    "Components/Pagination-Next",
+    "Components/Pagination-Item-Ellipsis"
+  ],
+  "tokens": {
+    "medium": { "size": 32, "gap": 8, "radius": 2 },
+    "small": { "size": 24, "gap": 0, "radius": 2 },
+    "activeBorder": "#1890ff",
+    "activeText": "#1890ff",
+    "border": "#d9d9d9",
+    "disabledBg": "#f5f5f5",
+    "ellipsis": "rgba(0,0,0,0.25)"
+  },
+  "textStats": {
+    "principles": 0,
+    "usage": 53
+  },
+  "variantCount": 8
+}

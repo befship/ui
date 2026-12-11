@@ -1,0 +1,89 @@
+# Icon
+
+> System icons represent common operations (save, edit, delete). Built from Ant Design Open Source kit paths (Outlined / Filled / Two Tone).
+
+**Source**: Ant Design Open Source kit · page `Icon` (`icon.json`)
+**Import**: `import { Icon, listIcons } from "@/components/ui/icon"`
+**Visual**: Ant Design kit vectors · **API shape**: shadcn-like wrapper
+
+## Principles
+
+- Design at **1024×1024** (64× of 16×16); keep **72px** key contour stroke weight consistent.
+- Prefer uniform corners; ensure lettering inside icons stays readable.
+- Naming: kebab-case (`up-circle`, `step-backward`).
+- Colors in kit demos: Black `#000`, White `#FFF`, Blue-6 `#1890FF`.
+- Icon-only UI controls should expose meaning via Tooltip / `aria-label`.
+
+## When to use
+
+- Represent actions, status, or categories beside text or inside Button / input adornments.
+- Choose **outlined** for default UI chrome; **filled** for stronger emphasis; **twoTone** for brand-tinted emphasis.
+
+## Do & Don't
+
+| Do | Don't |
+| --- | --- |
+| Keep stroke weight consistent across a set | Mix uneven stroke weights in one product surface |
+| Size icons to the adjacent text (`size="default"` = `1em`) | Scale paths with non-uniform transforms that distort glyphs |
+| Provide accessible names for icon-only buttons | Rely on color alone for critical status |
+
+## Examples
+
+### Basic
+
+```tsx
+import { Icon } from "@/components/ui/icon"
+
+<Icon name="down" />
+<Icon name="search" theme="outlined" className="text-primary" />
+<Icon name="check-circle" theme="filled" className="text-[#52c41a]" />
+<Icon name="up-circle" theme="twoTone" twoToneColor="#1890ff" />
+```
+
+### Spin / rotate
+
+```tsx
+<Icon name="loading" spin />
+<Icon name="down" rotate={180} />
+```
+
+### With Button
+
+```tsx
+import { Button } from "@/components/ui/button"
+import { Icon } from "@/components/ui/icon"
+
+<Button variant="primary">
+  <Icon name="search" />
+  Search
+</Button>
+```
+
+## API Reference
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `name` | `string` | — | kebab-case icon id from kit |
+| `theme` | `'outlined' \| 'filled' \| 'twoTone'` | `'outlined'` | Kit sheet |
+| `size` | `'xs' \| 'sm' \| 'default' \| 'md' \| 'lg' \| 'xl'` | `'default'` | Tailwind size; `default` = `1em` |
+| `spin` | `boolean` | `false` | CSS spin |
+| `rotate` | `number` | | Degrees |
+| `twoToneColor` | `string` | | Primary tone fill for two-tone |
+| `className` | `string` | | Color via `text-*` / `fill-current` |
+
+`listIcons(theme)` returns sorted names for galleries.
+
+## Catalog counts
+
+| Theme | Count |
+| --- | --- |
+| outlined | 419 |
+| filled | 217 |
+| twoTone | 150 |
+
+Regenerate: `python3 .cursor/skills/antd-figma-to-shadcn/scripts/extract_icons.py icon.json`
+
+## Accessibility
+
+- Decorative default: `aria-hidden`
+- Meaningful: pass `aria-label` (or wrap with labeled control)

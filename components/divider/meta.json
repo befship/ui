@@ -1,0 +1,48 @@
+{
+  "sourcePage": "Divider",
+  "sourceFile": "figma/divider.json",
+  "componentSetId": "59909:0",
+  "componentSetName": "Divider",
+  "codePath": "src/components/ui/divider.tsx",
+  "llmPath": "components/divider/llm.txt",
+  "axes": {
+    "Type": {
+      "figma": "VARIANT",
+      "options": ["horizontal", "vertical"],
+      "prop": "type",
+      "default": "horizontal"
+    },
+    "Dashed": {
+      "figma": "VARIANT",
+      "options": ["false", "true"],
+      "prop": "dashed"
+    },
+    "Title": {
+      "figma": "VARIANT",
+      "options": ["false", "true"],
+      "prop": "children",
+      "map": { "true": "render children as title", "false": "line only" }
+    },
+    "Orientation": {
+      "figma": "VARIANT",
+      "figmaKey": "⬑Orientation",
+      "options": ["left", "center", "right", ".N/A"],
+      "prop": "orientation",
+      "default": "center"
+    }
+  },
+  "usageProps": {
+    "plain": "non-heading title style"
+  },
+  "tokens": {
+    "line": "rgba(0,0,0,0.06)",
+    "titleGap": 16,
+    "titleFont": { "size": 16, "lineHeight": 24, "weight": 400 },
+    "dash": [3, 2]
+  },
+  "textStats": {
+    "principles": 0,
+    "usage": 29
+  },
+  "variantCount": 10
+}

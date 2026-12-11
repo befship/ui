@@ -1,0 +1,110 @@
+# Typography
+
+> Basic text writing, including headings, body text, lists, and more.
+
+**Source**: Ant Design Open Source kit · page `Typography` (`typography.json`)
+**Import**: `import { Typography } from "@/components/ui/typography"`
+**Visual**: Ant Design kit · **API shape**: Ant Design compound + shadcn `cva`/`Slot`
+
+## Principles
+
+- Font system is foundational; Ant Design uses **dynamic order** (log scale / rhythm).
+- Start from: Font Family, Base Font Size, Font Scale & Line Height, Font Weight, Font Color.
+- Recommended stack: `-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif, …`
+- Prefer systematic scales; less is more; let scale “dance” like notes.
+
+## When to use
+
+- Titles or paragraph content in articles / blogs / notes.
+- Copyable / editable / ellipsis text treatments.
+- Inline hierarchy: primary / secondary / link (Figma `Text/Text`).
+
+## Do & Don't
+
+| Do | Don't |
+| --- | --- |
+| Use Title levels for document structure | Style body copy as oversized titles without hierarchy |
+| Use secondary hierarchy for supporting copy | Rely only on color without weight/size cues for structure |
+| Prefer system font stack from Principles | Introduce one-off decorative fonts for product UI chrome |
+
+## Examples
+
+### Title / Paragraph / Text
+
+```tsx
+import { Typography } from "@/components/ui/typography"
+
+export function Example() {
+  return (
+    <div className="space-y-3">
+      <Typography.Title level={1}>Introduction</Typography.Title>
+      <Typography.Paragraph>
+        In the process of internal desktop applications development…
+      </Typography.Paragraph>
+      <Typography.Text hierarchy="secondary">Secondary text</Typography.Text>
+      <Typography.Text hierarchy="link">Link-like text</Typography.Text>
+      <Typography.Link href="https://ant.design">Resource</Typography.Link>
+    </div>
+  )
+}
+```
+
+### Copyable / bullet / ellipsis
+
+```tsx
+<Typography.Text copyable>Text line</Typography.Text>
+<Typography.Text bullet>List item</Typography.Text>
+<Typography.Paragraph ellipsis={{ rows: 2 }}>
+  Long content…
+</Typography.Paragraph>
+```
+
+## API Reference
+
+### `Typography.Title`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `level` | `1 \| 2 \| 3 \| 4 \| 5` | `5` | Maps to h1–h5; kit Title default ≈ level 5 (16/24) |
+| `asChild` | `boolean` | `false` | Slot |
+
+### `Typography.Text`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `hierarchy` | `'primary' \| 'secondary' \| 'link'` | `'primary'` | Figma Hierarchy |
+| `bullet` | `boolean` | `false` | Figma Bullet |
+| `copyable` | `boolean \| { text?, onCopy? }` | `false` | Figma Copyable |
+| `mark` / `code` / `delete` / `underline` / `strong` / `italic` / `keyboard` / `disabled` | `boolean` | | Common text treatments |
+
+### `Typography.Paragraph`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `type` | `'default' \| 'secondary' \| 'success' \| 'warning' \| 'danger'` | `'default'` | |
+| `ellipsis` | `boolean \| { rows? }` | | Line clamp |
+
+### `Typography.Link`
+
+Anchor with primary link color (`#1890ff`).
+
+## Variants (design)
+
+| Figma | Code |
+| --- | --- |
+| `Text/Title` | `Typography.Title` |
+| `Text/Text` Hierarchy | `Typography.Text` `hierarchy` |
+| `Text/Text` Bullet / Copyable | `bullet` / `copyable` |
+| `Text/Paragraph` | `Typography.Paragraph` |
+
+Primary text `rgba(0,0,0,0.85)`; secondary `rgba(0,0,0,0.45)`; link `#1890ff`.
+
+## Accessibility
+
+- Title levels should match document outline (don't skip for styling alone)
+- Copy control has `aria-label`
+- Links need discernible names
+
+## Related
+
+- Legacy `.Text/Title(Legacy)` ignored in favor of `Text/Title`

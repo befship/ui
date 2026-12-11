@@ -1,0 +1,105 @@
+# Space
+
+> Set components spacing. Avoid components clinging together and set a unified space.
+
+**Source**: Ant Design Open Source kit · page `Space` (`figma/space.json`)
+**Import**: `import { Space, Spacer } from "@/components/ui/space"`
+**Visual**: Ant Design kit · **API shape**: shadcn-like
+
+## Principles
+
+- Principles frame is empty on this page; Spacing tokens come from Components Spacer (4/8/12/16/24/32).
+
+## When to use
+
+- Avoid components clinging together.
+- Apply a unified horizontal or vertical space between crowded children.
+
+## Do & Don't
+
+| Do | Don't |
+| --- | --- |
+| Prefer preset `small` / `middle` / `large` | Mix arbitrary ad-hoc margins across a related group |
+| Use `direction="vertical"` for stacked cards | Nest Space when a single parent gap would suffice |
+
+## Examples
+
+### Basic Usage
+
+```tsx
+import { Space } from "@/components/ui/space"
+import { Button } from "@/components/ui/button"
+
+export function Example() {
+  return (
+    <Space>
+      <Button variant="primary">Primary</Button>
+      <Button>Default</Button>
+      <Button variant="dashed">Dashed</Button>
+    </Space>
+  )
+}
+```
+
+### Vertical / Size / Align
+
+```tsx
+<Space direction="vertical" size="middle">
+  <div>Card</div>
+  <div>Card content</div>
+</Space>
+
+<Space size="small">…</Space>
+<Space size="middle">…</Space>
+<Space size="large">…</Space>
+<Space size={32}>Custom</Space>
+
+<Space align="start">…</Space>
+<Space align="center">…</Space>
+<Space align="end">…</Space>
+<Space align="baseline">…</Space>
+```
+
+### Spacer tokens
+
+```tsx
+import { Spacer } from "@/components/ui/space"
+
+<Spacer size={8} />
+```
+
+## API Reference
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `size` | `"small" \| "middle" \| "large" \| number \| [h,v]` | `"small"` | Usage presets; Spacer also exposes 4–32 |
+| `direction` | `"horizontal" \| "vertical"` | `"horizontal"` | |
+| `align` | `"start" \| "end" \| "center" \| "baseline" \| "stretch"` | `center` (horizontal) | Usage Align |
+| `wrap` | `boolean` | `false` | Wrap onto next line |
+| `block` | `boolean` | `false` | Fill row (`width: 100%`) |
+| `split` | `ReactNode` | | Separator between items |
+| `className` | `string` | | |
+| `children` | `ReactNode` | | |
+
+### Spacer
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `size` | `4 \| 8 \| 12 \| 16 \| 24 \| 32` | `8` |
+| `axis` | `"both" \| "horizontal" \| "vertical"` | `"both"` |
+
+## Variants (design)
+
+| Source | Mapping |
+| --- | --- |
+| Usage small / middle / large | 8 / 16 / 24 |
+| Components Spacer Size-* | 4, 8, 12, 16, 24, 32 |
+
+## Accessibility
+
+- Space is a layout helper; it does not add landmark roles
+- Prefer semantic children (buttons, links) for focus order
+
+## Related
+
+- Button, Grid

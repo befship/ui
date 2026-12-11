@@ -1,0 +1,38 @@
+{
+  "sourcePage": "Grid",
+  "sourceFile": "figma/grid.json",
+  "componentSetId": null,
+  "componentSetName": null,
+  "codePath": "src/components/ui/grid.tsx",
+  "llmPath": "components/grid/llm.txt",
+  "axes": {
+    "Columns": {
+      "figma": "Usage Outline",
+      "options": [1, 2, 3, 4, 6, 8, 12, 24],
+      "prop": "span",
+      "system": 24
+    },
+    "Gutter": {
+      "figma": "Usage Examples",
+      "prop": "gutter",
+      "recommend": "8n",
+      "responsiveExample": { "xs": 8, "sm": 16, "md": 24, "lg": 32 }
+    },
+    "Justify": {
+      "figma": "Usage",
+      "options": ["start", "center", "end", "space-between", "space-around"],
+      "prop": "justify"
+    },
+    "Align": {
+      "figma": "Usage",
+      "options": ["top", "middle", "bottom"],
+      "prop": "align"
+    }
+  },
+  "demoComponents": ["demo/col-24", "demo/basic"],
+  "textStats": {
+    "principles": 0,
+    "usage": 165
+  },
+  "notes": "No COMPONENT_SET on page; API derived from Usage + demo stickers."
+}

@@ -1,0 +1,19 @@
+# UI Kit (Ant Design → shadcn)
+
+> Components generated from Ant Design Open Source Figma kit pages.
+> Visual language follows the kit; API shape is shadcn-like (React + Tailwind + cva).
+
+## Components
+
+- [Button](./components/button/llm.txt): Trigger an operation — primary / default / dashed / text / link, danger, ghost, loading
+- [Icon](./components/icon/llm.txt): System icons from kit paths — outlined / filled / twoTone (786 glyphs)
+- [Typography](./components/typography/llm.txt): Title / Text / Paragraph / Link with hierarchy, copyable, ellipsis
+- [Divider](./components/divider/llm.txt): Horizontal / vertical rules with optional title, dashed, orientation
+- [Space](./components/space/llm.txt): Unified spacing between children — size presets, direction, align
+- [Grid](./components/grid/llm.txt): 24-column flex Row / Col with gutter, offset, responsive spans
+- [Layout](./components/layout/llm.txt): Page shell — Layout / Header / Sider / Content / Footer
+- [Breadcrumb](./components/breadcrumb/llm.txt): Hierarchy location trail with separator, icon, dropdown
+- [Dropdown](./components/dropdown/llm.txt): Trigger overlay menu — placement, arrow, click/hover
+- [Menu](./components/menu/llm.txt): Inline / vertical / horizontal navigation with themes
+- [PageHeader](./components/page-header/llm.txt): Page title bar with back, breadcrumb, extra, content
+- [Pagination](./components/pagination/llm.txt): Page navigation — size, total, changer, jumper, simple

@@ -1,0 +1,41 @@
+{
+  "sourcePage": "Space",
+  "sourceFile": "figma/space.json",
+  "componentSetId": "151166:182518",
+  "componentSetName": "Spacer",
+  "relatedComponentSets": ["Adjuster"],
+  "codePath": "src/components/ui/space.tsx",
+  "llmPath": "components/space/llm.txt",
+  "axes": {
+    "Size": {
+      "figma": "COMPONENT children names",
+      "options": ["4px", "8px", "12px", "16px", "24px", "32px"],
+      "prop": "size",
+      "usagePresets": {
+        "small": 8,
+        "middle": 16,
+        "large": 24,
+        "default": "small"
+      }
+    },
+    "Direction": {
+      "figma": "Usage Examples",
+      "options": ["horizontal", "vertical"],
+      "prop": "direction"
+    },
+    "Align": {
+      "figma": "Usage Align",
+      "options": ["start", "center", "end", "baseline"],
+      "prop": "align"
+    }
+  },
+  "tokens": {
+    "spacerSizes": [4, 8, 12, 16, 24, 32]
+  },
+  "textStats": {
+    "principles": 0,
+    "usage": 44
+  },
+  "variantCount": 6,
+  "notes": "Primary Space API comes from Usage; Components only ships Spacer/Adjuster stickers."
+}

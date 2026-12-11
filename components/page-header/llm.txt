@@ -1,0 +1,84 @@
+# PageHeader
+
+> A header with common actions and design elements built in.
+
+**Source**: Ant Design Open Source kit · page `PageHeader` (`figma/pageHeader.json`)
+**Import**: `import { PageHeader } from "@/components/ui/page-header"`
+**Visual**: Ant Design kit · **API shape**: composition slots
+
+## Principles
+
+- Shares Navigations principles with Menu: discoverability, efficiency, multiple access points, clear reverse navigation (back).
+- PageHeader is reverse / in-page navigation: highlight topic, show key page info, carry page-level actions.
+
+## When to use
+
+- Highlight the page topic, display important page information, and carry action items (page-level ops, inter-page navigation).
+- Can be used with breadcrumbs for hierarchy context.
+
+## Do & Don't
+
+| Do | Don't |
+| --- | --- |
+| Keep title short; put detail in `subTitle` / content | Duplicate the entire sider menu inside the header |
+| Use `ghost={false}` when the header needs its own white surface | Force white background on already-white layout body without need |
+
+## Examples
+
+### Basic / Breadcrumb / Content
+
+```tsx
+<PageHeader
+  ghost={false}
+  onBack={() => history.back()}
+  title="Title"
+  subTitle="This is a subtitle"
+  extra={
+    <>
+      <Button>Operation</Button>
+      <Button variant="primary">Primary</Button>
+    </>
+  }
+/>
+
+<PageHeader
+  breadcrumb={<Breadcrumb items={[/* … */]} />}
+  title="Title"
+  extra={<Button variant="primary">Primary</Button>}
+>
+  <Descriptions />
+</PageHeader>
+```
+
+## API Reference
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `title` | `ReactNode` | | Heading |
+| `subTitle` | `ReactNode` | | Figma Subtitle |
+| `onBack` | `(e) => void` | | Figma Back Button |
+| `backIcon` | `ReactNode` | ArrowLeft | |
+| `avatar` | `ReactNode` | | Figma Avatar |
+| `tags` | `ReactNode` | | Figma Tag |
+| `extra` | `ReactNode` | | Figma Extra |
+| `breadcrumb` | `ReactNode` | | Figma Breadcrumb |
+| `footer` | `ReactNode` | | Figma Tabs slot |
+| `ghost` | `boolean` | `true` | Usage: transparent vs white bg |
+| `children` | `ReactNode` | | Figma Content |
+
+## Variants (design)
+
+| Figma | Prop |
+| --- | --- |
+| Breadcrumb/Extra/Content/Tabs | slots |
+| Heading-Left Back/Avatar/Subtitle/Tag | `onBack` / `avatar` / `subTitle` / `tags` |
+
+## Accessibility
+
+- Landmark `<header>` with `aria-labelledby` when title present
+- Back control is a labeled button
+
+## Related
+
+- `Breadcrumb`
+- `Button` for `extra` actions

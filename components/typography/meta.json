@@ -1,0 +1,36 @@
+{
+  "sourcePage": "Typography",
+  "sourceFile": "typography.json",
+  "componentSetId": "53077:3201",
+  "componentSets": ["Text/Text", "Text/Title", "Text/Paragraph"],
+  "codePath": "src/components/ui/typography.tsx",
+  "llmPath": "components/typography/llm.txt",
+  "axes": {
+    "Text/Text.Hierarchy": {
+      "options": ["primary", "secondary", "link"],
+      "prop": "hierarchy"
+    },
+    "Text/Text.Bullet": { "prop": "bullet" },
+    "Text/Text.Copyable": { "prop": "copyable" },
+    "Text/Text.Editable": {
+      "prop": null,
+      "note": "Editable UI not implemented in v0 (Usage mentions it; defer)"
+    },
+    "Text/Title": { "prop": "Typography.Title level" }
+  },
+  "tokens": {
+    "titleDefault": { "fontSize": 16, "fontWeight": 500, "lineHeight": 24 },
+    "text": { "fontSize": 14, "fontWeight": 400, "lineHeight": 22 },
+    "paragraph": { "fontSize": 13, "fontWeight": 400, "lineHeight": 17, "color": "#333333" },
+    "hierarchy": {
+      "primary": "rgba(0,0,0,0.85)",
+      "secondary": "rgba(0,0,0,0.45)",
+      "link": "#1890ff"
+    },
+    "fontFamily": "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif"
+  },
+  "textStats": {
+    "principles": 57,
+    "usage": 78
+  }
+}

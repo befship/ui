@@ -1,0 +1,117 @@
+# Grid
+
+> 24 Grids System. Establish rows and columns so every area can have a stable arrangement.
+
+**Source**: Ant Design Open Source kit · page `Grid` (`figma/grid.json`)
+**Import**: `import { Row, Col } from "@/components/ui/grid"`
+**Visual**: Ant Design kit · **API shape**: Ant Design Grid (flex) · no COMPONENT_SET on page
+
+## Principles
+
+- Based on a 12-grid idea, the design area is divided into **24** sections (“boxes”).
+- Suggest **at most four** boxes in a horizontal arrangement, at least one.
+- Content elements belong in `Col`; only `Col` belongs directly in `Row`.
+- Layout uses Flex: horizontal justify + vertical align + `order`.
+- Does not rigidly force every UI into the grid.
+
+## When to use
+
+- From stacked blocks to horizontal arrangement.
+- Responsive gutters / spans across breakpoints.
+- Align, order, offset, or fill remaining space (`flex`).
+
+## Do & Don't
+
+| Do | Don't |
+| --- | --- |
+| Place content only inside `Col` | Put free content as a direct child of `Row` |
+| Keep span sums ≤ 24 per row (overflow wraps) | Ignore gutter rhythm (kit recommends `8n`) |
+| Deliver critical numbers (Gutter, Column) | Mix odd non-8 spacings without reason |
+
+## Examples
+
+### Basic Grid
+
+```tsx
+import { Row, Col } from "@/components/ui/grid"
+
+export function Example() {
+  return (
+    <>
+      <Row>
+        <Col span={24}>col-24</Col>
+      </Row>
+      <Row>
+        <Col span={12}>col-12</Col>
+        <Col span={12}>col-12</Col>
+      </Row>
+      <Row>
+        <Col span={8}>col-8</Col>
+        <Col span={8}>col-8</Col>
+        <Col span={8}>col-8</Col>
+      </Row>
+    </>
+  )
+}
+```
+
+### Gutter / Offset / Justify
+
+```tsx
+<Row gutter={[16, 16]}>
+  <Col span={6}>…</Col>
+  <Col span={6}>…</Col>
+  <Col span={6}>…</Col>
+  <Col span={6}>…</Col>
+</Row>
+
+<Row>
+  <Col span={8}>col-8</Col>
+  <Col span={8} offset={8}>col-8 offset-8</Col>
+</Row>
+
+<Row justify="space-between" align="middle">
+  <Col span={4}>…</Col>
+  <Col span={4}>…</Col>
+</Row>
+```
+
+### Responsive
+
+```tsx
+<Row gutter={{ xs: 8, sm: 16, md: 24, lg: 32 }}>
+  <Col xs={24} sm={12} md={8} lg={6}>…</Col>
+</Row>
+```
+
+## API Reference
+
+### Row
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `gutter` | `number \| object \| [h, v]` | `0` | Spacing; responsive object supported |
+| `justify` | `start \| end \| center \| space-around \| space-between \| space-evenly` | `start` | |
+| `align` | `top \| middle \| bottom \| stretch` | `top` | |
+| `wrap` | `boolean` | `true` | |
+
+### Col
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `span` | `number` (0–24) | | Column span; `0` hides |
+| `offset` | `number` | `0` | |
+| `order` | `number` | | Flex order |
+| `push` / `pull` | `number` | | Relative shift |
+| `flex` | `string \| number` | | Fill / flex shorthand |
+| `xs`–`xxl` | `number \| object` | | Responsive sizes |
+
+Breakpoints (Bootstrap-like from kit): xs 0 · sm 576 · md 768 · lg 992 · xl 1200 · xxl 1600.
+
+## Accessibility
+
+- Grid is presentational layout; keep semantic landmarks in page content
+
+## Related
+
+- Layout, Space

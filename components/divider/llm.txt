@@ -1,0 +1,90 @@
+# Divider
+
+> A divider line separates different content.
+
+**Source**: Ant Design Open Source kit · page `Divider` (`figma/divider.json`)
+**Import**: `import { Divider } from "@/components/ui/divider"`
+**Visual**: Ant Design kit · **API shape**: shadcn-like
+
+## Principles
+
+- Principles frame is empty on this page; constraints come from Usage + Components.
+
+## When to use
+
+- Divide sections of an article.
+- Divide inline text and links (e.g. table operation column).
+
+## Do & Don't
+
+| Do | Don't |
+| --- | --- |
+| Use horizontal by default for section breaks | Overuse titled dividers when plain spacing is enough |
+| Use `type="vertical"` for inline link/text separation | Put vertical dividers where a full-width rule is needed |
+
+## Examples
+
+### Horizontal
+
+```tsx
+import { Divider } from "@/components/ui/divider"
+
+export function Example() {
+  return (
+    <>
+      <p>Section A</p>
+      <Divider />
+      <p>Section B</p>
+      <Divider dashed />
+    </>
+  )
+}
+```
+
+### Divider with title
+
+```tsx
+<Divider>Text line</Divider>
+<Divider orientation="left">Left Text</Divider>
+<Divider orientation="right">Right Text</Divider>
+<Divider plain>Non-heading style</Divider>
+```
+
+### Vertical
+
+```tsx
+Text
+<Divider type="vertical" />
+<a href="#">Link</a>
+```
+
+## API Reference
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `type` | `"horizontal" \| "vertical"` | `"horizontal"` | Figma Type |
+| `dashed` | `boolean` | `false` | Figma Dashed |
+| `orientation` | `"left" \| "center" \| "right"` | `"center"` | Title align (Figma ⬑Orientation) |
+| `plain` | `boolean` | `false` | Usage: non-heading title style |
+| `children` | `ReactNode` | | Title content (Figma Title=true) |
+| `className` | `string` | | |
+
+## Variants (design)
+
+| Figma | Prop |
+| --- | --- |
+| Type=horizontal/vertical | `type` |
+| Dashed=true/false | `dashed` |
+| Title=true + children | `children` |
+| ⬑Orientation=left/center/right | `orientation` |
+
+Line stroke: `rgba(0,0,0,0.06)` · title gap 16 · title text 16/24.
+
+## Accessibility
+
+- Renders with `role="separator"` and `aria-orientation`
+- Title text remains readable content between decorative lines
+
+## Related
+
+- Typography (title styling)

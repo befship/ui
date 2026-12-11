@@ -1,0 +1,122 @@
+# Layout
+
+> Handling the overall layout of a page. Spatial layout starts from unified canvas, adaptation, 8px grid unit, 24-grid raster, and common scales.
+
+**Source**: Ant Design Open Source kit · page `Layout` (`figma/layout.json`)
+**Import**: `import { Layout } from "@/components/ui/layout"`
+**Visual**: Ant Design kit · **API shape**: Ant Design Layout compound
+
+## Principles
+
+- Unify design board width (kit example: **1440**).
+- Design for adaptation (left-right fixed sider; top-bottom content scales).
+- Base grid unit **8**; 24-grid architecture for content width.
+- Communicate dynamic areas, even numbers, gutter/column, begin–end columns.
+- Common scales are multiples of 8 — inspiration, not rigid limitation.
+
+## When to use
+
+- Classic page shells: Header / Content / Footer, with optional Sider.
+- Application sites (top + sidebar) and documentation sites.
+- Collapsible / responsive sider when horizontal space is limited.
+- Fixed header or fixed sider for long content.
+
+## Specification (Usage)
+
+| Token | Value |
+| --- | --- |
+| Top nav L1 | **64px** (landing **80px**) |
+| Top nav L2 | **48px** (landing **56px**) |
+| Top nav formula | `48+8n` |
+| Aside formula | `200+8n` |
+
+## Do & Don't
+
+| Do | Don't |
+| --- | --- |
+| Distinguish first vs last navigation visually | Style all nav levels the same |
+| Give current item highest visual priority | Hide current state when a branch collapses |
+| Nest `Header` / `Sider` / `Content` / `Footer` inside `Layout` | Place Sider outside a Layout that should detect `hasSider` |
+
+## Examples
+
+### Header-Content-Footer
+
+```tsx
+import { Layout } from "@/components/ui/layout"
+
+export function Example() {
+  return (
+    <Layout>
+      <Layout.Header>Header</Layout.Header>
+      <Layout.Content>Content</Layout.Content>
+      <Layout.Footer>Ant Design ©2018 Created by Ant UED</Layout.Footer>
+    </Layout>
+  )
+}
+```
+
+### Sider + collapsible
+
+```tsx
+<Layout>
+  <Layout.Sider collapsible>
+    Menu
+  </Layout.Sider>
+  <Layout>
+    <Layout.Header>Header</Layout.Header>
+    <Layout.Content>Content</Layout.Content>
+  </Layout>
+</Layout>
+```
+
+### Responsive sider
+
+```tsx
+<Layout.Sider breakpoint="lg" collapsedWidth={0} collapsible>
+  Menu
+</Layout.Sider>
+```
+
+Set `trigger={null}` to hide the default collapse control.
+
+## API Reference
+
+### Layout
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `hasSider` | `boolean` | auto | Force horizontal when sider present |
+| `className` | `string` | | |
+
+### Layout.Header
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `height` | `number` | `64` |
+
+### Layout.Sider
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `width` | `number \| string` | `200` | |
+| `collapsedWidth` | `number \| string` | `80` | `0` shows zero-width trigger |
+| `collapsible` | `boolean` | `false` | |
+| `collapsed` / `defaultCollapsed` | `boolean` | | |
+| `trigger` | `ReactNode \| null` | default icon | `null` hides |
+| `breakpoint` | `xs…xxl` | | Responsive collapse |
+| `theme` | `"light" \| "dark"` | `"dark"` | |
+| `onCollapse` | `(collapsed, type) => void` | | |
+
+### Layout.Content / Layout.Footer
+
+Container regions with default kit chrome (content flexes; footer muted).
+
+## Accessibility
+
+- `Header` / `Footer` / `Content` map to `header` / `footer` / `main`
+- Sider trigger exposes `aria-label` for expand/collapse
+
+## Related
+
+- Grid, Menu (nav patterns described in Usage Visualization rules)
