@@ -3,6 +3,9 @@ import type { Meta, StoryObj } from "@storybook/react"
 
 import { Icon } from "@/components/ui/icon"
 import { Segmented } from "@/components/ui/segmented"
+import { kitOverviewDemos } from "./_kit/overview-demos"
+import { OverviewCard } from "./_kit/overview-card"
+
 
 const meta = {
   title: "Components/Segmented",
@@ -83,3 +86,19 @@ export const Size: Story = {
     </div>
   ),
 }
+
+export const KitOverview = {
+  name: "Kit Overview",
+  parameters: {
+    docs: {
+      description: {
+        story: "Mini demo from figma/component-overview.json",
+      },
+    },
+  },
+  render: () => (
+    <OverviewCard title={kitOverviewDemos["segmented"].title}>
+      {kitOverviewDemos["segmented"].render()}
+    </OverviewCard>
+  ),
+} as unknown as Story

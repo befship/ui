@@ -3,6 +3,10 @@
 > Components generated from Ant Design Open Source Figma kit pages.
 > Visual language follows the kit; API shape is shadcn-like (React + Tailwind + cva).
 
+## Foundations
+
+- Colors: system palettes + product Brand / Functional / Neutral — `src/tokens/colors.ts` (from `figma/colors.json`); Storybook `Foundation/Colors`
+
 ## Components
 
 - [Button](./components/button/llm.txt): Trigger an operation — primary / default / dashed / text / link, danger, ghost, loading

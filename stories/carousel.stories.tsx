@@ -2,6 +2,9 @@ import type { CSSProperties } from "react"
 import type { Meta, StoryObj } from "@storybook/react"
 
 import { Carousel } from "@/components/ui/carousel"
+import { kitOverviewDemos } from "./_kit/overview-demos"
+import { OverviewCard } from "./_kit/overview-card"
+
 
 const contentStyle: CSSProperties = {
   margin: 0,
@@ -105,3 +108,19 @@ export const Fade: Story = {
     </Carousel>
   ),
 }
+
+export const KitOverview = {
+  name: "Kit Overview",
+  parameters: {
+    docs: {
+      description: {
+        story: "Mini demo from figma/component-overview.json",
+      },
+    },
+  },
+  render: () => (
+    <OverviewCard title={kitOverviewDemos["carousel"].title}>
+      {kitOverviewDemos["carousel"].render()}
+    </OverviewCard>
+  ),
+} as Story

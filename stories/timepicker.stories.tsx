@@ -2,6 +2,9 @@ import * as React from "react"
 import type { Meta, StoryObj } from "@storybook/react"
 
 import { TimePicker } from "@/components/ui/timepicker"
+import { kitOverviewDemos } from "./_kit/overview-demos"
+import { OverviewCard } from "./_kit/overview-card"
+
 
 const meta = {
   title: "Components/TimePicker",
@@ -103,3 +106,19 @@ export const Range: Story = {
     <TimePicker.RangePicker className="w-72" />
   ),
 }
+
+export const KitOverview = {
+  name: "Kit Overview",
+  parameters: {
+    docs: {
+      description: {
+        story: "Mini demo from figma/component-overview.json",
+      },
+    },
+  },
+  render: () => (
+    <OverviewCard title={kitOverviewDemos["timepicker"].title}>
+      {kitOverviewDemos["timepicker"].render()}
+    </OverviewCard>
+  ),
+} as Story

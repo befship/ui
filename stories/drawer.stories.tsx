@@ -3,6 +3,9 @@ import type { Meta, StoryObj } from "@storybook/react"
 
 import { Button } from "@/components/ui/button"
 import { Drawer, type DrawerPlacement } from "@/components/ui/drawer"
+import { kitOverviewDemos } from "./_kit/overview-demos"
+import { OverviewCard } from "./_kit/overview-card"
+
 
 const meta = {
   title: "Components/Drawer",
@@ -121,3 +124,20 @@ export const RenderInCurrentDom: Story = {
     )
   },
 }
+
+
+export const KitOverview = {
+  name: "Kit Overview",
+  parameters: {
+    docs: {
+      description: {
+        story: "Mini demo from figma/component-overview.json",
+      },
+    },
+  },
+  render: () => (
+    <OverviewCard title={kitOverviewDemos["drawer"].title}>
+      {kitOverviewDemos["drawer"].render()}
+    </OverviewCard>
+  ),
+} as Story

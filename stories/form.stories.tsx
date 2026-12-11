@@ -7,6 +7,9 @@ import { InputNumber } from "@/components/ui/input-number"
 import { Checkbox } from "@/components/ui/checkbox"
 import { Radio } from "@/components/ui/radio"
 import { Button } from "@/components/ui/button"
+import { kitOverviewDemos } from "./_kit/overview-demos"
+import { OverviewCard } from "./_kit/overview-card"
+
 
 const meta = {
   title: "Components/Form",
@@ -138,3 +141,20 @@ export const InlineLogin: Story = {
     </Form>
   ),
 }
+
+
+export const KitOverview = {
+  name: "Kit Overview",
+  parameters: {
+    docs: {
+      description: {
+        story: "Mini demo from figma/component-overview.json",
+      },
+    },
+  },
+  render: () => (
+    <OverviewCard title={kitOverviewDemos["form"].title}>
+      {kitOverviewDemos["form"].render()}
+    </OverviewCard>
+  ),
+} as Story

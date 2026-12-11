@@ -2,6 +2,9 @@ import type { Meta, StoryObj } from "@storybook/react"
 
 import { Button } from "@/components/ui/button"
 import { Dropdown } from "@/components/ui/dropdown"
+import { kitOverviewDemos } from "./_kit/overview-demos"
+import { OverviewCard } from "./_kit/overview-card"
+
 
 const items = [
   { key: "1", label: "1st menu item" },
@@ -81,3 +84,19 @@ export const ClickTrigger: Story = {
     children: <Button variant="primary">Click me</Button>,
   },
 }
+
+export const KitOverview = {
+  name: "Kit Overview",
+  parameters: {
+    docs: {
+      description: {
+        story: "Mini demo from figma/component-overview.json",
+      },
+    },
+  },
+  render: () => (
+    <OverviewCard title={kitOverviewDemos["dropdown"].title}>
+      {kitOverviewDemos["dropdown"].render()}
+    </OverviewCard>
+  ),
+} as unknown as Story

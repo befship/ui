@@ -3,6 +3,9 @@ import type { Meta, StoryObj } from "@storybook/react"
 
 import { Tabs } from "@/components/ui/tabs"
 import { Icon } from "@/components/ui/icon"
+import { kitOverviewDemos } from "./_kit/overview-demos"
+import { OverviewCard } from "./_kit/overview-card"
+
 
 const meta = {
   title: "Components/Tabs",
@@ -183,3 +186,20 @@ export const TabPaneComposition: Story = {
     </Tabs>
   ),
 }
+
+
+export const KitOverview = {
+  name: "Kit Overview",
+  parameters: {
+    docs: {
+      description: {
+        story: "Mini demo from figma/component-overview.json",
+      },
+    },
+  },
+  render: () => (
+    <OverviewCard title={kitOverviewDemos["tabs"].title}>
+      {kitOverviewDemos["tabs"].render()}
+    </OverviewCard>
+  ),
+} as Story

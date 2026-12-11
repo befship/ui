@@ -2,6 +2,9 @@ import * as React from "react"
 import type { Meta, StoryObj } from "@storybook/react"
 
 import { Checkbox } from "@/components/ui/checkbox"
+import { kitOverviewDemos } from "./_kit/overview-demos"
+import { OverviewCard } from "./_kit/overview-card"
+
 
 const meta = {
   title: "Components/Checkbox",
@@ -98,3 +101,19 @@ export const Controlled: Story = {
     )
   },
 }
+
+export const KitOverview = {
+  name: "Kit Overview",
+  parameters: {
+    docs: {
+      description: {
+        story: "Mini demo from figma/component-overview.json",
+      },
+    },
+  },
+  render: () => (
+    <OverviewCard title={kitOverviewDemos["checkbox"].title}>
+      {kitOverviewDemos["checkbox"].render()}
+    </OverviewCard>
+  ),
+} as Story

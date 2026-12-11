@@ -1,6 +1,9 @@
 import type { Meta, StoryObj } from "@storybook/react"
 
 import { Typography } from "@/components/ui/typography"
+import { kitOverviewDemos } from "./_kit/overview-demos"
+import { OverviewCard } from "./_kit/overview-card"
+
 
 const meta = {
   title: "Components/Typography",
@@ -79,3 +82,19 @@ export const Ellipsis: Story = {
     </Typography.Paragraph>
   ),
 }
+
+export const KitOverview = {
+  name: "Kit Overview",
+  parameters: {
+    docs: {
+      description: {
+        story: "Mini demo from figma/component-overview.json",
+      },
+    },
+  },
+  render: () => (
+    <OverviewCard title={kitOverviewDemos["typography"].title}>
+      {kitOverviewDemos["typography"].render()}
+    </OverviewCard>
+  ),
+} as Story

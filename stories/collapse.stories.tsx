@@ -3,6 +3,9 @@ import type { Meta, StoryObj } from "@storybook/react"
 
 import { Collapse } from "@/components/ui/collapse"
 import { Icon } from "@/components/ui/icon"
+import { kitOverviewDemos } from "./_kit/overview-demos"
+import { OverviewCard } from "./_kit/overview-card"
+
 
 const text = `
   A dog is a type of domesticated animal.
@@ -215,3 +218,19 @@ export const ItemsApi: Story = {
     />
   ),
 }
+
+export const KitOverview = {
+  name: "Kit Overview",
+  parameters: {
+    docs: {
+      description: {
+        story: "Mini demo from figma/component-overview.json",
+      },
+    },
+  },
+  render: () => (
+    <OverviewCard title={kitOverviewDemos["collapse"].title}>
+      {kitOverviewDemos["collapse"].render()}
+    </OverviewCard>
+  ),
+} as Story

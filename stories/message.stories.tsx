@@ -3,6 +3,9 @@ import type { Meta, StoryObj } from "@storybook/react"
 
 import { Button } from "@/components/ui/button"
 import { message } from "@/components/ui/message"
+import { kitOverviewDemos } from "./_kit/overview-demos"
+import { OverviewCard } from "./_kit/overview-card"
+
 
 function MessageDemo() {
   const [api, contextHolder] = message.useMessage()
@@ -100,3 +103,19 @@ export const StaticApi: Story = {
     </div>
   ),
 }
+
+export const KitOverview = {
+  name: "Kit Overview",
+  parameters: {
+    docs: {
+      description: {
+        story: "Mini demo from figma/component-overview.json",
+      },
+    },
+  },
+  render: () => (
+    <OverviewCard title={kitOverviewDemos["message"].title}>
+      {kitOverviewDemos["message"].render()}
+    </OverviewCard>
+  ),
+} as Story

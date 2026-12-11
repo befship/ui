@@ -2,6 +2,9 @@ import * as React from "react"
 import type { Meta, StoryObj } from "@storybook/react"
 
 import { Select, type SelectOption } from "@/components/ui/select"
+import { kitOverviewDemos } from "./_kit/overview-demos"
+import { OverviewCard } from "./_kit/overview-card"
+
 
 const options: SelectOption[] = [
   { value: "jack", label: "Jack" },
@@ -111,3 +114,20 @@ export const Controlled: Story = {
     )
   },
 }
+
+
+export const KitOverview = {
+  name: "Kit Overview",
+  parameters: {
+    docs: {
+      description: {
+        story: "Mini demo from figma/component-overview.json",
+      },
+    },
+  },
+  render: () => (
+    <OverviewCard title={kitOverviewDemos["select"].title}>
+      {kitOverviewDemos["select"].render()}
+    </OverviewCard>
+  ),
+} as Story

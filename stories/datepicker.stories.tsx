@@ -1,6 +1,9 @@
 import type { Meta, StoryObj } from "@storybook/react"
 
 import { DatePicker } from "@/components/ui/datepicker"
+import { kitOverviewDemos } from "./_kit/overview-demos"
+import { OverviewCard } from "./_kit/overview-card"
+
 
 const meta = {
   title: "Components/DatePicker",
@@ -63,3 +66,19 @@ export const Format: Story = {
     className: "w-64",
   },
 }
+
+export const KitOverview = {
+  name: "Kit Overview",
+  parameters: {
+    docs: {
+      description: {
+        story: "Mini demo from figma/component-overview.json",
+      },
+    },
+  },
+  render: () => (
+    <OverviewCard title={kitOverviewDemos["datepicker"].title}>
+      {kitOverviewDemos["datepicker"].render()}
+    </OverviewCard>
+  ),
+} as Story

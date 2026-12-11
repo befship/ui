@@ -3,6 +3,9 @@ import type { Meta, StoryObj } from "@storybook/react"
 
 import { Button } from "@/components/ui/button"
 import { Popover } from "@/components/ui/popover"
+import { kitOverviewDemos } from "./_kit/overview-demos"
+import { OverviewCard } from "./_kit/overview-card"
+
 
 const meta = {
   title: "Components/Popover",
@@ -107,3 +110,19 @@ export const Controlled: Story = {
     )
   },
 }
+
+export const KitOverview = {
+  name: "Kit Overview",
+  parameters: {
+    docs: {
+      description: {
+        story: "Mini demo from figma/component-overview.json",
+      },
+    },
+  },
+  render: () => (
+    <OverviewCard title={kitOverviewDemos["popover"].title}>
+      {kitOverviewDemos["popover"].render()}
+    </OverviewCard>
+  ),
+} as unknown as Story

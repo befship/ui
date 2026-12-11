@@ -2,6 +2,9 @@ import type { Meta, StoryObj } from "@storybook/react"
 
 import { Button } from "@/components/ui/button"
 import { Comment } from "@/components/ui/comment"
+import { kitOverviewDemos } from "./_kit/overview-demos"
+import { OverviewCard } from "./_kit/overview-card"
+
 
 const meta = {
   title: "Components/Comment",
@@ -114,3 +117,19 @@ export const ReplyEditor: Story = {
     />
   ),
 }
+
+export const KitOverview = {
+  name: "Kit Overview",
+  parameters: {
+    docs: {
+      description: {
+        story: "Mini demo from figma/component-overview.json",
+      },
+    },
+  },
+  render: () => (
+    <OverviewCard title={kitOverviewDemos["comment"].title}>
+      {kitOverviewDemos["comment"].render()}
+    </OverviewCard>
+  ),
+} as Story

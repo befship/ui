@@ -5,6 +5,8 @@ import {
   TreeSelect,
   type TreeSelectNode,
 } from "@/components/ui/tree-select"
+import { kitOverviewDemos } from "./_kit/overview-demos"
+import { OverviewCard } from "./_kit/overview-card"
 
 const treeData: TreeSelectNode[] = [
   {
@@ -142,3 +144,19 @@ export const AsynchronousLoading: Story = {
     )
   },
 }
+
+export const KitOverview = {
+  name: "Kit Overview",
+  parameters: {
+    docs: {
+      description: {
+        story: "Mini demo from figma/component-overview.json",
+      },
+    },
+  },
+  render: () => (
+    <OverviewCard title={kitOverviewDemos["tree-select"].title}>
+      {kitOverviewDemos["tree-select"].render()}
+    </OverviewCard>
+  ),
+} as Story

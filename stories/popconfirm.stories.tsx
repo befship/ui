@@ -5,6 +5,9 @@ import { Button } from "@/components/ui/button"
 import { Icon } from "@/components/ui/icon"
 import { Popconfirm } from "@/components/ui/popconfirm"
 import type { PopconfirmPlacement } from "@/components/ui/popconfirm"
+import { kitOverviewDemos } from "./_kit/overview-demos"
+import { OverviewCard } from "./_kit/overview-card"
+
 
 const meta = {
   title: "Components/Popconfirm",
@@ -128,3 +131,19 @@ export const CustomizeIcon: Story = {
     </Popconfirm>
   ),
 }
+
+export const KitOverview = {
+  name: "Kit Overview",
+  parameters: {
+    docs: {
+      description: {
+        story: "Mini demo from figma/component-overview.json",
+      },
+    },
+  },
+  render: () => (
+    <OverviewCard title={kitOverviewDemos["popconfirm"].title}>
+      {kitOverviewDemos["popconfirm"].render()}
+    </OverviewCard>
+  ),
+} as unknown as Story

@@ -5,6 +5,9 @@ import { List } from "@/components/ui/list"
 import { Avatar } from "@/components/ui/avatar"
 import { Card } from "@/components/ui/card"
 import { Icon } from "@/components/ui/icon"
+import { kitOverviewDemos } from "./_kit/overview-demos"
+import { OverviewCard } from "./_kit/overview-card"
+
 
 const meta = {
   title: "Components/List",
@@ -214,3 +217,20 @@ export const Loading: Story = {
     renderItem: () => null,
   },
 }
+
+
+export const KitOverview = {
+  name: "Kit Overview",
+  parameters: {
+    docs: {
+      description: {
+        story: "Mini demo from figma/component-overview.json",
+      },
+    },
+  },
+  render: () => (
+    <OverviewCard title={kitOverviewDemos["list"].title}>
+      {kitOverviewDemos["list"].render()}
+    </OverviewCard>
+  ),
+} as Story

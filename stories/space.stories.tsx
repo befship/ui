@@ -2,6 +2,9 @@ import type { Meta, StoryObj } from "@storybook/react"
 
 import { Button } from "@/components/ui/button"
 import { Space, Spacer } from "@/components/ui/space"
+import { kitOverviewDemos } from "./_kit/overview-demos"
+import { OverviewCard } from "./_kit/overview-card"
+
 
 const meta = {
   title: "Components/Space",
@@ -86,3 +89,20 @@ export const SpacerTokens: Story = {
     </div>
   ),
 }
+
+
+export const KitOverview = {
+  name: "Kit Overview",
+  parameters: {
+    docs: {
+      description: {
+        story: "Mini demo from figma/component-overview.json",
+      },
+    },
+  },
+  render: () => (
+    <OverviewCard title={kitOverviewDemos["space"].title}>
+      {kitOverviewDemos["space"].render()}
+    </OverviewCard>
+  ),
+} as Story

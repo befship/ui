@@ -1,6 +1,9 @@
 import type { Meta, StoryObj } from "@storybook/react"
 
 import { Anchor } from "@/components/ui/anchor"
+import { kitOverviewDemos } from "./_kit/overview-demos"
+import { OverviewCard } from "./_kit/overview-card"
+
 
 const sectionClass = "mb-8 scroll-mt-4 rounded border border-black/10 bg-white p-6"
 const items = [
@@ -113,3 +116,20 @@ export const OffsetTop: Story = {
     </div>
   ),
 }
+
+
+export const KitOverview = {
+  name: "Kit Overview",
+  parameters: {
+    docs: {
+      description: {
+        story: "Mini demo from figma/component-overview.json",
+      },
+    },
+  },
+  render: () => (
+    <OverviewCard title={kitOverviewDemos["anchor"].title}>
+      {kitOverviewDemos["anchor"].render()}
+    </OverviewCard>
+  ),
+} as Story

@@ -2,6 +2,9 @@ import type { CSSProperties } from "react"
 import type { Meta, StoryObj } from "@storybook/react"
 
 import { Layout } from "@/components/ui/layout"
+import { kitOverviewDemos } from "./_kit/overview-demos"
+import { OverviewCard } from "./_kit/overview-card"
+
 
 const meta = {
   title: "Components/Layout",
@@ -95,3 +98,20 @@ export const ResponsiveSider: Story = {
     </Layout>
   ),
 }
+
+
+export const KitOverview = {
+  name: "Kit Overview",
+  parameters: {
+    docs: {
+      description: {
+        story: "Mini demo from figma/component-overview.json",
+      },
+    },
+  },
+  render: () => (
+    <OverviewCard title={kitOverviewDemos["layout"].title}>
+      {kitOverviewDemos["layout"].render()}
+    </OverviewCard>
+  ),
+} as Story

@@ -2,6 +2,9 @@ import type { Meta, StoryObj } from "@storybook/react"
 import * as React from "react"
 
 import { Pagination } from "@/components/ui/pagination"
+import { kitOverviewDemos } from "./_kit/overview-demos"
+import { OverviewCard } from "./_kit/overview-card"
+
 
 const meta = {
   title: "Components/Pagination",
@@ -59,3 +62,19 @@ export const Controlled: Story = {
 export const Disabled: Story = {
   args: { disabled: true, total: 50, defaultCurrent: 1 },
 }
+
+export const KitOverview = {
+  name: "Kit Overview",
+  parameters: {
+    docs: {
+      description: {
+        story: "Mini demo from figma/component-overview.json",
+      },
+    },
+  },
+  render: () => (
+    <OverviewCard title={kitOverviewDemos["pagination"].title}>
+      {kitOverviewDemos["pagination"].render()}
+    </OverviewCard>
+  ),
+} as Story

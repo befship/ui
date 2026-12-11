@@ -3,6 +3,9 @@ import type { Meta, StoryObj } from "@storybook/react"
 import { Breadcrumb } from "@/components/ui/breadcrumb"
 import { Button } from "@/components/ui/button"
 import { PageHeader } from "@/components/ui/page-header"
+import { kitOverviewDemos } from "./_kit/overview-demos"
+import { OverviewCard } from "./_kit/overview-card"
+
 
 const meta = {
   title: "Components/PageHeader",
@@ -83,3 +86,19 @@ export const Transparent: Story = {
     className: "border-b border-border",
   },
 }
+
+export const KitOverview = {
+  name: "Kit Overview",
+  parameters: {
+    docs: {
+      description: {
+        story: "Mini demo from figma/component-overview.json",
+      },
+    },
+  },
+  render: () => (
+    <OverviewCard title={kitOverviewDemos["page-header"].title}>
+      {kitOverviewDemos["page-header"].render()}
+    </OverviewCard>
+  ),
+} as Story

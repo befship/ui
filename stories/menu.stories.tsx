@@ -3,6 +3,9 @@ import * as React from "react"
 
 import { Icon } from "@/components/ui/icon"
 import { Menu, type MenuItemType } from "@/components/ui/menu"
+import { kitOverviewDemos } from "./_kit/overview-demos"
+import { OverviewCard } from "./_kit/overview-card"
+
 
 const items: MenuItemType[] = [
   {
@@ -117,3 +120,20 @@ export const OpenCurrentOnly: Story = {
     )
   },
 }
+
+
+export const KitOverview = {
+  name: "Kit Overview",
+  parameters: {
+    docs: {
+      description: {
+        story: "Mini demo from figma/component-overview.json",
+      },
+    },
+  },
+  render: () => (
+    <OverviewCard title={kitOverviewDemos["menu"].title}>
+      {kitOverviewDemos["menu"].render()}
+    </OverviewCard>
+  ),
+} as Story

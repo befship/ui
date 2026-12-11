@@ -2,6 +2,9 @@ import * as React from "react"
 import type { Meta, StoryObj } from "@storybook/react"
 
 import { AutoComplete } from "@/components/ui/autocomplete"
+import { kitOverviewDemos } from "./_kit/overview-demos"
+import { OverviewCard } from "./_kit/overview-card"
+
 
 const meta = {
   title: "Components/AutoComplete",
@@ -66,3 +69,19 @@ export const CertainCategory: Story = {
     ],
   },
 }
+
+export const KitOverview = {
+  name: "Kit Overview",
+  parameters: {
+    docs: {
+      description: {
+        story: "Mini demo from figma/component-overview.json",
+      },
+    },
+  },
+  render: () => (
+    <OverviewCard title={kitOverviewDemos["autocomplete"].title}>
+      {kitOverviewDemos["autocomplete"].render()}
+    </OverviewCard>
+  ),
+} as Story

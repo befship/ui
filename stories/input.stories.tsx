@@ -3,6 +3,9 @@ import type { Meta, StoryObj } from "@storybook/react"
 
 import { Input } from "@/components/ui/input"
 import { Icon } from "@/components/ui/icon"
+import { kitOverviewDemos } from "./_kit/overview-demos"
+import { OverviewCard } from "./_kit/overview-card"
+
 
 const meta = {
   title: "Components/Input",
@@ -95,3 +98,20 @@ export const Disabled: Story = {
     defaultValue: "disabled",
   },
 }
+
+
+export const KitOverview = {
+  name: "Kit Overview",
+  parameters: {
+    docs: {
+      description: {
+        story: "Mini demo from figma/component-overview.json",
+      },
+    },
+  },
+  render: () => (
+    <OverviewCard title={kitOverviewDemos["input"].title}>
+      {kitOverviewDemos["input"].render()}
+    </OverviewCard>
+  ),
+} as Story

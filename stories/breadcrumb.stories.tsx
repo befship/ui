@@ -2,6 +2,9 @@ import type { Meta, StoryObj } from "@storybook/react"
 
 import { Breadcrumb } from "@/components/ui/breadcrumb"
 import { Icon } from "@/components/ui/icon"
+import { kitOverviewDemos } from "./_kit/overview-demos"
+import { OverviewCard } from "./_kit/overview-card"
+
 
 const meta = {
   title: "Components/Breadcrumb",
@@ -61,3 +64,19 @@ export const WithDropdown: Story = {
     ],
   },
 }
+
+export const KitOverview = {
+  name: "Kit Overview",
+  parameters: {
+    docs: {
+      description: {
+        story: "Mini demo from figma/component-overview.json",
+      },
+    },
+  },
+  render: () => (
+    <OverviewCard title={kitOverviewDemos["breadcrumb"].title}>
+      {kitOverviewDemos["breadcrumb"].render()}
+    </OverviewCard>
+  ),
+} as Story

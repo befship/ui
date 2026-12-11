@@ -3,6 +3,9 @@ import type { Meta, StoryObj } from "@storybook/react"
 
 import { Icon } from "@/components/ui/icon"
 import { Timeline } from "@/components/ui/timeline"
+import { kitOverviewDemos } from "./_kit/overview-demos"
+import { OverviewCard } from "./_kit/overview-card"
+
 
 const meta = {
   title: "Components/Timeline",
@@ -120,3 +123,19 @@ export const ItemsApi: Story = {
     />
   ),
 }
+
+export const KitOverview = {
+  name: "Kit Overview",
+  parameters: {
+    docs: {
+      description: {
+        story: "Mini demo from figma/component-overview.json",
+      },
+    },
+  },
+  render: () => (
+    <OverviewCard title={kitOverviewDemos["timeline"].title}>
+      {kitOverviewDemos["timeline"].render()}
+    </OverviewCard>
+  ),
+} as Story

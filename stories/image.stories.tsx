@@ -1,6 +1,9 @@
 import type { Meta, StoryObj } from "@storybook/react"
 
 import { Image } from "@/components/ui/image"
+import { kitOverviewDemos } from "./_kit/overview-demos"
+import { OverviewCard } from "./_kit/overview-card"
+
 
 const src =
   "https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png"
@@ -74,3 +77,20 @@ export const Ratios: Story = {
     </div>
   ),
 }
+
+
+export const KitOverview = {
+  name: "Kit Overview",
+  parameters: {
+    docs: {
+      description: {
+        story: "Mini demo from figma/component-overview.json",
+      },
+    },
+  },
+  render: () => (
+    <OverviewCard title={kitOverviewDemos["image"].title}>
+      {kitOverviewDemos["image"].render()}
+    </OverviewCard>
+  ),
+} as Story

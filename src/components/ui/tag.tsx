@@ -2,6 +2,7 @@ import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
 
 import { cn } from "@/lib/utils"
+import { lightPalette } from "@/tokens/colors"
 import { Icon } from "./icon"
 
 /**
@@ -30,23 +31,71 @@ export type TagPresetColor =
   | "geekblue"
   | "purple"
 
-/** Preset tokens from figma/tag.colors.json */
+/** Preset tokens aligned to figma/colors.json light palette (1 / 3 / 6). */
 const PRESET_COLORS: Record<
   TagPresetColor,
   { bg: string; border: string; fg: string }
 > = {
-  default: { bg: "#fafafa", border: "#d9d9d9", fg: "rgba(0,0,0,0.85)" },
-  magenta: { bg: "#fff0f6", border: "#ffadd2", fg: "#eb2f96" },
-  red: { bg: "#fff1f0", border: "#ffa39e", fg: "#f5222d" },
-  volcano: { bg: "#fff2e8", border: "#ffbb96", fg: "#fa541c" },
-  orange: { bg: "#fff7e6", border: "#ffd591", fg: "#fa8c16" },
-  gold: { bg: "#fffbe6", border: "#ffe58f", fg: "#faad14" },
-  lime: { bg: "#fcffe6", border: "#eaff8f", fg: "#a0d911" },
-  green: { bg: "#f6ffed", border: "#b7eb8f", fg: "#52c41a" },
-  cyan: { bg: "#e6fffb", border: "#87e8de", fg: "#13c2c2" },
-  blue: { bg: "#e6f7ff", border: "#91d5ff", fg: "#1890ff" },
-  geekblue: { bg: "#f0f5ff", border: "#adc6ff", fg: "#2f54eb" },
-  purple: { bg: "#f9f0ff", border: "#d3adf7", fg: "#722ed1" },
+  default: {
+    bg: lightPalette["gray-2"],
+    border: lightPalette["gray-5"],
+    fg: "rgba(0,0,0,0.85)",
+  },
+  magenta: {
+    bg: lightPalette["magenta-1"],
+    border: lightPalette["magenta-3"],
+    fg: lightPalette["magenta-6"],
+  },
+  red: {
+    bg: lightPalette["red-1"],
+    border: lightPalette["red-3"],
+    fg: lightPalette["red-6"],
+  },
+  volcano: {
+    bg: lightPalette["volcano-1"],
+    border: lightPalette["volcano-3"],
+    fg: lightPalette["volcano-6"],
+  },
+  orange: {
+    bg: lightPalette["orange-1"],
+    border: lightPalette["orange-3"],
+    fg: lightPalette["orange-6"],
+  },
+  gold: {
+    bg: lightPalette["gold-1"],
+    border: lightPalette["gold-3"],
+    fg: lightPalette["gold-6"],
+  },
+  lime: {
+    bg: lightPalette["lime-1"],
+    border: lightPalette["lime-3"],
+    fg: lightPalette["lime-6"],
+  },
+  green: {
+    bg: lightPalette["green-1"],
+    border: lightPalette["green-3"],
+    fg: lightPalette["green-6"],
+  },
+  cyan: {
+    bg: lightPalette["cyan-1"],
+    border: lightPalette["cyan-3"],
+    fg: lightPalette["cyan-6"],
+  },
+  blue: {
+    bg: lightPalette["blue-1"],
+    border: lightPalette["blue-3"],
+    fg: lightPalette["blue-6"],
+  },
+  geekblue: {
+    bg: lightPalette["geekblue-1"],
+    border: lightPalette["geekblue-3"],
+    fg: lightPalette["geekblue-6"],
+  },
+  purple: {
+    bg: lightPalette["purple-1"],
+    border: lightPalette["purple-3"],
+    fg: lightPalette["purple-6"],
+  },
 }
 
 const tagVariants = cva(

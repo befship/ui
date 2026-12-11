@@ -2,6 +2,9 @@ import * as React from "react"
 import type { Meta, StoryObj } from "@storybook/react"
 
 import { Calendar } from "@/components/ui/calendar"
+import { kitOverviewDemos } from "./_kit/overview-demos"
+import { OverviewCard } from "./_kit/overview-card"
+
 
 const meta = {
   title: "Components/Calendar",
@@ -115,3 +118,19 @@ export const CustomHeader: Story = {
     />
   ),
 }
+
+export const KitOverview = {
+  name: "Kit Overview",
+  parameters: {
+    docs: {
+      description: {
+        story: "Mini demo from figma/component-overview.json",
+      },
+    },
+  },
+  render: () => (
+    <OverviewCard title={kitOverviewDemos["calendar"].title}>
+      {kitOverviewDemos["calendar"].render()}
+    </OverviewCard>
+  ),
+} as Story

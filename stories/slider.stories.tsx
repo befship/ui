@@ -4,6 +4,9 @@ import type { Meta, StoryObj } from "@storybook/react"
 import { Slider } from "@/components/ui/slider"
 import { InputNumber } from "@/components/ui/input-number"
 import { Icon } from "@/components/ui/icon"
+import { kitOverviewDemos } from "./_kit/overview-demos"
+import { OverviewCard } from "./_kit/overview-card"
+
 
 const meta = {
   title: "Components/Slider",
@@ -147,3 +150,20 @@ export const Step: Story = {
     className: "max-w-[240px]",
   },
 }
+
+
+export const KitOverview = {
+  name: "Kit Overview",
+  parameters: {
+    docs: {
+      description: {
+        story: "Mini demo from figma/component-overview.json",
+      },
+    },
+  },
+  render: () => (
+    <OverviewCard title={kitOverviewDemos["slider"].title}>
+      {kitOverviewDemos["slider"].render()}
+    </OverviewCard>
+  ),
+} as Story

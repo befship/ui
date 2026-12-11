@@ -2,6 +2,9 @@ import type { Meta, StoryObj } from "@storybook/react"
 
 import { Button } from "@/components/ui/button"
 import { Empty } from "@/components/ui/empty"
+import { kitOverviewDemos } from "./_kit/overview-demos"
+import { OverviewCard } from "./_kit/overview-card"
+
 
 const meta = {
   title: "Components/Empty",
@@ -43,3 +46,20 @@ export const CustomImageUrl: Story = {
     description: "Custom image source",
   },
 }
+
+
+export const KitOverview = {
+  name: "Kit Overview",
+  parameters: {
+    docs: {
+      description: {
+        story: "Mini demo from figma/component-overview.json",
+      },
+    },
+  },
+  render: () => (
+    <OverviewCard title={kitOverviewDemos["empty"].title}>
+      {kitOverviewDemos["empty"].render()}
+    </OverviewCard>
+  ),
+} as Story

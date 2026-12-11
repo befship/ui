@@ -3,6 +3,9 @@ import type { Meta, StoryObj } from "@storybook/react"
 
 import { Button } from "@/components/ui/button"
 import { Transfer, type TransferItem } from "@/components/ui/transfer"
+import { kitOverviewDemos } from "./_kit/overview-demos"
+import { OverviewCard } from "./_kit/overview-card"
+
 
 const mockData: TransferItem[] = Array.from({ length: 14 }, (_, i) => ({
   key: String(i),
@@ -102,3 +105,19 @@ export const Disabled: Story = {
     render: (item) => item.title as string,
   },
 }
+
+export const KitOverview = {
+  name: "Kit Overview",
+  parameters: {
+    docs: {
+      description: {
+        story: "Mini demo from figma/component-overview.json",
+      },
+    },
+  },
+  render: () => (
+    <OverviewCard title={kitOverviewDemos["transfer"].title}>
+      {kitOverviewDemos["transfer"].render()}
+    </OverviewCard>
+  ),
+} as Story

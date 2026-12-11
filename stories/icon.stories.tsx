@@ -2,6 +2,9 @@ import type { Meta, StoryObj } from "@storybook/react"
 import { useMemo, useState } from "react"
 
 import { Icon, listIcons } from "@/components/ui/icon"
+import { kitOverviewDemos } from "./_kit/overview-demos"
+import { OverviewCard } from "./_kit/overview-card"
+
 
 const meta = {
   title: "Components/Icon",
@@ -100,3 +103,20 @@ export const AllIcons: Story = {
   render: () => <Gallery />,
   parameters: { layout: "fullscreen" },
 }
+
+
+export const KitOverview = {
+  name: "Kit Overview",
+  parameters: {
+    docs: {
+      description: {
+        story: "Mini demo from figma/component-overview.json",
+      },
+    },
+  },
+  render: () => (
+    <OverviewCard title={kitOverviewDemos["icon"].title}>
+      {kitOverviewDemos["icon"].render()}
+    </OverviewCard>
+  ),
+} as Story

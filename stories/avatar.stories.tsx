@@ -4,6 +4,9 @@ import type { Meta, StoryObj } from "@storybook/react"
 import { Avatar } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
 import { Icon } from "@/components/ui/icon"
+import { kitOverviewDemos } from "./_kit/overview-demos"
+import { OverviewCard } from "./_kit/overview-card"
+
 
 const meta = {
   title: "Components/Avatar",
@@ -150,3 +153,19 @@ export const Group: Story = {
     </div>
   ),
 }
+
+export const KitOverview = {
+  name: "Kit Overview",
+  parameters: {
+    docs: {
+      description: {
+        story: "Mini demo from figma/component-overview.json",
+      },
+    },
+  },
+  render: () => (
+    <OverviewCard title={kitOverviewDemos["avatar"].title}>
+      {kitOverviewDemos["avatar"].render()}
+    </OverviewCard>
+  ),
+} as Story

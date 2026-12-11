@@ -1,6 +1,9 @@
 import type { Meta, StoryObj } from "@storybook/react"
 
 import { Cascader, type CascaderOption } from "@/components/ui/cascader"
+import { kitOverviewDemos } from "./_kit/overview-demos"
+import { OverviewCard } from "./_kit/overview-card"
+
 
 const options: CascaderOption[] = [
   {
@@ -87,3 +90,19 @@ export const DisabledOption: Story = {
     className: "w-[210px]",
   },
 }
+
+export const KitOverview = {
+  name: "Kit Overview",
+  parameters: {
+    docs: {
+      description: {
+        story: "Mini demo from figma/component-overview.json",
+      },
+    },
+  },
+  render: () => (
+    <OverviewCard title={kitOverviewDemos["cascader"].title}>
+      {kitOverviewDemos["cascader"].render()}
+    </OverviewCard>
+  ),
+} as Story

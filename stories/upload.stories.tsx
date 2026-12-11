@@ -4,6 +4,9 @@ import type { Meta, StoryObj } from "@storybook/react"
 import { Button } from "@/components/ui/button"
 import { Icon } from "@/components/ui/icon"
 import { Upload, type UploadFile } from "@/components/ui/upload"
+import { kitOverviewDemos } from "./_kit/overview-demos"
+import { OverviewCard } from "./_kit/overview-card"
+
 
 const meta = {
   title: "Components/Upload",
@@ -110,3 +113,20 @@ export const Drag: Story = {
     <Upload type="drag" multiple beforeUpload={() => false} />
   ),
 }
+
+
+export const KitOverview = {
+  name: "Kit Overview",
+  parameters: {
+    docs: {
+      description: {
+        story: "Mini demo from figma/component-overview.json",
+      },
+    },
+  },
+  render: () => (
+    <OverviewCard title={kitOverviewDemos["upload"].title}>
+      {kitOverviewDemos["upload"].render()}
+    </OverviewCard>
+  ),
+} as Story

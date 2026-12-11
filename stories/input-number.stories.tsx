@@ -3,6 +3,9 @@ import type { Meta, StoryObj } from "@storybook/react"
 
 import { InputNumber } from "@/components/ui/input-number"
 import { Button } from "@/components/ui/button"
+import { kitOverviewDemos } from "./_kit/overview-demos"
+import { OverviewCard } from "./_kit/overview-card"
+
 
 const meta = {
   title: "Components/InputNumber",
@@ -70,3 +73,19 @@ export const Addon: Story = {
     </div>
   ),
 }
+
+export const KitOverview = {
+  name: "Kit Overview",
+  parameters: {
+    docs: {
+      description: {
+        story: "Mini demo from figma/component-overview.json",
+      },
+    },
+  },
+  render: () => (
+    <OverviewCard title={kitOverviewDemos["input-number"].title}>
+      {kitOverviewDemos["input-number"].render()}
+    </OverviewCard>
+  ),
+} as Story

@@ -2,6 +2,9 @@ import type { ReactNode } from "react"
 import type { Meta, StoryObj } from "@storybook/react"
 
 import { Col, Row } from "@/components/ui/grid"
+import { kitOverviewDemos } from "./_kit/overview-demos"
+import { OverviewCard } from "./_kit/overview-card"
+
 
 const meta = {
   title: "Components/Grid",
@@ -141,3 +144,20 @@ export const Responsive: Story = {
     </Row>
   ),
 }
+
+
+export const KitOverview = {
+  name: "Kit Overview",
+  parameters: {
+    docs: {
+      description: {
+        story: "Mini demo from figma/component-overview.json",
+      },
+    },
+  },
+  render: () => (
+    <OverviewCard title={kitOverviewDemos["grid"].title}>
+      {kitOverviewDemos["grid"].render()}
+    </OverviewCard>
+  ),
+} as Story
