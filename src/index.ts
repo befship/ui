@@ -198,10 +198,21 @@ export {
 } from "@/components/ui/select"
 export {
   TreeSelect,
-  treeNodeVariants,
+  treeNodeVariants as treeSelectNodeVariants,
   type TreeSelectProps,
   type TreeSelectNode,
 } from "@/components/ui/tree-select"
+export {
+  Tree,
+  DirectoryTree,
+  treeNodeVariants,
+  type TreeProps,
+  type TreeDataNode,
+  type TreeNodeIconProps,
+  type TreeCheckInfo,
+  type TreeSelectInfo,
+  type TreeExpandInfo,
+} from "@/components/ui/tree"
 export {
   Switch,
   switchTrackVariants,
@@ -398,6 +409,23 @@ export {
   type ListItemLayout,
   type ListGridType,
 } from "@/components/ui/list"
+export {
+  Table,
+  tableCellVariants,
+  tableRowVariants,
+  type TableProps,
+  type TableSize,
+  type ColumnsType,
+  type ColumnType,
+  type ColumnFilterItem,
+  type TablePaginationConfig,
+  type TableRowSelection,
+  type ExpandableConfig,
+  type TableLocale,
+  type SortOrder,
+  type AlignType,
+  type Key as TableKey,
+} from "@/components/ui/table"
 export {
   Segmented,
   segmentedGroupVariants,

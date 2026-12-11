@@ -1,0 +1,149 @@
+# Table
+
+> A table displays rows of data.
+
+**Source**: Ant Design Open Source kit · page `Table` (`figma/table.json`)
+**Import**: `import { Table } from "@/components/ui/table"`
+**Visual**: Ant Design kit (Table/Column-Based · Table-Cell · Toolbar · _sorter) · **API shape**: Ant Design Table
+
+## Principles
+
+- Principles frame was empty in this page export; Usage defines scenarios.
+- Prefer structured `columns` + `dataSource` over ad-hoc markup tables when sorting, filtering, or pagination matter.
+
+## When to use
+
+- To display a collection of structured data.
+- To sort, search, paginate, filter data.
+
+## How to use
+
+Specify `dataSource` of Table as an array of data and `columns` describing each field (`title`, `dataIndex`, optional `render` / `sorter` / `filters`).
+
+## Do & Don't
+
+| Do | Don't |
+| --- | --- |
+| Give each row a stable `rowKey` | Rely on array index when data reorders |
+| Use `pagination={false}` for short static lists | Paginate tiny datasets just because the sticker sheet shows it |
+| Map Figma `medium` → `size="middle"` | Invent a `size="medium"` prop |
+
+## Examples
+
+### Basic
+
+```tsx
+const dataSource = [
+  { key: "1", name: "Mike", age: 32, address: "10 Downing Street" },
+  { key: "2", name: "John", age: 42, address: "10 Downing Street" },
+]
+
+const columns = [
+  { title: "Name", dataIndex: "name", key: "name" },
+  { title: "Age", dataIndex: "age", key: "age" },
+  { title: "Address", dataIndex: "address", key: "address" },
+]
+
+<Table dataSource={dataSource} columns={columns} />
+```
+
+### Size / Bordered / Loading
+
+```tsx
+<Table size="small" dataSource={data} columns={columns} />
+<Table size="middle" bordered dataSource={data} columns={columns} />
+<Table loading dataSource={data} columns={columns} />
+```
+
+### Sort / Filter / Selection / Expand
+
+```tsx
+<Table
+  rowSelection={{ type: "checkbox" }}
+  expandable={{
+    expandedRowRender: (record) => <p>{record.address}</p>,
+  }}
+  columns={[
+    {
+      title: "Name",
+      dataIndex: "name",
+      sorter: (a, b) => a.name.localeCompare(b.name),
+      filters: [
+        { text: "Mike", value: "Mike" },
+        { text: "John", value: "John" },
+      ],
+      onFilter: (value, record) => record.name === value,
+    },
+    { title: "Age", dataIndex: "age", sorter: (a, b) => a.age - b.age },
+  ]}
+  dataSource={data}
+/>
+```
+
+### Toolbar title + pagination
+
+```tsx
+<Table
+  title={() => "Table title"}
+  pagination={{ pageSize: 5, showSizeChanger: true }}
+  dataSource={data}
+  columns={columns}
+/>
+```
+
+## API Reference
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `columns` | `ColumnsType` | `[]` | Column defs (`title`, `dataIndex`, `render`, …) |
+| `dataSource` | `object[]` | `[]` | Row data |
+| `rowKey` | `string \| fn` | `"key"` | Unique row id |
+| `size` | `"large" \| "middle" \| "small"` | `"middle"` | Figma Size (medium→middle) |
+| `bordered` | `boolean` | `false` | Outer + cell borders |
+| `loading` | `boolean` | `false` | Overlay spinner |
+| `pagination` | `false \| TablePaginationConfig` | `{}` | Figma Pagination; `false` hides |
+| `title` / `footer` | `ReactNode \| fn` | | Figma Toolbar title / footer |
+| `showHeader` | `boolean` | `true` | |
+| `rowSelection` | `TableRowSelection` | | Checkbox / radio selection |
+| `expandable` | `ExpandableConfig` | | Expandable rows |
+| `scroll` | `{ x?, y? }` | | Scroll container |
+| `sticky` | `boolean \| { offsetHeader? }` | | Sticky header |
+| `locale` | `{ emptyText? }` | | Empty copy |
+| `onChange` | `(pagination, filters, sorter, extra) => void` | | Sort / filter / page |
+| `onRow` / `onHeaderRow` | | | Row / header props |
+| `className` / `style` | | | |
+
+### Column
+
+| Field | Description |
+| --- | --- |
+| `title` / `dataIndex` / `key` / `width` / `align` / `ellipsis` | Layout |
+| `sorter` / `sortOrder` / `defaultSortOrder` | Figma Header Sorter + `_sorter` |
+| `filters` / `onFilter` / `filteredValue` | Figma Header Filter + `_filter` |
+| `render` / `onCell` / `onHeaderCell` | Custom cells |
+| `fixed` | API accepted; sticky column paint deferred |
+
+## Variants (design)
+
+| Figma | Prop |
+| --- | --- |
+| `Table/Column-Based` Size=large\|medium\|small | `size` large\|middle\|small |
+| Pagination=true\|false | `pagination` / `false` |
+| Toolbar=true\|false | `title` present / absent |
+| Header Sorter / Filter | `column.sorter` / `column.filters` |
+| Row Hover | CSS `#fafafa` |
+| Row Expandable | `expandable` |
+
+## Accessibility
+
+- Header sort controls are clickable `th` with visible sorter icons; filter uses a button-like icon.
+- Selection uses native-styled `Checkbox` with `aria-checked` / indeterminate for select-all.
+- Expand control exposes `aria-expanded`.
+- Loading overlay uses `aria-label="Loading"`.
+
+## Related
+
+- `Pagination` — footer pager
+- `Checkbox` — row selection
+- `Empty` — empty state
+- Cell stickers (Tags / Status / Progress / Switch) compose via `column.render`

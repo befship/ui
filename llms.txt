@@ -37,6 +37,7 @@
 - [Rate](./components/rate/llm.txt): Star rating — count 3–5, half star, clear, custom character
 - [Select](./components/select/llm.txt): Dropdown select — search, multiple, tags, option groups, sizes
 - [TreeSelect](./components/tree-select/llm.txt): Tree selection — treeData, multiple, checkable, async load
+- [Tree](./components/tree/llm.txt): Hierarchical list — checkable, showLine, showIcon, directory, async load
 - [Badge](./components/badge/llm.txt): Count / status / dot / ribbon — overflow, showZero, colors
 - [Avatar](./components/avatar/llm.txt): Image / icon / letter — sizes, shapes, Avatar.Group
 - [Empty](./components/empty/llm.txt): Empty state placeholder — image presets, description, extra
@@ -54,6 +55,7 @@
 - [Image](./components/image/llm.txt): Previewable image — placeholder, fallback, PreviewGroup
 - [Tabs](./components/tabs/llm.txt): View switching — line / card / editable-card, positions
 - [List](./components/list/llm.txt): Related content list — sizes, Meta, loadMore, grid
+- [Table](./components/table/llm.txt): Structured data grid — sizes, sort, filter, selection, expandable, pagination
 - [Segmented](./components/segmented/llm.txt): Single-option control — sizes, block, icons, disabled
 - [Skeleton](./components/skeleton/llm.txt): Loading placeholder — avatar, paragraph, Button/Input/Image, active
 - [Progress](./components/progress/llm.txt): Operation progress — line / circle / dashboard, status

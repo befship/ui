@@ -1,0 +1,137 @@
+# Tree
+
+> A hierarchical list structure component.
+
+**Source**: Ant Design Open Source kit · page `Tree` (`figma/tree.json`)
+**Import**: `import { Tree } from "@/components/ui/tree"`
+**Visual**: Ant Design kit (Tree / Treenode / Tree-Switcher) · **API shape**: Ant Design Tree + DirectoryTree
+
+## Principles
+
+- Principles frame was empty in this page export; Usage defines scenarios.
+- Represent hierarchical relationships (directories, org charts, taxonomies) with expand / collapse / select.
+
+## When to use
+
+- Almost anything with hierarchy: directories, organization hierarchies, biological classifications, countries, etc.
+- Expand, collapse, and select tree nodes; optionally check nodes or show connecting lines.
+
+## Do & Don't
+
+| Do | Don't |
+| --- | --- |
+| Use `treeData` with stable `key`s | Rely on index-only keys when data reshuffles |
+| Use `checkable` when parent/child check sync matters | Mix unclear row-click vs checkbox affordances |
+| Use `Tree.DirectoryTree` for file-explorer UX | Force folder icons via one-off `icon` on every node unless customized |
+
+## Examples
+
+### Basic
+
+```tsx
+<Tree
+  defaultExpandedKeys={["0-0-0"]}
+  defaultSelectedKeys={["0-0-0"]}
+  treeData={treeData}
+/>
+```
+
+### Checkable / Controlled
+
+```tsx
+<Tree checkable defaultCheckedKeys={["0-0-0"]} treeData={treeData} />
+<Tree
+  checkable
+  checkedKeys={checkedKeys}
+  onCheck={setCheckedKeys}
+  treeData={treeData}
+/>
+```
+
+### showLine / showIcon / async load
+
+```tsx
+<Tree showLine treeData={treeData} />
+<Tree showIcon showLeafIcon treeData={treeData} />
+<Tree
+  treeData={treeData}
+  loadData={async (node) => {
+    /* fetch children into treeData */
+  }}
+/>
+```
+
+### Directory / Search filter
+
+```tsx
+<Tree.DirectoryTree defaultExpandAll treeData={treeData} />
+<Tree
+  treeData={treeData}
+  filterTreeNode={(node) =>
+    String(node.title).toLowerCase().includes(search.toLowerCase())
+  }
+/>
+```
+
+## API Reference
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `treeData` | `TreeDataNode[]` | `[]` | Hierarchical nodes (`key`, `title`, `children`, …) |
+| `checkable` | `boolean` | `false` | Figma Checkable |
+| `showIcon` | `boolean` | `false` | Figma Show Icon |
+| `showLeafIcon` | `boolean \| ReactNode` | `true` | Figma ⬑ Leaf Only |
+| `showLine` | `boolean \| { showLeafIcon? }` | `false` | Figma Show Line (square switcher) |
+| `multiple` | `boolean` | `false` | Multi-select (also ctrl/cmd) |
+| `selectable` | `boolean` | `true` | |
+| `disabled` | `boolean` | `false` | |
+| `directory` | `boolean` | `false` | Or use `Tree.DirectoryTree` |
+| `expandedKeys` / `defaultExpandedKeys` | `Key[]` | | Treenode Expanded |
+| `defaultExpandAll` | `boolean` | `false` | |
+| `selectedKeys` / `defaultSelectedKeys` | `Key[]` | | Treenode Selected |
+| `checkedKeys` / `defaultCheckedKeys` | `Key[] \| { checked, halfChecked }` | | |
+| `checkStrictly` | `boolean` | `false` | Parent/child check independent |
+| `loadData` | `(node) => Promise<void>` | | Expand to load |
+| `filterTreeNode` | `false \| (node) => boolean` | | Searchable Tree |
+| `switcherIcon` | `ReactNode \| fn` | | Customize expand icon |
+| `icon` / `titleRender` | | | Customize Icon / title |
+| `height` | `number` | | Virtual scroll container max-height |
+| `blockNode` | `boolean` | `false` | Full-width node hit area |
+| `className` / `style` | | | |
+
+### TreeDataNode
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `key` | `Key` | Required |
+| `title` | `ReactNode` | |
+| `children` | `TreeDataNode[]` | |
+| `disabled` | `boolean` | |
+| `selectable` / `checkable` | `boolean` | |
+| `disableCheckbox` | `boolean` | |
+| `icon` | `ReactNode \| fn` | |
+| `isLeaf` | `boolean` | |
+
+## Variants (design)
+
+| Figma | Prop |
+| --- | --- |
+| Show Icon | `showIcon` |
+| ⬑ Leaf Only | `showLeafIcon` |
+| Checkable | `checkable` |
+| Show Line | `showLine` |
+| Roots 1–8 | sticker only |
+| Tree-Switcher caret / square | default caret; `showLine` → plus/minus-square |
+| Selected / Expanded / Disabled | `selectedKeys` / `expandedKeys` / `disabled` |
+
+## Accessibility
+
+- Root `role="tree"`; nodes `role="treeitem"` with `aria-expanded` / `aria-selected` / `aria-disabled`
+- Expand/collapse is a separate button; checkboxes reuse Checkbox
+- Directory mode still exposes select + expand on the row
+
+## Related
+
+- TreeSelect for selecting tree values in a dropdown
+- Cascader for path-style cascade menus
+- Checkbox for checkable node UI

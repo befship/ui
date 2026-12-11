@@ -57,6 +57,8 @@ import { Timeline } from "@/components/ui/timeline"
 import { TimePicker } from "@/components/ui/timepicker"
 import { Tooltip } from "@/components/ui/tooltip"
 import { Transfer } from "@/components/ui/transfer"
+import { Table } from "@/components/ui/table"
+import { Tree } from "@/components/ui/tree"
 import { TreeSelect } from "@/components/ui/tree-select"
 import { Typography } from "@/components/ui/typography"
 import { Upload } from "@/components/ui/upload"
@@ -309,6 +311,26 @@ function DemoTreeSelect() {
   )
 }
 
+function DemoTree() {
+  return (
+    <Tree
+      className="w-40"
+      defaultExpandedKeys={["0-0"]}
+      defaultSelectedKeys={["0-0-0"]}
+      treeData={[
+        {
+          title: "parent 1",
+          key: "0-0",
+          children: [
+            { title: "leaf", key: "0-0-0" },
+            { title: "leaf", key: "0-0-1" },
+          ],
+        },
+      ]}
+    />
+  )
+}
+
 function DemoTransfer() {
   const data = Array.from({ length: 4 }).map((_, i) => ({
     key: String(i),
@@ -439,6 +461,24 @@ function DemoList() {
       className="w-40 bg-white"
       dataSource={["Item 1", "Item 2"]}
       renderItem={(item) => <List.Item>{item}</List.Item>}
+    />
+  )
+}
+
+function DemoTable() {
+  return (
+    <Table
+      size="small"
+      pagination={false}
+      className="w-48 bg-white"
+      dataSource={[
+        { key: "1", name: "A", age: 1 },
+        { key: "2", name: "B", age: 2 },
+      ]}
+      columns={[
+        { title: "Name", dataIndex: "name", key: "name" },
+        { title: "Age", dataIndex: "age", key: "age" },
+      ]}
     />
   )
 }
@@ -691,6 +731,11 @@ export const kitOverviewDemos: Record<
     category: "Data Entry",
     render: () => <DemoTreeSelect />,
   },
+  tree: {
+    title: "Tree",
+    category: "Data Display",
+    render: () => <DemoTree />,
+  },
   transfer: {
     title: "Transfer",
     category: "Data Entry",
@@ -737,6 +782,7 @@ export const kitOverviewDemos: Record<
   empty: { title: "Empty", category: "Data Display", render: () => <DemoEmpty /> },
   image: { title: "Image", category: "Data Display", render: () => <DemoImage /> },
   list: { title: "List", category: "Data Display", render: () => <DemoList /> },
+  table: { title: "Table", category: "Data Display", render: () => <DemoTable /> },
   popover: {
     title: "Popover",
     category: "Data Display",

@@ -1,0 +1,117 @@
+{
+  "sourcePage": "Table",
+  "sourceFile": "figma/table.json",
+  "componentSetId": "54216:1714",
+  "componentSetName": "Table/Column-Based",
+  "relatedSets": [
+    "Table/Row-Based",
+    "Table-Toolbar",
+    "Components/Table-Cell/Header",
+    "Components/Table-Cell/Text",
+    "Components/Table-Cell/Checkbox",
+    "Components/Table-Cell/Action",
+    ".Components/Table-Cell/Expand Icon",
+    "Components/Table-Row/03-Cols",
+    "_sorter",
+    "_filter"
+  ],
+  "codePath": "src/components/ui/table.tsx",
+  "llmPath": "components/table/llm.txt",
+  "axes": {
+    "Size": {
+      "figma": "VARIANT",
+      "options": ["large", "medium", "small"],
+      "prop": "size",
+      "map": {
+        "large": "large",
+        "medium": "middle",
+        "small": "small"
+      }
+    },
+    "Pagination": {
+      "figma": "VARIANT",
+      "options": ["false", "true"],
+      "prop": "pagination"
+    },
+    "Toolbar": {
+      "figma": "VARIANT",
+      "options": ["false", "true"],
+      "prop": "title"
+    },
+    "Header.Sorter": {
+      "figma": "VARIANT",
+      "options": ["false", "true"],
+      "prop": "column.sorter"
+    },
+    "Header.Filter": {
+      "figma": "VARIANT",
+      "options": ["false", "true"],
+      "prop": "column.filters / onFilter"
+    },
+    "Header.Search": {
+      "figma": "VARIANT",
+      "options": ["false", "true"],
+      "prop": "column.filterDropdown (deferred)"
+    },
+    "Row.Hover": {
+      "figma": "VARIANT",
+      "options": ["false", "true"],
+      "prop": null,
+      "note": "CSS :hover #fafafa"
+    },
+    "Row.Expandable": {
+      "figma": "VARIANT",
+      "options": ["false", "true"],
+      "prop": "expandable"
+    },
+    "Cell.Align": {
+      "figma": "VARIANT",
+      "options": ["left", "center", "right"],
+      "prop": "column.align"
+    },
+    "Cell.Fixed": {
+      "figma": "VARIANT",
+      "options": ["false", "true"],
+      "prop": "column.fixed (visual deferred)",
+      "note": "API accepted; sticky column paint deferred"
+    }
+  },
+  "usageFeatures": [
+    "Basic dataSource + columns",
+    "JSX style",
+    "Selection",
+    "Sort & filter",
+    "Pagination",
+    "Expandable rows",
+    "Sizes",
+    "Bordered",
+    "Loading",
+    "title / footer",
+    "scroll",
+    "Empty"
+  ],
+  "tokens": {
+    "headerFill": "#fafafa",
+    "border": "rgba(0,0,0,0.06)",
+    "text": "14/22 rgba(0,0,0,0.85)",
+    "rowHover": "#fafafa",
+    "rowSelected": "#e6f7ff",
+    "cellPad": {
+      "small": 8,
+      "middle": 12,
+      "large": 16
+    },
+    "cellHeight": {
+      "small": 39,
+      "middle": 47,
+      "large": 55
+    },
+    "toolbarPad": "20/8",
+    "link": "#1890ff"
+  },
+  "textStats": {
+    "principles": 0,
+    "usage": 481
+  },
+  "variantCount": 12
+}

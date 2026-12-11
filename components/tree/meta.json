@@ -1,0 +1,89 @@
+{
+  "sourcePage": "Tree",
+  "sourceFile": "figma/tree.json",
+  "componentSetId": "50048:723",
+  "componentSetName": "Tree",
+  "relatedSets": [
+    "Treenode/1st-Level",
+    "Treenode/2nd-Level",
+    "Treenode/3rd-Level",
+    "Treenode/4th-Level",
+    "Treenode/Final-Level",
+    "Component/Tree-Switcher"
+  ],
+  "codePath": "src/components/ui/tree.tsx",
+  "llmPath": "components/tree/llm.txt",
+  "axes": {
+    "Show Icon": {
+      "figma": "VARIANT",
+      "options": ["true", "false"],
+      "prop": "showIcon"
+    },
+    "⬑ Leaf Only": {
+      "figma": "VARIANT",
+      "options": ["false", "true"],
+      "prop": "showLeafIcon"
+    },
+    "Checkable": {
+      "figma": "VARIANT",
+      "options": ["false", "true"],
+      "prop": "checkable"
+    },
+    "Show Line": {
+      "figma": "VARIANT",
+      "options": ["false", "true"],
+      "prop": "showLine"
+    },
+    "Roots": {
+      "figma": "VARIANT",
+      "options": ["1", "2", "3", "4", "5", "6", "7", "8"],
+      "prop": null,
+      "note": "Sticker sheet root count — not a runtime prop"
+    },
+    "Treenode.Selected": {
+      "figma": "VARIANT",
+      "prop": "selectedKeys"
+    },
+    "Treenode.Expanded": {
+      "figma": "VARIANT",
+      "prop": "expandedKeys"
+    },
+    "Treenode.Disabled": {
+      "figma": "VARIANT",
+      "prop": "disabled / node.disabled"
+    },
+    "Tree-Switcher.Type": {
+      "figma": "VARIANT",
+      "options": ["caret", "cheveron", "square"],
+      "prop": "switcherIcon / showLine→square"
+    }
+  },
+  "usageFeatures": [
+    "Basic",
+    "Controlled Tree",
+    "Expand to load",
+    "draggable",
+    "showLine",
+    "Searchable",
+    "showIcon / showLeafIcon",
+    "Customize Icon / switcherIcon",
+    "directory",
+    "multiple selection",
+    "Virtual scroll (height)"
+  ],
+  "tokens": {
+    "nodeHeight": 24,
+    "indent": 24,
+    "selectedFill": "#bae7ff",
+    "selectedRadius": 2,
+    "text": "14/22 rgba(0,0,0,0.85)",
+    "disabledText": "rgba(0,0,0,0.25)",
+    "line": "rgba(0,0,0,0.06)",
+    "switcher": "24×24"
+  },
+  "textStats": {
+    "principles": 0,
+    "usage": 81
+  },
+  "variantCount": 64
+}
