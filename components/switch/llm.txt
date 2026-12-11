@@ -1,0 +1,95 @@
+# Switch
+
+> Switching Selector — toggles between two states and takes effect immediately.
+
+**Source**: Ant Design Open Source kit · page `Switch` (`figma/switch.json`)
+**Import**: `import { Switch } from "@/components/ui/switch"`
+**Visual**: Ant Design kit · **API shape**: Ant Design Switch / shadcn-like
+
+## Principles
+
+- Used to switch the state of a single option. Inline labels should be clear (e.g. Disable/Enable, Disallow/Allow).
+- Toggling Switch triggers the state change directly (unlike Checkbox).
+- Switch does not need to work with submit buttons — the toggle takes effect immediately.
+
+## When to use
+
+- Represent switching between two states or an on/off state.
+- Prefer Switch when the change should apply immediately; use Checkbox when the choice is marked and submitted later.
+
+## Do & Don't
+
+| Do | Don't |
+| --- | --- |
+| Use clear on/off wording | Pair Switch with a submit button for the same toggle |
+| Use `size="sm"` for dense layouts | Use Switch for multi-select option lists |
+
+## Examples
+
+### Basic
+
+```tsx
+<Switch defaultChecked />
+<Switch />
+```
+
+### Disabled
+
+```tsx
+<Switch disabled />
+<Switch disabled defaultChecked />
+```
+
+### Text and icon
+
+```tsx
+<Switch checkedChildren="ON" unCheckedChildren="OFF" defaultChecked />
+<Switch
+  checkedChildren={<Icon name="check" className="size-3" />}
+  unCheckedChildren={<Icon name="close" className="size-3" />}
+/>
+```
+
+### Size / Loading
+
+```tsx
+<Switch size="sm" />
+<Switch size="default" />
+<Switch loading defaultChecked />
+```
+
+## API Reference
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `checked` | `boolean` | | Controlled checked |
+| `defaultChecked` | `boolean` | `false` | |
+| `size` | `sm \| default` | `default` | Figma Size small\|medium |
+| `checkedChildren` | `ReactNode` | | Figma Text / Icon (checked) |
+| `unCheckedChildren` | `ReactNode` | | Figma Text / Icon (unchecked) |
+| `loading` | `boolean` | `false` | Figma Loading |
+| `disabled` | `boolean` | `false` | Figma Disabled |
+| `onChange` | `(checked, event) => void` | | Fires immediately on toggle |
+| `className` | `string` | | |
+
+## Variants (design)
+
+| Figma | Prop / map |
+| --- | --- |
+| Size small\|medium | `size` `sm`\|`default` |
+| Checked | `checked` |
+| Text | `checkedChildren` / `unCheckedChildren` |
+| Icon | Icon nodes via children props |
+| Loading | `loading` |
+| Disabled | `disabled` |
+| Animation pressing\|focusing | CSS `:active` / `:focus-visible` |
+
+## Accessibility
+
+- Native `button` with `role="switch"` and `aria-checked`
+- `loading` sets `aria-busy` and disables interaction
+- Focus ring via `:focus-visible`
+
+## Related
+
+- Checkbox (state marking with submit; not immediate toggle)

@@ -17,3 +17,19 @@
 - [Menu](./components/menu/llm.txt): Inline / vertical / horizontal navigation with themes
 - [PageHeader](./components/page-header/llm.txt): Page title bar with back, breadcrumb, extra, content
 - [Pagination](./components/pagination/llm.txt): Page navigation — size, total, changer, jumper, simple
+- [Checkbox](./components/checkbox/llm.txt): Multi-select boolean — checked, indeterminate, group layout
+- [AutoComplete](./components/autocomplete/llm.txt): Input suggestions — options, filter, customize input
+- [Cascader](./components/cascader/llm.txt): Cascade selection — expand trigger, changeOnSelect, sizes
+- [DatePicker](./components/datepicker/llm.txt): Date / range / month / year — sizes, showTime, format
+- [Input](./components/input/llm.txt): Text field — sizes, affix, addon, Search / Password / TextArea
+- [InputNumber](./components/input-number/llm.txt): Numeric input — step, min/max, formatter, addon
+- [Slider](./components/slider/llm.txt): Range value — dual thumb, marks, tooltip, vertical, icons
+- [TimePicker](./components/timepicker/llm.txt): Time / range — sizes, format columns, 12h, steps
+- [Radio](./components/radio/llm.txt): Single-select — group layout, button / solid styles
+- [Form](./components/form/llm.txt): Data collection — layout, rules, validateStatus, useForm
+- [Transfer](./components/transfer/llm.txt): Double-column move — search, oneWay, footer, disabled items
+- [Upload](./components/upload/llm.txt): Select / drag / picture-card — fileList, progress, maxCount
+- [Switch](./components/switch/llm.txt): Immediate on/off toggle — size, text/icon children, loading
+- [Rate](./components/rate/llm.txt): Star rating — count 3–5, half star, clear, custom character
+- [Select](./components/select/llm.txt): Dropdown select — search, multiple, tags, option groups, sizes
+- [TreeSelect](./components/tree-select/llm.txt): Tree selection — treeData, multiple, checkable, async load

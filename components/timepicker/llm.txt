@@ -1,0 +1,107 @@
+# TimePicker
+
+> By clicking the input box, you can select a time from a popup panel.
+
+**Source**: Ant Design Open Source kit · page `TimePicker` (`figma/timepicker.json`)
+**Import**: `import { TimePicker } from "@/components/ui/timepicker"`
+**Visual**: Ant Design kit · **API shape**: Ant Design TimePicker + Radix Popover (mirrors DatePicker)
+
+## Principles
+
+- Principles column is empty in this kit page; behavior follows Usage + Components axes.
+
+## When to use
+
+- Select a clock time via scrolling hour / minute / second columns.
+- Use `TimePicker.RangePicker` for start/end; omit format tokens to hide columns; `use12Hours` for AM/PM.
+
+## Do & Don't
+
+| Do | Don't |
+| --- | --- |
+| Pair controlled `value` with `onChange` | Leave ranged picking without clear start → end |
+| Match `format` so unused columns disappear | Invent size variants beyond sm / default / lg |
+
+## Examples
+
+### Basic / Controlled / Disabled
+
+```tsx
+<TimePicker placeholder="Select time" />
+<TimePicker value={time} onChange={(t, s) => setTime(t)} />
+<TimePicker disabled />
+```
+
+### Sizes / Format / Steps
+
+```tsx
+<TimePicker size="lg" />
+<TimePicker size="default" />
+<TimePicker size="sm" />
+<TimePicker format="HH:mm" />
+<TimePicker hourStep={2} minuteStep={15} secondStep={10} />
+```
+
+### 12 hours / Addon / Clear / Bordered-less
+
+```tsx
+<TimePicker use12Hours format="h:mm:ss a" />
+<TimePicker addon={<Button size="sm">Ok</Button>} />
+<TimePicker allowClear />
+<TimePicker bordered={false} />
+```
+
+### Range
+
+```tsx
+<TimePicker.RangePicker placeholder={["Start time", "End time"]} />
+```
+
+## API Reference
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `value` / `defaultValue` | `Date \| null` | | Controlled / uncontrolled |
+| `onChange` | `(time, timeString) => void` | | Usage value + onChange |
+| `format` | `string` | `HH:mm:ss` / `h:mm:ss a` | Omitting H/m/s hides columns |
+| `size` | `sm \| default \| lg` | `default` | Figma Size |
+| `placeholder` | `string` | `Select time` | |
+| `disabled` | `boolean` | `false` | Figma Disabled |
+| `allowClear` | `boolean` | `false` | Clear affordance |
+| `hourStep` / `minuteStep` / `secondStep` | `number` | `1` | Usage interval option |
+| `use12Hours` | `boolean` | `false` | Usage 12 hours |
+| `addon` | `ReactNode` | | Panel bottom addon |
+| `bordered` | `boolean` | `true` | Usage Bordered-less |
+| `showNow` | `boolean` | `true` | Now shortcut |
+| `open` / `onOpenChange` | controlled | | |
+| `className` / `popupClassName` | `string` | | |
+
+### TimePicker.RangePicker
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `value` / `defaultValue` | `[Date\|null, Date\|null]` | | Figma Ranged |
+| `onChange` | `(times, timeStrings) => void` | | |
+| `placeholder` | `[string, string]` | `Start time` / `End time` | |
+| `size` / `format` / `disabled` / `bordered` | same family | | |
+
+## Variants (design)
+
+| Figma | Prop |
+| --- | --- |
+| Size small/medium/large | `sm` / `default` / `lg` |
+| Filled | value present |
+| Ranged | `TimePicker.RangePicker` |
+| Disabled | `disabled` |
+| Time-Item normal/hovered/selected | CSS hover / selected bg |
+
+## Accessibility
+
+- Trigger is a native `button`; `disabled` blocks open.
+- Panel options are buttons; selected item uses `bg-primary-bg`.
+- Provide `aria-label` on the trigger when placeholder alone is insufficient.
+
+## Related
+
+- `DatePicker` — shared trigger / popover patterns
+- `Time-Item` (kit sticker for panel cells)

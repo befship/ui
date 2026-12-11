@@ -1,7 +1,7 @@
 import * as React from "react"
-import { ChevronDown } from "lucide-react"
 
 import { cn } from "@/lib/utils"
+import { Icon } from "./icon"
 
 /**
  * Breadcrumb — Ant Design Open Source kit (Figma page Breadcrumb).
@@ -114,7 +114,7 @@ const BreadcrumbLink = React.forwardRef<
         {children}
       </DefaultLink>
       {dropdown ? (
-        <ChevronDown className="size-2.5 shrink-0 opacity-70" aria-hidden />
+        <Icon name="down" className="size-2.5 shrink-0 opacity-70" aria-hidden />
       ) : null}
     </span>
   )

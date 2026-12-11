@@ -1,0 +1,114 @@
+# Upload
+
+> Upload file by selecting or dragging — publish local files to a remote server with progress and list feedback.
+
+**Source**: Ant Design Open Source kit · page `Upload` (`figma/upload.json`)
+**Import**: `import { Upload } from "@/components/ui/upload"`
+**Visual**: Ant Design kit · **API shape**: Ant Design Upload
+
+## Principles
+
+- Upload is publishing information (from local or cloud storage) to a remote server via a web page or upload tool.
+- **Upload by simple clicks** — single file without preview; button opens the file dialog.
+- **Upload by displaying thumbnails** — image wall; upload control disappears when count reaches the threshold.
+- **Upload by drag-and-drop** — drop into a specific area; clicking still works.
+- Constrain size/format in messaging (e.g. PDF/ZIP ≤ 5M) and show upload progress.
+
+## When to use
+
+- When you need to upload one or more files.
+- When you need to show the process of uploading.
+- When you need to upload files by dragging and dropping.
+
+## Do & Don't
+
+| Do | Don't |
+| --- | --- |
+| Use `beforeUpload={() => false}` to keep files local in demos | Assume network upload without `customRequest` / backend |
+| Hide picture-card trigger with `maxCount` | Keep showing “+” after the limit is reached |
+| Surface `status: "error" \| "uploading"` in the list | Leave failed uploads looking like success |
+
+## Examples
+
+### Click to Upload
+
+```tsx
+<Upload beforeUpload={() => false} multiple>
+  <Button variant="secondary">
+    <Icon name="upload" /> Click to Upload
+  </Button>
+</Upload>
+```
+
+### Pictures Wall
+
+```tsx
+<Upload
+  listType="picture-card"
+  maxCount={3}
+  accept="image/*"
+  beforeUpload={() => false}
+/>
+```
+
+### Drag and drop
+
+```tsx
+<Upload type="drag" multiple beforeUpload={() => false} />
+```
+
+### Controlled list / uploading / error
+
+```tsx
+<Upload
+  fileList={[
+    { uid: "1", name: "xxx.png", status: "done", url: "/xxx.png" },
+    { uid: "2", name: "yyy.png", status: "uploading", percent: 50 },
+    { uid: "3", name: "zzz.png", status: "error" },
+  ]}
+  onChange={({ fileList }) => setFileList(fileList)}
+/>
+```
+
+## API Reference
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `type` | `select \| drag` | `select` | Figma Upload vs Upload-Drag |
+| `listType` | `text \| picture \| picture-card` | `text` | Figma Type file/picture + Picture-Card |
+| `fileList` / `defaultFileList` | `UploadFile[]` | | Controlled / initial list |
+| `onChange` | `(info) => void` | | `{ file, fileList }` |
+| `beforeUpload` | `(file, fileList) => boolean \| Blob \| Promise` | | Return `false` to skip auto upload |
+| `accept` | `string` | | Native accept |
+| `multiple` | `boolean` | `false` | Multi select |
+| `disabled` | `boolean` | `false` | |
+| `maxCount` | `number` | | Limit; picture-card hides “+” |
+| `showUploadList` | `boolean \| object` | `true` | Toggle remove/preview icons |
+| `directory` | `boolean` | `false` | Directory picker |
+| `customRequest` | `(options) => void` | | Custom upload transport |
+| `onRemove` / `onPreview` / `onDrop` | fn | | List / drag hooks |
+| `children` | `ReactNode` | default Button / “+” card | Trigger |
+| `className` | `string` | | |
+
+## Variants (design)
+
+| Figma | Prop / map |
+| --- | --- |
+| Upload Type=file\|picture | `listType="text"\|"picture"` |
+| Upload Uploaded | `fileList.length > 0` |
+| Upload-Drag | `type="drag"` |
+| Upload-Picture-Card Status | `file.status` + CSS hover |
+| Upload-File-List-Item Status | list item hover / error |
+| Upload-List Number/Direction | `fileList` length / layout via `listType` |
+
+## Accessibility
+
+- Hidden native `input[type=file]`; trigger is a focusable Button or role=button
+- Drag area supports keyboard Enter/Space
+- Remove / preview actions have `aria-label`
+- `disabled` syncs to trigger and input
+
+## Related
+
+- Button (default “Click to Upload” trigger)
+- Icon (`upload`, `inbox`, `plus`, `paper-clip`, `delete`)

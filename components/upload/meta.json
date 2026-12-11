@@ -1,0 +1,72 @@
+{
+  "sourcePage": "Upload",
+  "sourceFile": "figma/upload.json",
+  "componentSetId": "86898:41",
+  "componentSetName": "Upload",
+  "codePath": "src/components/ui/upload.tsx",
+  "llmPath": "components/upload/llm.txt",
+  "axes": {
+    "Type": {
+      "figma": "VARIANT",
+      "options": ["file", "picture"],
+      "prop": "listType",
+      "map": { "file": "text", "picture": "picture" }
+    },
+    "Uploaded": {
+      "figma": "VARIANT",
+      "options": ["false", "true"],
+      "map": "fileList.length > 0"
+    }
+  },
+  "relatedComponentSets": [
+    "Upload-Drag",
+    "Upload-Picture",
+    "Upload-Picture-Card",
+    "Upload-File-List-Item",
+    "Upload-List",
+    "Upload-List/File",
+    "Upload-Picture-List-Item"
+  ],
+  "relatedAxes": {
+    "Upload-Drag": {
+      "Uploaded": { "map": "fileList.length > 0" },
+      "prop": "type=\"drag\""
+    },
+    "Upload-Picture-Card": {
+      "Status": {
+        "options": ["normal", "hovered", "uploading", "error"],
+        "map": "file.status + CSS :hover"
+      }
+    },
+    "Upload-File-List-Item": {
+      "Status": {
+        "options": ["normal", "hovered", "error"],
+        "map": "file.status + CSS :hover"
+      }
+    },
+    "Upload-List": {
+      "Number": { "map": "fileList.length" },
+      "Direction": { "map": "listType layout" }
+    },
+    "Upload-Picture": {
+      "items": { "map": "fileList.length / maxCount" }
+    }
+  },
+  "tokens": {
+    "triggerBorder": "#d9d9d9",
+    "dragBg": "#fafafa",
+    "dragSize": "395x172",
+    "pictureCardSize": 104,
+    "pictureCardRadius": 2,
+    "fileListItemHeight": 22,
+    "fileListHoverBg": "#fafafa",
+    "error": "#ff4d4f",
+    "link": "#1890ff",
+    "mask": "rgba(0,0,0,0.50)"
+  },
+  "textStats": {
+    "principles": 9,
+    "usage": 82
+  },
+  "variantCount": 4
+}

@@ -1,0 +1,106 @@
+# Rate
+
+> Rate component — show evaluation or a quick rating operation on something.
+
+**Source**: Ant Design Open Source kit · page `Rate` (`figma/rate.json`)
+**Import**: `import { Rate } from "@/components/ui/rate"`
+**Visual**: Ant Design kit · **API shape**: Ant Design Rate / shadcn-like
+
+## Principles
+
+- Principles column is **missing** on this Figma page; guidance below comes from Usage + Components.
+- Use for evaluation display or a quick rating action.
+- Star Integrity (`zero` / `half` / `full`) is derived from `value`; Hovered is CSS/hover preview, not a prop.
+
+## When to use
+
+- Show evaluation.
+- A quick rating operation on something.
+
+## Do & Don't
+
+| Do | Don't |
+| --- | --- |
+| Use `allowHalf` when half-star selection is needed | Invent item counts outside 3 / 4 / 5 from the kit |
+| Use `readOnly` for display-only scores | Treat Hovered as a React prop |
+
+## Examples
+
+### Basic
+
+```tsx
+<Rate defaultValue={3} />
+```
+
+### Half star
+
+```tsx
+<Rate allowHalf defaultValue={2.5} />
+```
+
+### Read only
+
+```tsx
+<Rate disabled defaultValue={2} />
+{/* or */}
+<Rate readOnly defaultValue={3} />
+```
+
+### Clear
+
+```tsx
+<Rate allowClear defaultValue={3} />
+<Rate allowClear={false} defaultValue={3} />
+```
+
+### Custom character
+
+```tsx
+<Rate character={<Icon name="heart" theme="filled" />} defaultValue={3} />
+<Rate character="A" count={3} />
+<Rate character="好" allowHalf />
+```
+
+### Copywriting (tooltips)
+
+```tsx
+<Rate tooltips={["terrible", "bad", "normal", "good", "wonderful"]} />
+```
+
+## API Reference
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `count` | `3 \| 4 \| 5` | `5` | Figma Items triple\|quadruple\|quintuple |
+| `value` | `number` | | Controlled rating (0.5 steps when `allowHalf`) |
+| `defaultValue` | `number` | `0` | |
+| `allowHalf` | `boolean` | `false` | Figma 0.5-star ratings |
+| `allowClear` | `boolean` | `true` | Clear by clicking current value again |
+| `disabled` | `boolean` | `false` | |
+| `readOnly` | `boolean` | `false` | Usage: Read only |
+| `character` | `ReactNode \| (ctx) => ReactNode` | star icon | Figma Custom Icon |
+| `tooltips` | `ReactNode[]` | | Usage: Show copywriting |
+| `onChange` | `(value) => void` | | |
+| `onHoverChange` | `(value?) => void` | | Hover preview |
+| `className` | `string` | | |
+
+## Variants (design)
+
+| Figma | Prop / map |
+| --- | --- |
+| Items triple\|quadruple\|quintuple | `count` 3\|4\|5 |
+| Rating 0–5 (0.5) | `value` + `allowHalf` |
+| Custom Icon | `character` |
+| Star Integrity zero\|half\|full | derived from value |
+| Hovered | CSS / hover preview |
+
+## Accessibility
+
+- `role="radiogroup"` with per-star `role="radio"`
+- `aria-checked` reflects the active star value
+- Keyboard: Enter / Space on focused star half/full hit targets
+- `disabled` sets `aria-disabled`
+
+## Related
+
+- `Components/Rate-Star/Default` / `Custom-Icon` (star building blocks on the same page)

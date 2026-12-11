@@ -1,8 +1,8 @@
 import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
-import { Menu } from "lucide-react"
 
 import { cn } from "@/lib/utils"
+import { Icon } from "./icon"
 
 /**
  * Layout — Ant Design Open Source kit (Figma page Layout).
@@ -239,7 +239,7 @@ const LayoutSider = React.forwardRef<HTMLElement, LayoutSiderProps>(
         }}
         aria-label={collapsed ? "Expand sider" : "Collapse sider"}
       >
-        <Menu className="size-4" />
+        <Icon name={collapsed ? "menu-unfold" : "menu-fold"} size="md" />
       </div>
     )
 
@@ -285,7 +285,7 @@ const LayoutSider = React.forwardRef<HTMLElement, LayoutSiderProps>(
               tabIndex={0}
               aria-label="Expand sider"
             >
-              <Menu className="size-4" />
+              <Icon name="menu-unfold" size="md" />
             </span>
           ) : null}
         </aside>

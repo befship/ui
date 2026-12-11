@@ -1,8 +1,8 @@
 import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
-import { ChevronDown, ChevronRight } from "lucide-react"
 
 import { cn } from "@/lib/utils"
+import { Icon } from "./icon"
 
 /**
  * Menu — Ant Design Open Source kit (Figma page Menu).
@@ -231,14 +231,18 @@ function SubMenu({
         </span>
         {!inlineCollapsed ? (
           mode === "horizontal" ? (
-            <ChevronDown
-              className={cn("size-3 transition-transform", open && "rotate-180")}
+            <Icon
+              name="down"
+              size="xs"
+              className={cn("transition-transform", open && "rotate-180")}
               aria-hidden
             />
           ) : (
-            <ChevronRight
+            <Icon
+              name="right"
+              size="xs"
               className={cn(
-                "size-3 transition-transform",
+                "transition-transform",
                 open && !isPopup && "rotate-90"
               )}
               aria-hidden

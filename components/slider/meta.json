@@ -1,0 +1,62 @@
+{
+  "sourcePage": "Slider",
+  "sourceFile": "figma/slider.json",
+  "componentSetId": "53608:108819",
+  "componentSetName": "Slider",
+  "codePath": "src/components/ui/slider.tsx",
+  "llmPath": "components/slider/llm.txt",
+  "axes": {
+    "Range": {
+      "figma": "VARIANT",
+      "options": ["true", "false"],
+      "prop": "range"
+    },
+    "Icon": {
+      "figma": "VARIANT",
+      "options": ["false", "true"],
+      "prop": "startIcon / endIcon"
+    },
+    "Marks": {
+      "figma": "VARIANT",
+      "options": ["false", "true"],
+      "prop": "marks"
+    }
+  },
+  "relatedComponentSets": [
+    "Components/Slider-Icon",
+    "Components/Marks",
+    "Slider-Mark",
+    "Components/Handle"
+  ],
+  "relatedAxes": {
+    "Components/Handle": {
+      "State": {
+        "options": ["normal", "hovered", "focused"],
+        "map": "CSS :hover / :focus-visible"
+      }
+    },
+    "Slider-Mark": {
+      "Active": { "options": ["true", "false"], "map": "included + value" },
+      "Danger": { "options": ["true", "false"], "prop": "marks[n].danger" },
+      "Dot": { "options": ["true", "false"], "map": "rail mark dots" }
+    }
+  },
+  "tokens": {
+    "rail": "#f5f5f5",
+    "track": "#1890ff",
+    "handleSize": 14,
+    "handleBorderNormal": "#91d5ff",
+    "handleBorderHover": "#1890ff",
+    "trackHeight": 4,
+    "defaultWidth": 240,
+    "layout": "w-full",
+    "markInactive": "rgba(0,0,0,0.45)",
+    "markActive": "rgba(0,0,0,0.85)",
+    "markDanger": "#ff4d4f"
+  },
+  "textStats": {
+    "principles": 3,
+    "usage": 78
+  },
+  "variantCount": 8
+}

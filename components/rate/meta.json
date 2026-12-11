@@ -1,0 +1,67 @@
+{
+  "sourcePage": "Rate",
+  "sourceFile": "figma/rate.json",
+  "componentSetId": "48683:374",
+  "componentSetName": "Rate",
+  "codePath": "src/components/ui/rate.tsx",
+  "llmPath": "components/rate/llm.txt",
+  "axes": {
+    "Items": {
+      "figma": "VARIANT",
+      "options": ["triple", "quadruple", "quintuple"],
+      "prop": "count",
+      "map": { "triple": 3, "quadruple": 4, "quintuple": 5 }
+    },
+    "Rating": {
+      "figma": "VARIANT",
+      "options": [
+        "0 star",
+        "0.5 star",
+        "1 star",
+        "1.5 stars",
+        "2 stars",
+        "2.5 stars",
+        "3 stars",
+        "3.5 stars",
+        "4 stars",
+        "4.5 stars",
+        "5 stars"
+      ],
+      "prop": "value / allowHalf"
+    },
+    "Custom Icon": {
+      "figma": "VARIANT",
+      "options": ["true", "false"],
+      "prop": "character"
+    }
+  },
+  "relatedComponentSets": [
+    "Components/Rate-Star/Default",
+    "Components/Rate-Star/Custom-Icon"
+  ],
+  "relatedAxes": {
+    "Components/Rate-Star/Default": {
+      "Integrity": {
+        "options": ["zero", "half", "full"],
+        "map": "derived from value"
+      },
+      "Hovered": {
+        "options": ["true", "false"],
+        "map": "CSS / hover preview"
+      }
+    }
+  },
+  "tokens": {
+    "starSize": 20,
+    "starGap": 8,
+    "filled": "#fadb14",
+    "empty": "#f0f0f0",
+    "hoverScale": 1.1
+  },
+  "textStats": {
+    "principles": 0,
+    "usage": 23
+  },
+  "variantCount": 54,
+  "notes": "Principles column absent on this page; llm.txt notes the gap."
+}

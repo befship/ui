@@ -1,0 +1,58 @@
+{
+  "sourcePage": "Input",
+  "sourceFile": "figma/input.json",
+  "componentSetId": "36658:140",
+  "componentSetName": "Input",
+  "codePath": "src/components/ui/input.tsx",
+  "llmPath": "components/input/llm.txt",
+  "axes": {
+    "Size": {
+      "figma": "VARIANT",
+      "options": ["large", "medium", "small"],
+      "prop": "size",
+      "map": { "large": "lg", "medium": "default", "small": "sm" }
+    },
+    "State": {
+      "figma": "VARIANT",
+      "options": ["normal", "focused", "disabled"],
+      "map": { "normal": "default", "focused": "CSS :focus-within", "disabled": "disabled" }
+    },
+    "Filled": {
+      "figma": "VARIANT",
+      "options": ["true", "false"],
+      "map": "value length"
+    },
+    "Prefix": { "figma": "BOOLEAN", "prop": "prefix" },
+    "Suffix": { "figma": "BOOLEAN", "prop": "suffix" },
+    "Addon Before": { "figma": "BOOLEAN", "prop": "addonBefore" },
+    "Addon After": { "figma": "BOOLEAN", "prop": "addonAfter" }
+  },
+  "relatedComponentSets": ["Search-Box", "Password", "Textarea", "Components/Input-Affix"],
+  "relatedAxes": {
+    "Search-Box": {
+      "Enter": { "options": ["default", "icon", "text"], "prop": "enterButton" },
+      "Allow Clear": { "prop": "allowClear" }
+    },
+    "Password": {
+      "Visible": { "prop": "visibilityToggle / internal state" }
+    },
+    "Textarea": {
+      "Show Count": { "prop": "showCount" },
+      "State": { "options": ["normal", "hovered", "focused", "disabled"], "map": "CSS / disabled" }
+    }
+  },
+  "tokens": {
+    "height": { "sm": 24, "default": 32, "lg": 40 },
+    "radius": 2,
+    "border": "#d9d9d9",
+    "focusBorder": "#40a9ff",
+    "focusShadow": "0 0 0 2px rgba(24,144,255,0.2)",
+    "addonBg": "#fafafa",
+    "paddingX": 12
+  },
+  "textStats": {
+    "principles": 0,
+    "usage": 106
+  },
+  "variantCount": 18
+}

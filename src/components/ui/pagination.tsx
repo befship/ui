@@ -1,14 +1,8 @@
 import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
-import {
-  ChevronLeft,
-  ChevronRight,
-  ChevronsLeft,
-  ChevronsRight,
-  MoreHorizontal,
-} from "lucide-react"
 
 import { cn } from "@/lib/utils"
+import { Icon } from "./icon"
 
 /**
  * Pagination — Ant Design Open Source kit (Figma page Pagination).
@@ -187,7 +181,7 @@ const Pagination = React.forwardRef<HTMLElement, PaginationProps>(
             className={cn(paginationItemVariants({ size, active: false }))}
             onClick={() => go(current - 1)}
           >
-            {renderItem(current - 1, "prev", <ChevronLeft className="size-3" />)}
+            {renderItem(current - 1, "prev", <Icon name="left" size="xs" />)}
           </button>
           <span className="tabular-nums">
             {current} / {totalPages}
@@ -199,7 +193,7 @@ const Pagination = React.forwardRef<HTMLElement, PaginationProps>(
             className={cn(paginationItemVariants({ size, active: false }))}
             onClick={() => go(current + 1)}
           >
-            {renderItem(current + 1, "next", <ChevronRight className="size-3" />)}
+            {renderItem(current + 1, "next", <Icon name="right" size="xs" />)}
           </button>
         </nav>
       )
@@ -242,7 +236,7 @@ const Pagination = React.forwardRef<HTMLElement, PaginationProps>(
               {renderItem(
                 current - 1,
                 "prev",
-                <ChevronLeft className="size-3" aria-hidden />
+                <Icon name="left" size="xs" aria-hidden />
               )}
             </button>
           </li>
@@ -252,9 +246,9 @@ const Pagination = React.forwardRef<HTMLElement, PaginationProps>(
               const target = p === "jump-prev" ? current - 5 : current + 5
               const icon =
                 p === "jump-prev" ? (
-                  <ChevronsLeft className="size-3" />
+                  <Icon name="double-left" size="xs" />
                 ) : (
-                  <ChevronsRight className="size-3" />
+                  <Icon name="double-right" size="xs" />
                 )
               return (
                 <li key={`${p}-${i}`}>
@@ -269,7 +263,7 @@ const Pagination = React.forwardRef<HTMLElement, PaginationProps>(
                     )}
                     onClick={() => go(target)}
                   >
-                    <MoreHorizontal className="size-3.5 group-hover:opacity-0" />
+                    <Icon name="ellipsis" size="sm" className="group-hover:opacity-0" />
                     <span className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100">
                       {renderItem(target, p, icon)}
                     </span>
@@ -308,7 +302,7 @@ const Pagination = React.forwardRef<HTMLElement, PaginationProps>(
               {renderItem(
                 current + 1,
                 "next",
-                <ChevronRight className="size-3" aria-hidden />
+                <Icon name="right" size="xs" aria-hidden />
               )}
             </button>
           </li>

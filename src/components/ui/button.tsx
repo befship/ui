@@ -1,9 +1,9 @@
 import * as React from "react"
 import { Slot } from "@radix-ui/react-slot"
 import { cva, type VariantProps } from "class-variance-authority"
-import { Loader2 } from "lucide-react"
 
 import { cn } from "@/lib/utils"
+import { Icon } from "./icon"
 
 /**
  * Button — Ant Design Open Source kit (Figma page Button).
@@ -187,7 +187,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         data-ghost={ghost ? "true" : undefined}
         {...props}
       >
-        {loading ? <Loader2 className="animate-spin" aria-hidden /> : null}
+        {loading ? <Icon name="loading" spin aria-hidden /> : null}
         {children}
       </Comp>
     )

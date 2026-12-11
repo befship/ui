@@ -1,0 +1,107 @@
+# Slider
+
+> Slider allows selecting a value by moving a handle along a continuous or discontinuous range — a better choice for intensities or grades (volume, brightness, saturation). Use with InputNumber when a precise value is required.
+
+**Source**: Ant Design Open Source kit · page `Slider` (`figma/slider.json`)
+**Import**: `import { Slider } from "@/components/ui/slider"`
+**Visual**: Ant Design kit · **API shape**: Ant Design Slider + Radix Slider
+
+## Principles
+
+- Prefer Slider when precise numeric entry is not required; pair with InputNumber for exact values.
+- Reflect options of intensity or grade (volume, brightness, color saturation).
+
+## When to use
+
+- To input a value in a range.
+- Dual thumb (`range`) for intervals; `marks` for graduated stops; icons beside the rail for meaning.
+
+## Do & Don't
+
+| Do | Don't |
+| --- | --- |
+| Use Slider for approximate continuous values | Force Slider alone when users need exact digits — add InputNumber |
+| Show marks / tipFormatter when values need context | Leave dual-thumb range without clear low/high feedback |
+
+## Examples
+
+### Basic / Range / Disabled
+
+```tsx
+<Slider defaultValue={30} />
+<Slider range defaultValue={[20, 50]} />
+<Slider disabled defaultValue={30} />
+```
+
+### Tooltip / tipFormatter
+
+```tsx
+<Slider tipFormatter={(v) => `${v}%`} />
+<Slider tipFormatter={null} /> // hide tooltip
+<Slider tooltipVisible /> // always show
+```
+
+### Marks / included / step
+
+```tsx
+<Slider
+  marks={{ 0: "0°C", 26: "26°C", 37: "37°C", 100: { label: "100°C", danger: true } }}
+  defaultValue={37}
+/>
+<Slider included={false} marks={{ 0: "0°C", 26: "26°C", 37: "37°C" }} />
+<Slider step={null} marks={{ 0: "0", 25: "25", 50: "50", 75: "75", 100: "100" }} />
+```
+
+### Icons / Vertical / InputNumber sync
+
+```tsx
+<Slider startIcon={<Icon name="frown" />} endIcon={<Icon name="smile" />} />
+<Slider vertical className="h-48" />
+
+const [v, setV] = React.useState(1)
+<>
+  <InputNumber min={1} max={20} value={v} onChange={(n) => setV(n ?? 1)} />
+  <Slider min={1} max={20} value={v} onChange={(n) => setV(n as number)} />
+</>
+```
+
+## API Reference
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `min` / `max` | `number` | `0` / `100` | Range bounds |
+| `step` | `number \| null` | `1` | `null` + marks → snap to marks only |
+| `value` / `defaultValue` | `number \| [number, number]` | | Controlled / uncontrolled |
+| `onChange` | `(value) => void` | | Fires while dragging |
+| `onAfterChange` | `(value) => void` | | Fires on mouseup / commit |
+| `range` | `boolean` | `false` | Figma Range — dual thumb |
+| `disabled` | `boolean` | `false` | Usage disable |
+| `marks` | `Record<number, ReactNode \| { label, style, danger }>` | | Graduated labels / dots |
+| `tipFormatter` | `((value?) => ReactNode) \| null` | | Format tooltip; `null` hides |
+| `tooltipVisible` | `boolean` | | Always / never show tip |
+| `vertical` | `boolean` | `false` | Usage Vertical |
+| `included` | `boolean` | `true` | Track fill / mark active |
+| `reverse` | `boolean` | `false` | Usage Reversed |
+| `startIcon` / `endIcon` | `ReactNode` | | Figma Icon |
+| `className` | `string` | | Root / icon wrapper |
+
+## Variants (design)
+
+| Figma | Prop |
+| --- | --- |
+| Range true/false | `range` |
+| Icon true/false | `startIcon` / `endIcon` |
+| Marks true/false | `marks` present |
+| Handle State normal/hovered/focused | CSS |
+| Slider-Mark Active/Danger/Dot | mark active styling / `danger` / rail dots |
+
+## Accessibility
+
+- Radix Slider provides `role="slider"` and arrow-key movement.
+- `disabled` prevents interaction; expose `aria-label` / `aria-labelledby` via root props when unlabeled.
+- Tooltip is visual only — value remains available to AT via aria-valuenow.
+
+## Related
+
+- `InputNumber` — sync for precise entry (Usage)
+- `Components/Handle`, `Slider-Mark` (kit sticker parts)

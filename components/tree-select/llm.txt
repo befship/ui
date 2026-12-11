@@ -1,0 +1,85 @@
+# TreeSelect
+
+> Tree selection control.
+
+**Source**: Ant Design Open Source kit · page `TreeSelect` (`figma/treeselect.json`)
+**Import**: `import { TreeSelect } from "@/components/ui/tree-select"`
+**Visual**: Ant Design kit (Select trigger + tree dropdown) · **API shape**: Ant Design TreeSelect + Radix Popover
+
+## Principles
+
+- Principles frame was empty in this page export; Usage defines scenarios.
+- Similar to Select, but values are provided in a tree-like structure.
+
+## When to use
+
+- Hierarchical data: corporate hierarchy, directory structure, taxonomy.
+- Single or multiple selection; optionally checkable nodes.
+- Populate content via `treeData`; support async `loadData`.
+
+## Do & Don't
+
+| Do | Don't |
+| --- | --- |
+| Use `treeData` for hierarchical entries | Flatten deep trees into Select when hierarchy matters |
+| Use `treeCheckable` for multi-check subtree selection | Mix unclear click vs checkbox affordances |
+
+## Examples
+
+### Basic / Multiple / treeData
+
+```tsx
+<TreeSelect treeData={treeData} placeholder="Please select" />
+<TreeSelect multiple treeData={treeData} placeholder="Please select" />
+```
+
+### Checkable / Async loading
+
+```tsx
+<TreeSelect treeCheckable treeData={treeData} />
+<TreeSelect
+  treeData={treeData}
+  loadData={async (node) => {
+    /* fetch children into treeData */
+  }}
+/>
+```
+
+## API Reference
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `treeData` | `TreeSelectNode[]` | `[]` | Hierarchical options |
+| `value` / `defaultValue` | `SelectValue \| SelectValue[]` | | |
+| `onChange` | `(value, labelList?, extra?) => void` | | |
+| `multiple` | `boolean` | `false` | Multiple Selection |
+| `treeCheckable` | `boolean` | `false` | Checkable nodes |
+| `placeholder` | `string` | `Please select` | |
+| `size` | `sm \| default \| lg` | `default` | Reuses Select trigger sizes |
+| `disabled` | `boolean` | `false` | |
+| `allowClear` | `boolean` | `false` | |
+| `showSearch` | `boolean` | `false` | Filter tree nodes |
+| `open` / `onOpenChange` | controlled | | Figma Expanded |
+| `loadData` | `(node) => Promise<void>` | | Asynchronous loading |
+| `treeDefaultExpandAll` | `boolean` | `false` | |
+| `maxTagCount` | `number` | | |
+| `className` / `popupClassName` | `string` | | |
+
+## Variants (design)
+
+| Figma | Prop |
+| --- | --- |
+| Expanded | `open` |
+| Trigger | shared Select visual (`selectTriggerVariants`) |
+| Usage Basic / Multiple / Checkable / treeData / async | corresponding props |
+
+## Accessibility
+
+- Trigger is a button; tree uses `role="tree"` / `treeitem`
+- Expand/collapse controls are separate buttons; checkboxes reuse Checkbox
+
+## Related
+
+- Select for flat option lists
+- Cascader for path-style cascade menus
+- Checkbox for checkable node UI

@@ -1,0 +1,114 @@
+# Form
+
+> High performance Form component with data scope management. Including data collection, verification, and styles.
+
+**Source**: Ant Design Open Source kit · page `Form` (`figma/form.json`)
+**Import**: `import { Form } from "@/components/ui/form"`
+**Visual**: Ant Design kit · **API shape**: Ant Design Form + Item (subset)
+
+## Principles
+
+- Help users clarify tasks: identifiable purpose, predictable outcomes, simplify filling.
+- Efficiency / Clarity / Safety — locate important options quickly; accurate titles and prompts; predictable feedback and undo paths.
+- Keep fields concise; do not use different controls for the same content type in one form.
+- Avoid unhelpful placeholders that only repeat the label (e.g. name → “请输入姓名”).
+
+## When to use
+
+- When you need to create an instance or collect information.
+- When you need to validate fields in certain rules.
+
+## Do & Don't
+
+| Do | Don't |
+| --- | --- |
+| Use one layout consistently (`horizontal` / `vertical` / `inline`) | Mix control types for the same field kind |
+| Surface errors with `help` / `validateStatus` | Hide validation until a dead-end submit with no messages |
+| Prefer `Form.useForm` in function components | Store form data globally unless necessary |
+
+## Examples
+
+### Basic
+
+```tsx
+const [form] = Form.useForm()
+
+<Form form={form} onFinish={onFinish} initialValues={{ remember: true }}>
+  <Form.Item label="Username" name="username" rules={[{ required: true }]}>
+    <Input />
+  </Form.Item>
+  <Form.Item label="Password" name="password" rules={[{ required: true }]}>
+    <Input.Password />
+  </Form.Item>
+  <Form.Item name="remember" valuePropName="checked">
+    <Checkbox>Remember me</Checkbox>
+  </Form.Item>
+  <Form.Item>
+    <Button variant="primary" type="submit">Submit</Button>
+  </Form.Item>
+</Form>
+```
+
+### Layouts / Validate status
+
+```tsx
+<Form layout="vertical" />
+<Form layout="inline" />
+
+<Form.Item label="Error" validateStatus="error" help="Something went wrong">
+  <Input />
+</Form.Item>
+<Form.Item label="Optional" optional tooltip="Hint" help="Help text">
+  <Input />
+</Form.Item>
+```
+
+## API Reference
+
+### Form
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `layout` | `horizontal \| vertical \| inline` | `horizontal` | Figma Layout |
+| `size` | `sm \| default \| lg` | `default` | Figma Size |
+| `form` | `FormInstance` | | From `Form.useForm` |
+| `initialValues` | `object` | | |
+| `labelCol` / `wrapperCol` | `number` (24-grid) | `6` / `18` | Horizontal widths |
+| `colon` | `boolean` | `true` | |
+| `requiredMark` | `boolean \| "optional"` | `true` | |
+| `onFinish` | `(values) => void` | | |
+| `onFinishFailed` | `(info) => void` | | |
+| `onValuesChange` | `(changed, all) => void` | | |
+
+### Form.Item
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `name` | `NamePath` | | Field path |
+| `label` | `ReactNode` | | |
+| `rules` | `Rule[]` | | required / pattern / validator… |
+| `required` / `optional` | `boolean` | | Figma Required / Optional |
+| `validateStatus` | `success \| warning \| error \| validating` | | Figma Status |
+| `help` / `extra` / `tooltip` | `ReactNode` | | Figma Help Text / Tooltip |
+| `hasFeedback` | `boolean` | `false` | Status icon |
+| `valuePropName` | `string` | `value` | e.g. `checked` |
+| `noStyle` | `boolean` | `false` | Pure bind |
+
+## Variants (design)
+
+| Figma | Prop |
+| --- | --- |
+| Layout / Size / Items | `layout` / `size` / children |
+| Form-Item Status | `validateStatus` |
+| Required / Optional / Tooltip / Help Text | matching Item props |
+
+## Accessibility
+
+- Labels use `htmlFor` tied to control `id`
+- Required mark is visual `*`; pair with `rules` / `aria-required` via native controls
+- Error text rendered under the control
+
+## Related
+
+- Input / InputNumber / Radio / Checkbox as typical controls
+- Kit also shows Select / Upload / DatePicker Form-Item stickers (compose those components inside `Form.Item`)

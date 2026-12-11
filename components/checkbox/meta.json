@@ -1,0 +1,62 @@
+{
+  "sourcePage": "Checkbox",
+  "sourceFile": "figma/checkbox.json",
+  "componentSetId": "35016:1510",
+  "componentSetName": "Checkbox",
+  "codePath": "src/components/ui/checkbox.tsx",
+  "llmPath": "components/checkbox/llm.txt",
+  "axes": {
+    "Checked": {
+      "figma": "VARIANT",
+      "options": ["true", "false"],
+      "prop": "checked"
+    },
+    "Indeterminate": {
+      "figma": "VARIANT",
+      "options": ["true", "false"],
+      "prop": "indeterminate"
+    },
+    "Disable": {
+      "figma": "VARIANT",
+      "options": ["true", "false"],
+      "prop": "disabled"
+    },
+    "Hovering": {
+      "figma": "VARIANT",
+      "options": ["true", "false"],
+      "map": "CSS :hover"
+    },
+    "Label": {
+      "figma": "VARIANT",
+      "options": ["true", "false"],
+      "prop": "children"
+    }
+  },
+  "relatedComponentSets": ["Checkbox-Input", "Checkbox-Group"],
+  "relatedAxes": {
+    "Checkbox-Input": {
+      "Checked": { "prop": "checked" },
+      "Indeterminate": { "prop": "indeterminate" },
+      "Disabled": { "prop": "disabled" },
+      "Hovering": { "map": "CSS :hover" }
+    },
+    "Checkbox-Group": {
+      "Layout": { "options": ["horizontal", "vertical"], "prop": "direction" },
+      "Items": { "prop": "options.length / children" }
+    }
+  },
+  "tokens": {
+    "controlSize": 16,
+    "radius": 2,
+    "gap": 8,
+    "checkedBg": "#1890ff",
+    "border": "#d9d9d9",
+    "disabledBg": "#f5f5f5",
+    "indeterminateInner": 8
+  },
+  "textStats": {
+    "principles": 5,
+    "usage": 31
+  },
+  "variantCount": 12
+}

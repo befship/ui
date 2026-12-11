@@ -1,0 +1,29 @@
+{
+  "sourcePage": "AutoComplete",
+  "sourceFile": "figma/autocomplete.json",
+  "componentSetId": "120428:170101",
+  "componentSetName": "Auto-Complete",
+  "codePath": "src/components/ui/autocomplete.tsx",
+  "llmPath": "components/autocomplete/llm.txt",
+  "axes": {
+    "State": {
+      "figma": "VARIANT",
+      "options": ["normal", "focused"],
+      "map": { "normal": "default", "focused": "CSS :focus / open panel" }
+    }
+  },
+  "tokens": {
+    "height": 32,
+    "radius": 2,
+    "border": "#d9d9d9",
+    "focusShadow": "0 0 0 2px rgba(24,144,255,0.2)",
+    "panelShadow": "0 3px 6px -4px rgba(0,0,0,.12), 0 6px 16px 0 rgba(0,0,0,.08), 0 9px 28px 8px rgba(0,0,0,.05)",
+    "itemPadding": "5 12"
+  },
+  "textStats": {
+    "principles": 0,
+    "usage": 30
+  },
+  "variantCount": 2,
+  "notes": "Principles section missing in page export; Usage drives behavior (options, filter, customize input, lookup patterns)."
+}

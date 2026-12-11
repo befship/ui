@@ -1,0 +1,77 @@
+# Cascader
+
+> Cascade selection box.
+
+**Source**: Ant Design Open Source kit · page `Cascader` (`figma/cascader.json`)
+**Import**: `import { Cascader } from "@/components/ui/cascader"`
+**Visual**: Ant Design kit · **API shape**: Ant Design Cascader + Radix Popover
+
+## Principles
+
+- Principles frame was empty in this page export; Usage defines scenarios.
+
+## When to use
+
+- Select from an associated data set (province/city/district, org levels, taxonomy).
+- Large datasets with multi-stage classification.
+- Cascade items in one float layer for better UX.
+
+## Do & Don't
+
+| Do | Don't |
+| --- | --- |
+| Mark unavailable leaves with `disabled` | Force deep navigation when parent select is enough (`changeOnSelect`) |
+| Use `expandTrigger="hover"` when browsing is primary | Mix hover-expand with unclear click-to-select affordance |
+
+## Examples
+
+### Basic / Default value
+
+```tsx
+<Cascader options={options} placeholder="Please Select" />
+<Cascader options={options} defaultValue={["zhejiang", "hangzhou", "xihu"]} />
+```
+
+### Hover / Change on select / Size
+
+```tsx
+<Cascader options={options} expandTrigger="hover" />
+<Cascader options={options} changeOnSelect />
+<Cascader options={options} size="lg" />
+```
+
+## API Reference
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `options` | `CascaderOption[]` | `[]` | Tree data |
+| `value` / `defaultValue` | `(string \| number)[]` | | Path value |
+| `onChange` | `(value, selectedOptions) => void` | | |
+| `placeholder` | `string` | `Please Select` | |
+| `size` | `sm \| default \| lg` | `default` | Usage Size |
+| `expandTrigger` | `click \| hover` | `click` | Usage Hover |
+| `changeOnSelect` | `boolean` | `false` | Select parent |
+| `allowClear` | `boolean` | `false` | |
+| `displayRender` | `(labels, options) => ReactNode` | labels joined by `/` | Custom render |
+| `disabled` | `boolean` | `false` | |
+| `open` / `onOpenChange` | controlled | | Figma Expaned |
+| `children` | `ReactNode` | | Custom trigger |
+
+## Variants (design)
+
+| Figma | Prop |
+| --- | --- |
+| Expaned | `open` |
+| Filled | derived from `value` |
+| Menu-Item State / Submenu | active styles / chevron |
+| Size (Usage) | `size` |
+
+## Accessibility
+
+- Trigger is a button; menus use `role="menu"` / `menuitem`
+- Disabled options are non-interactive
+
+## Related
+
+- AutoComplete for free-text suggestions
+- Select for flat option lists

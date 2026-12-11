@@ -1,0 +1,79 @@
+# InputNumber
+
+> Enter a number within certain range with the mouse or keyboard.
+
+**Source**: Ant Design Open Source kit · page `InputNumber` (`figma/inputnumber.json`)
+**Import**: `import { InputNumber } from "@/components/ui/input-number"`
+**Visual**: Ant Design kit · **API shape**: Ant Design InputNumber
+
+## Principles
+
+- Principles frame was empty in this page export; Usage defines scenarios.
+
+## When to use
+
+- When a numeric value needs to be provided.
+
+## Do & Don't
+
+| Do | Don't |
+| --- | --- |
+| Set `min` / `max` / `step` for the domain | Rely on free text Input for constrained numbers |
+| Use `formatter` + `parser` together for currency | Format without a matching parser |
+
+## Examples
+
+### Basic / Sizes / Disabled
+
+```tsx
+<InputNumber min={1} max={10} defaultValue={3} />
+<InputNumber size="lg" defaultValue={3} />
+<InputNumber disabled defaultValue={3} />
+```
+
+### Decimals / Formatter / Addon
+
+```tsx
+<InputNumber step={0.1} min={0} max={10} />
+<InputNumber
+  formatter={(v) => `$ ${v}`.replace(/\B(?=(\d{3})+(?!\d))/g, ",")}
+  parser={(v) => Number((v ?? "").replace(/\$\s?|(,*)/g, ""))}
+/>
+<InputNumber addonBefore="+" addonAfter="$" defaultValue={100} />
+```
+
+## API Reference
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `value` / `defaultValue` | `number \| null` | | |
+| `min` / `max` | `number` | | |
+| `step` | `number \| string` | `1` | Decimal step / precision hint |
+| `precision` | `number` | | Fixed decimals |
+| `controls` | `boolean` | `true` | Up/down handlers |
+| `size` | `sm \| default \| lg` | `default` | Figma Size |
+| `disabled` | `boolean` | `false` | Figma Disabled |
+| `addonBefore` / `addonAfter` | `ReactNode` | | Figma `<Addon` / `Addon>` |
+| `formatter` / `parser` | functions | | Display transform |
+| `onChange` | `(value) => void` | | |
+| `onStep` | `(value, info) => void` | | |
+
+## Variants (design)
+
+| Figma | Prop |
+| --- | --- |
+| Size | `size` |
+| Disabled | `disabled` |
+| Active | CSS focus |
+| Filled | derived from value |
+| `<Addon` / `Addon>` | `addonBefore` / `addonAfter` |
+
+## Accessibility
+
+- `role="spinbutton"` with `aria-valuemin` / `max` / `now`
+- ArrowUp / ArrowDown step the value
+
+## Related
+
+- Input for free text
+- Form.Item for validation messages

@@ -1,0 +1,110 @@
+# Transfer
+
+> Double column transfer choice box — move elements between source and target in an intuitive way.
+
+**Source**: Ant Design Open Source kit · page `Transfer` (`figma/transfer.json`)
+**Import**: `import { Transfer } from "@/components/ui/transfer"`
+**Visual**: Ant Design kit · **API shape**: Ant Design Transfer
+
+## Principles
+
+- Transfer the elements between two columns in an intuitive and efficient way.
+- One or more elements can be selected from either column; one click on the proper button completes the transfer.
+- The left column is **source**, the right column is **target** (reflected in the API).
+
+## When to use
+
+- It is a select control for selecting multiple items when more item information and space are needed than a plain multi-select.
+- Prefer Transfer when users need to compare and move items between two sets.
+
+## Do & Don't
+
+| Do | Don't |
+| --- | --- |
+| Provide `dataSource` + `targetKeys` (or `defaultTargetKeys`) and a `render` | Use Transfer for tiny option sets better suited to Checkbox.Group |
+| Use `showSearch` when lists are long | Hide disabled items — mark them with `disabled` instead |
+| Use `oneWay` when items should only move to target | Force bi-directional ops when product is one-way |
+
+## Examples
+
+### Basic
+
+```tsx
+const dataSource = Array.from({ length: 14 }, (_, i) => ({
+  key: String(i),
+  title: `content${i + 1}`,
+  disabled: i === 3,
+}))
+
+<Transfer
+  dataSource={dataSource}
+  defaultTargetKeys={["1", "3"]}
+  render={(item) => item.title}
+  titles={["Source", "Target"]}
+/>
+```
+
+### Search / One-way / Footer
+
+```tsx
+<Transfer
+  dataSource={dataSource}
+  targetKeys={targetKeys}
+  onChange={setTargetKeys}
+  showSearch
+  oneWay
+  filterOption={(input, item) =>
+    String(item.title).toLowerCase().includes(input.toLowerCase())
+  }
+  footer={({ direction }) =>
+    direction === "left" ? <Button size="sm">Reload</Button> : null
+  }
+/>
+```
+
+## API Reference
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `dataSource` | `TransferItem[]` | `[]` | All items (`key`, `title?`, `disabled?`) |
+| `targetKeys` / `defaultTargetKeys` | `string[]` | | Keys in the target list |
+| `selectedKeys` | `string[]` | | Controlled selection across both lists |
+| `onChange` | `(targetKeys, direction, moveKeys) => void` | | After transfer |
+| `onSelectChange` | `(sourceSelectedKeys, targetSelectedKeys) => void` | | Selection change |
+| `titles` | `[ReactNode, ReactNode]` | `["Source","Target"]` | Panel titles |
+| `render` | `(item) => ReactNode` | `item.title \|\| item.key` | Row content |
+| `showSearch` | `boolean` | `false` | Figma Search |
+| `filterOption` | `(input, item) => boolean` | title includes | Search filter |
+| `oneWay` | `boolean` | `false` | Figma Oneway — only `>` + deletable target |
+| `disabled` | `boolean` | `false` | Disable whole control |
+| `listStyle` | `CSSProperties \| fn` | | Per-list style |
+| `operations` | `string[]` | `[]` | Optional button labels |
+| `footer` | `({ direction }) => ReactNode` | | Figma Footer |
+| `showSelectAll` | `boolean` | `true` | Header check-all |
+| `locale` | `TransferLocale` | | Units / placeholders |
+| `className` | `string` | | |
+
+## Variants (design)
+
+| Figma | Prop / map |
+| --- | --- |
+| Search | `showSearch` |
+| Footer | `footer` |
+| Oneway | `oneWay` |
+| Item Selected / Hovered / Disabled | selection / CSS `:hover` / `item.disabled` |
+| Item-Deletable | one-way target remove (`close`) |
+| Header Title / Checkbox | `titles` / `showSelectAll` |
+| Footer Reload / Pagination | custom via `footer` |
+
+## Accessibility
+
+- Lists use `role="listbox"` / `option` with `aria-selected`
+- Operation buttons expose `aria-label`
+- One-way remove controls are labeled “Remove”
+- Disabled items sync through Checkbox `disabled`
+
+## Related
+
+- Checkbox (row + check-all)
+- Button (transfer operations)
+- Input (search boxes)

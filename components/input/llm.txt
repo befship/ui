@@ -1,0 +1,102 @@
+# Input
+
+> A basic widget for getting the user input is a text field. Keyboard and mouse can be used for providing or changing data.
+
+**Source**: Ant Design Open Source kit · page `Input` (`figma/input.json`)
+**Import**: `import { Input } from "@/components/ui/input"`
+**Visual**: Ant Design kit · **API shape**: Ant Design Input + Search / Password / TextArea
+
+## Principles
+
+- Principles frame was empty in this page export; Usage defines scenarios.
+
+## When to use
+
+- A user input in a form field is needed.
+- A search input is required.
+
+## Do & Don't
+
+| Do | Don't |
+| --- | --- |
+| Pick size to match surrounding controls (24 / 32 / 40) | Mix unrelated sizes in one form row |
+| Use `addonBefore` / `addonAfter` for fixed units or schemes | Stuff long instructions into the addon |
+
+## Examples
+
+### Basic / Sizes
+
+```tsx
+<Input placeholder="Basic usage" />
+<Input size="lg" placeholder="large size" />
+<Input size="sm" placeholder="small size" />
+```
+
+### Prefix / Addon / Clear
+
+```tsx
+<Input prefix={<Icon name="user" />} placeholder="prefix" />
+<Input addonBefore="http://" addonAfter=".com" defaultValue="mysite" />
+<Input allowClear defaultValue="allow clear" />
+```
+
+### Search / Password / TextArea
+
+```tsx
+<Input.Search placeholder="input search text" enterButton onSearch={onSearch} />
+<Input.Password placeholder="input password" />
+<Input.TextArea showCount maxLength={100} autoSize={{ minRows: 2, maxRows: 6 }} />
+```
+
+## API Reference
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `size` | `sm \| default \| lg` | `default` | Figma Size |
+| `status` | `default \| error \| warning` | `default` | Validate border |
+| `prefix` / `suffix` | `ReactNode` | | Affix slots |
+| `addonBefore` / `addonAfter` | `ReactNode` | | Pre / Post tab |
+| `allowClear` | `boolean` | `false` | |
+| `disabled` | `boolean` | `false` | Figma State=disabled |
+
+### Input.Search
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `enterButton` | `boolean \| ReactNode` | `false` | Figma Enter |
+| `onSearch` | `(value, event?) => void` | | |
+| `loading` | `boolean` | `false` | |
+
+### Input.Password
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `visibilityToggle` | `boolean` | `true` | Figma Visible |
+
+### Input.TextArea
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `showCount` | `boolean \| { formatter }` | `false` | Figma Show Count |
+| `autoSize` | `boolean \| { minRows, maxRows }` | | |
+
+## Variants (design)
+
+| Figma | Prop |
+| --- | --- |
+| Size | `size` |
+| State focused/disabled | CSS / `disabled` |
+| Filled | derived from value |
+| Search-Box Enter | `enterButton` |
+| Password Visible | visibility toggle |
+| Textarea Show Count | `showCount` |
+
+## Accessibility
+
+- Native `input` / `textarea`; clear and visibility controls are buttons with `aria-label`
+- Search submits on Enter
+
+## Related
+
+- InputNumber for numeric range
+- Form.Item for label / validateStatus

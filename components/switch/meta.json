@@ -1,0 +1,60 @@
+{
+  "sourcePage": "Switch",
+  "sourceFile": "figma/switch.json",
+  "componentSetId": "35306:80066",
+  "componentSetName": "Switch",
+  "codePath": "src/components/ui/switch.tsx",
+  "llmPath": "components/switch/llm.txt",
+  "axes": {
+    "Size": {
+      "figma": "VARIANT",
+      "options": ["small", "medium"],
+      "prop": "size",
+      "map": { "small": "sm", "medium": "default" }
+    },
+    "Checked": {
+      "figma": "VARIANT",
+      "options": ["true", "false"],
+      "prop": "checked"
+    },
+    "Text": {
+      "figma": "VARIANT",
+      "options": ["true", "false"],
+      "prop": "checkedChildren / unCheckedChildren"
+    },
+    "Icon": {
+      "figma": "VARIANT",
+      "options": ["true", "false"],
+      "prop": "checkedChildren / unCheckedChildren (Icon nodes)"
+    },
+    "Loading": {
+      "figma": "VARIANT",
+      "options": ["true", "false"],
+      "prop": "loading"
+    },
+    "Disabled": {
+      "figma": "VARIANT",
+      "options": ["true", "false"],
+      "prop": "disabled"
+    },
+    "Animation": {
+      "figma": "VARIANT",
+      "options": ["pressing", "false", "focusing"],
+      "map": "CSS :active / :focus-visible"
+    }
+  },
+  "tokens": {
+    "medium": { "width": 44, "height": 22, "thumb": 18, "radius": 16 },
+    "small": { "width": 28, "height": 16, "thumb": 12, "radius": 16 },
+    "checkedBg": "#1890ff",
+    "uncheckedBg": "#bfbfbf",
+    "disabledOpacity": 0.4,
+    "loadingOpacity": 0.4,
+    "thumbBg": "#ffffff"
+  },
+  "textStats": {
+    "principles": 6,
+    "usage": 26
+  },
+  "variantCount": 50
+}

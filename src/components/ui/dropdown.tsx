@@ -1,9 +1,9 @@
 import * as React from "react"
 import * as DropdownMenuPrimitive from "@radix-ui/react-dropdown-menu"
 import { cva, type VariantProps } from "class-variance-authority"
-import { Check, ChevronRight } from "lucide-react"
 
 import { cn } from "@/lib/utils"
+import { Icon } from "./icon"
 
 /**
  * Dropdown — Ant Design Open Source kit (Figma page Dropdown).
@@ -159,7 +159,7 @@ function renderItems(
               </span>
             ) : null}
             <span className="flex-1">{item.label}</span>
-            <ChevronRight className="ml-auto size-3" aria-hidden />
+            <Icon name="right" size="xs" className="ml-auto" aria-hidden />
           </DropdownMenuPrimitive.SubTrigger>
           <DropdownMenuPrimitive.Portal>
             <DropdownMenuPrimitive.SubContent
@@ -192,7 +192,9 @@ function renderItems(
           </span>
         ) : null}
         <span className="flex-1">{item.label}</span>
-        {selected ? <Check className="size-3 text-primary" aria-hidden /> : null}
+        {selected ? (
+          <Icon name="check" size="xs" className="text-primary" aria-hidden />
+        ) : null}
       </DropdownMenuPrimitive.Item>
     )
   })

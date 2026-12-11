@@ -1,0 +1,65 @@
+{
+  "sourcePage": "Form",
+  "sourceFile": "figma/form.json",
+  "componentSetId": "45195:134",
+  "componentSetName": "Form",
+  "codePath": "src/components/ui/form.tsx",
+  "llmPath": "components/form/llm.txt",
+  "axes": {
+    "Layout": {
+      "figma": "VARIANT",
+      "options": ["horizontal", "vertical", "inline"],
+      "prop": "layout"
+    },
+    "Size": {
+      "figma": "VARIANT",
+      "options": ["large", "medium", "small"],
+      "prop": "size",
+      "map": { "large": "lg", "medium": "default", "small": "sm" }
+    },
+    "Items": {
+      "figma": "VARIANT",
+      "options": ["2", "3", "4", "5", "6", "7", "8", "9"],
+      "map": "children Form.Item count"
+    },
+    "Button": {
+      "figma": "VARIANT",
+      "options": ["true", "false"],
+      "map": "submit actions as children"
+    }
+  },
+  "relatedComponentSets": [
+    "Form-Item/Input",
+    "Vertical-Form-Item/Input",
+    "Form-Item/Select",
+    "Form-Item/Textarea",
+    "Form-Item/Radio",
+    "Form-Item/Checkbox",
+    "Form-Item/Switch",
+    "Form-Item/Date-Picker",
+    "Form-Item/Upload"
+  ],
+  "relatedAxes": {
+    "Form-Item/Input": {
+      "Status": { "options": ["normal", "warning", "error"], "prop": "validateStatus" },
+      "Required": { "prop": "required / rules" },
+      "Optional": { "prop": "optional" },
+      "Tooltip": { "prop": "tooltip" },
+      "Help Text": { "prop": "help" }
+    }
+  },
+  "tokens": {
+    "labelGap": 8,
+    "itemGap": 24,
+    "requiredColor": "#ff4d4f",
+    "errorColor": "#ff4d4f",
+    "warningColor": "#faad14",
+    "successColor": "#52c41a",
+    "labelCols": 24
+  },
+  "textStats": {
+    "principles": 98,
+    "usage": 279
+  },
+  "variantCount": 126
+}

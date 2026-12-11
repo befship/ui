@@ -59,6 +59,7 @@ src/
   lib/utils.ts               # cn()
   components/ui/<kebab>.tsx  # shadcn 组件实现（CLI / @/components/ui）
   index.ts                   # 包导出
+stories/<kebab>.stories.tsx  # Storybook（勿放进 src/components/ui）
 components/<kebab-name>/
   llm.txt                    # AI 说明书（Principles + Usage + API）
   meta.json                  # 变体轴 / token 摘要

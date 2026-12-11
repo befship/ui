@@ -1,0 +1,52 @@
+{
+  "sourcePage": "DatePicker",
+  "sourceFile": "figma/datepicker.json",
+  "componentSetId": "53597:108758",
+  "componentSetName": "Date-Picker",
+  "codePath": "src/components/ui/datepicker.tsx",
+  "llmPath": "components/datepicker/llm.txt",
+  "axes": {
+    "Size": {
+      "figma": "VARIANT",
+      "options": ["small", "medium", "large"],
+      "prop": "size",
+      "map": { "small": "sm", "medium": "default", "large": "lg" }
+    },
+    "Filled": {
+      "figma": "VARIANT",
+      "options": ["true", "false"],
+      "map": "value present"
+    },
+    "Ranged": {
+      "figma": "VARIANT",
+      "options": ["true", "false"],
+      "prop": "DatePicker.RangePicker"
+    }
+  },
+  "relatedComponentSets": ["Picker-Dropdown"],
+  "relatedAxes": {
+    "Picker-Dropdown": {
+      "Type": {
+        "options": ["date", "date-range", "datetime", "month", "year"],
+        "prop": "picker / showTime / RangePicker"
+      }
+    }
+  },
+  "tokens": {
+    "heights": { "small": 24, "medium": 32, "large": 40 },
+    "radius": 2,
+    "border": "#d9d9d9",
+    "panelWidth": 280,
+    "panelHeight": 315,
+    "headerHeight": 40,
+    "cellHeight": 24,
+    "selectedBg": "#1890ff",
+    "rangeBg": "#e6f7ff",
+    "shadow": "0 3px 6px -4px rgba(0,0,0,.12), 0 6px 16px 0 rgba(0,0,0,.08), 0 9px 28px 8px rgba(0,0,0,.05)"
+  },
+  "textStats": {
+    "principles": 2,
+    "usage": 75
+  },
+  "variantCount": 12
+}

@@ -1,0 +1,91 @@
+# Radio
+
+> Radio button allows a user to select only one value from several options. Radio options should not be too many because all the options are default visible to a user so that the user can make the selection via comparison.
+
+**Source**: Ant Design Open Source kit · page `Radio` (`figma/radio.json`)
+**Import**: `import { Radio } from "@/components/ui/radio"`
+**Visual**: Ant Design kit · **API shape**: Ant Design Radio + Group
+
+## Principles
+
+- Used to select a single state from several options.
+- Unlike Select, all options are visible by default for comparison — keep the set small.
+- Note: Radio must be more than two options, and normally less than five.
+
+## When to use
+
+- 用于在多个备选项中选中单个状态。
+- 和 Select 的区别是，Radio 所有选项默认可见，方便用户在比较中选择，因此选项不宜过多。
+
+## Do & Don't
+
+| Do | Don't |
+| --- | --- |
+| Prefer 2–5 visible options | Use Radio for long option lists (use Select) |
+| Use Group for mutually exclusive choices | Mix unrelated radios without a Group |
+
+## Examples
+
+### Basic / Disabled / Group
+
+```tsx
+<Radio>Radio</Radio>
+<Radio disabled>Disabled</Radio>
+<Radio.Group defaultValue="a">
+  <Radio value="a">Option A</Radio>
+  <Radio value="b">Option B</Radio>
+</Radio.Group>
+```
+
+### Vertical / Options / Button style
+
+```tsx
+<Radio.Group direction="vertical" options={["Apple", "Pear", "Orange"]} />
+<Radio.Group optionType="button" buttonStyle="solid" defaultValue="a" size="lg">
+  <Radio.Button value="a">Hangzhou</Radio.Button>
+  <Radio.Button value="b">Shanghai</Radio.Button>
+</Radio.Group>
+```
+
+## API Reference
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `checked` | `boolean` | | Figma Check |
+| `defaultChecked` | `boolean` | `false` | |
+| `disabled` | `boolean` | `false` | Figma Disabled |
+| `value` | `string \| number` | | Group option value |
+| `onChange` | `(e) => void` | | |
+| `children` | `ReactNode` | | Label |
+
+### Radio.Group
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `direction` | `horizontal \| vertical` | `horizontal` | Figma Layout |
+| `optionType` | `default \| button` | `default` | Radio vs button style |
+| `buttonStyle` | `outline \| solid` | `outline` | Figma Solid |
+| `size` | `sm \| default \| lg` | `default` | Button group size |
+| `options` | `(string \| Option)[]` | | Config mode |
+| `value` / `defaultValue` | `string \| number` | | |
+| `onChange` | `(e) => void` | | |
+
+## Variants (design)
+
+| Figma | Prop |
+| --- | --- |
+| Check | `checked` |
+| Disabled | `disabled` |
+| Animation | CSS |
+| Group Layout / Items | `direction` / `options` |
+| Button Solid / Size | `buttonStyle` / `size` |
+
+## Accessibility
+
+- Native `input[type=radio]`; Group uses `role="radiogroup"`
+- Label associated via wrapping `<label>`
+
+## Related
+
+- Checkbox for multi-select
+- Select when options are many

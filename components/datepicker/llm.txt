@@ -1,0 +1,90 @@
+# DatePicker
+
+> DatePicker provides a visual way to browse and select a date or date range for users.
+
+**Source**: Ant Design Open Source kit · page `DatePicker` (`figma/datepicker.json`)
+**Import**: `import { DatePicker } from "@/components/ui/datepicker"`
+**Visual**: Ant Design kit · **API shape**: Ant Design DatePicker + Radix Popover
+
+## Principles
+
+- Visual way to browse and select a date or date range.
+
+## When to use
+
+- When the user needs to enter a date: click the input to open a date panel.
+- Use range picker (`Ranged`) for start/end pairs; `picker` for month/year modes; `showTime` for datetime.
+
+## Do & Don't
+
+| Do | Don't |
+| --- | --- |
+| Match `format` to locale expectations | Overload a single picker with unrelated modes |
+| Use RangePicker for start/end | Leave ranged selection without clear start→end affordance |
+
+## Examples
+
+### Basic / Sizes
+
+```tsx
+<DatePicker placeholder="Select date" />
+<DatePicker size="lg" />
+<DatePicker size="sm" />
+```
+
+### showTime / Month / Year / Format
+
+```tsx
+<DatePicker showTime />
+<DatePicker picker="month" />
+<DatePicker picker="year" />
+<DatePicker format="DD/MM/YYYY" />
+```
+
+### Range
+
+```tsx
+<DatePicker.RangePicker placeholder={["Start date", "End date"]} />
+```
+
+## API Reference
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `value` / `defaultValue` | `Date \| null` | | |
+| `onChange` | `(date, dateString) => void` | | |
+| `picker` | `date \| month \| year \| datetime` | `date` | Picker-Dropdown Type |
+| `showTime` | `boolean \| object` | `false` | Usage showTime |
+| `format` | `string` | based on picker | Usage format |
+| `size` | `sm \| default \| lg` | `default` | Figma Size |
+| `placeholder` | `string` | `Select date` | |
+| `disabled` | `boolean` | `false` | |
+| `allowClear` | `boolean` | `false` | |
+| `open` / `onOpenChange` | controlled | | |
+
+### DatePicker.RangePicker
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `value` / `defaultValue` | `[Date\|null, Date\|null]` | | Figma Ranged |
+| `onChange` | `(dates, dateStrings) => void` | | |
+| `placeholder` | `[string, string]` | `Start date` / `End date` | |
+| `size` / `format` / `picker` | same family | | |
+
+## Variants (design)
+
+| Figma | Prop |
+| --- | --- |
+| Size small/medium/large | `sm` / `default` / `lg` |
+| Filled | value present |
+| Ranged | `DatePicker.RangePicker` |
+| Picker-Dropdown Type | `picker` / `showTime` |
+
+## Accessibility
+
+- Trigger is a button; calendar cells are buttons with day labels
+- Header prev/next expose `aria-label`
+
+## Related
+
+- Time-only picker (embedded via `showTime` columns; standalone TimePicker not on this page)

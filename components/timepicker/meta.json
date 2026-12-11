@@ -1,0 +1,57 @@
+{
+  "sourcePage": "TimePicker",
+  "sourceFile": "figma/timepicker.json",
+  "componentSetId": "70483:1771",
+  "componentSetName": "Time-Picker",
+  "codePath": "src/components/ui/timepicker.tsx",
+  "llmPath": "components/timepicker/llm.txt",
+  "axes": {
+    "Size": {
+      "figma": "VARIANT",
+      "options": ["small", "medium", "large"],
+      "prop": "size",
+      "map": { "small": "sm", "medium": "default", "large": "lg" }
+    },
+    "Filled": {
+      "figma": "VARIANT",
+      "options": ["true", "false"],
+      "map": "value present"
+    },
+    "Ranged": {
+      "figma": "VARIANT",
+      "options": ["true", "false"],
+      "prop": "TimePicker.RangePicker"
+    },
+    "Disabled": {
+      "figma": "VARIANT",
+      "options": ["true", "false"],
+      "prop": "disabled"
+    }
+  },
+  "relatedComponentSets": ["Time-Item"],
+  "relatedAxes": {
+    "Time-Item": {
+      "State": {
+        "options": ["normal", "hovered", "selected"],
+        "map": "CSS hover / selected bg-primary-bg"
+      }
+    }
+  },
+  "tokens": {
+    "heights": { "small": 24, "medium": 32, "large": 40 },
+    "radius": 2,
+    "border": "#d9d9d9",
+    "minWidth": 128,
+    "itemHeight": 28,
+    "itemWidth": 56,
+    "panelHeight": 224,
+    "selectedBg": "#e6f7ff",
+    "hoverBg": "#f5f5f5",
+    "shadow": "0 3px 6px -4px rgba(0,0,0,.12), 0 6px 16px 0 rgba(0,0,0,.08), 0 9px 28px 8px rgba(0,0,0,.05)"
+  },
+  "textStats": {
+    "principles": 0,
+    "usage": 39
+  },
+  "variantCount": 24
+}

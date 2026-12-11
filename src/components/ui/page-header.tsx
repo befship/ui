@@ -1,7 +1,7 @@
 import * as React from "react"
-import { ArrowLeft } from "lucide-react"
 
 import { cn } from "@/lib/utils"
+import { Icon } from "./icon"
 
 /**
  * PageHeader — Ant Design Open Source kit (Figma page PageHeader).
@@ -83,7 +83,7 @@ const PageHeader = React.forwardRef<HTMLElement, PageHeaderProps>(
                   "hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
                 )}
               >
-                {backIcon ?? <ArrowLeft className="size-4" aria-hidden />}
+                {backIcon ?? <Icon name="arrow-left" size="md" aria-hidden />}
               </button>
             ) : null}
 

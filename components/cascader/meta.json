@@ -1,0 +1,48 @@
+{
+  "sourcePage": "Cascader",
+  "sourceFile": "figma/cascader.json",
+  "componentSetId": "168988:187063",
+  "componentSetName": "Cascader",
+  "codePath": "src/components/ui/cascader.tsx",
+  "llmPath": "components/cascader/llm.txt",
+  "axes": {
+    "Expaned": {
+      "figma": "VARIANT",
+      "options": ["true", "false"],
+      "prop": "open"
+    },
+    "Filled": {
+      "figma": "VARIANT",
+      "options": ["true", "false"],
+      "map": "value.length > 0"
+    },
+    "Multiple": {
+      "figma": "VARIANT",
+      "options": ["true", "false"],
+      "note": "Multiple UI present in kit; single-select shipped first"
+    }
+  },
+  "relatedComponentSets": ["Cascader-Menu-Item", "Cascader-Menu", ".Cascader(legacy)"],
+  "relatedAxes": {
+    "Cascader-Menu-Item": {
+      "State": { "options": ["default", "active", "disabled"], "map": "CSS / disabled option" },
+      "Submenu": { "map": "option.children → chevron" },
+      "Selectable": { "map": "changeOnSelect / leaf select" }
+    }
+  },
+  "tokens": {
+    "triggerHeight": 32,
+    "radius": 2,
+    "border": "#d9d9d9",
+    "menuItemHeight": 32,
+    "menuItemPadding": "5 12",
+    "activeBg": "#e6f7ff",
+    "menuMinWidth": 111,
+    "shadow": "0 3px 6px -4px rgba(0,0,0,.12), 0 6px 16px 0 rgba(0,0,0,.08), 0 9px 28px 8px rgba(0,0,0,.05)"
+  },
+  "textStats": {
+    "principles": 0,
+    "usage": 57
+  },
+  "variantCount": 8
+}

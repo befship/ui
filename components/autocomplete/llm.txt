@@ -1,0 +1,86 @@
+# AutoComplete
+
+> Autocomplete function of input field.
+
+**Source**: Ant Design Open Source kit · page `AutoComplete` (`figma/autocomplete.json`)
+**Import**: `import { AutoComplete } from "@/components/ui/autocomplete"`
+**Visual**: Ant Design kit · **API shape**: Ant Design AutoComplete + Radix Popover
+
+## Principles
+
+- Principles frame was empty in this page export; follow Usage semantics below.
+
+## When to use
+
+- When there is a need for autocomplete functionality on an input field.
+
+## Do & Don't
+
+| Do | Don't |
+| --- | --- |
+| Pass `options` (or drive via `onSearch`) | Open the panel when `disabled` |
+| Use `filterOption` for case-insensitive matching | Block typing while suggestions load |
+
+## Examples
+
+### Basic
+
+```tsx
+<AutoComplete
+  options={[{ value: "Burns Bay Road" }, { value: "Downing Street" }]}
+  placeholder="input here"
+/>
+```
+
+### Non-case-sensitive / Controlled
+
+```tsx
+<AutoComplete
+  filterOption={(input, option) =>
+    option.value.toUpperCase().includes(input.toUpperCase())
+  }
+  options={options}
+/>
+
+<AutoComplete value={value} onChange={setValue} onSearch={handleSearch} options={options} />
+```
+
+### Customize Input
+
+```tsx
+<AutoComplete options={options}>
+  <textarea className="…" />
+</AutoComplete>
+```
+
+## API Reference
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `options` | `{ value, label?, disabled? }[]` | `[]` | Suggestion list |
+| `value` / `defaultValue` | `string` | | Controlled / uncontrolled |
+| `onChange` | `(value: string) => void` | | |
+| `onSelect` | `(value, option) => void` | | |
+| `onSearch` | `(value: string) => void` | | |
+| `filterOption` | `boolean \| fn` | `true` | Default case-insensitive includes |
+| `size` | `sm \| default \| lg` | `default` | Input height |
+| `children` | `ReactElement` | | Customize input (Usage) |
+| `open` / `onOpenChange` | controlled | | Panel visibility |
+| `disabled` | `boolean` | `false` | |
+
+## Variants (design)
+
+| Figma | Prop |
+| --- | --- |
+| State=normal / focused | CSS focus + open panel |
+| Usage options / AutoComplete.Option | `options` |
+
+## Accessibility
+
+- Input remains focusable; list uses `role="listbox"` / `option`
+- Selecting an option closes the panel without stealing focus unexpectedly
+
+## Related
+
+- Cascader for hierarchical selection
+- Select (not on this page) for closed option sets

@@ -1,0 +1,103 @@
+# Select
+
+> Select component to select value from options.
+
+**Source**: Ant Design Open Source kit · page `Select` (`figma/select.json`)
+**Import**: `import { Select } from "@/components/ui/select"`
+**Visual**: Ant Design kit · **API shape**: Ant Design Select + Radix Popover
+
+## Principles
+
+- Principles frame was empty in this page export; Usage defines scenarios.
+- Prefer Radio when there are fewer than 5 total options.
+
+## When to use
+
+- A dropdown menu for displaying choices — an elegant alternative to the native `<select>` element.
+- Searchable lists, multiple selection, tags, and option groups.
+
+## Do & Don't
+
+| Do | Don't |
+| --- | --- |
+| Use sizes that match form density (32px default) | Use Select for &lt;5 mutually exclusive options (use Radio) |
+| Group related options with nested `options` | Leave long lists without `showSearch` |
+
+## Examples
+
+### Basic / Search / Multiple
+
+```tsx
+<Select
+  placeholder="Select a person"
+  options={[
+    { value: "jack", label: "Jack" },
+    { value: "lucy", label: "Lucy" },
+  ]}
+/>
+<Select showSearch placeholder="Select with search field" options={options} />
+<Select mode="multiple" placeholder="multiple selection" options={options} />
+```
+
+### Sizes / Tags / Option Group / Clear
+
+```tsx
+<Select size="lg" options={options} />
+<Select size="sm" options={options} />
+<Select mode="tags" options={options} />
+<Select
+  options={[
+    {
+      label: "Manager",
+      options: [
+        { value: "jack", label: "Jack" },
+        { value: "lucy", label: "Lucy" },
+      ],
+    },
+  ]}
+/>
+<Select allowClear options={options} />
+```
+
+## API Reference
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `options` | `SelectOption[]` | `[]` | Flat or grouped (`options` children) |
+| `value` / `defaultValue` | `SelectValue \| SelectValue[]` | | Controlled / uncontrolled |
+| `onChange` | `(value, option?) => void` | | |
+| `mode` | `multiple \| tags` | | MultiSelect / Tags |
+| `size` | `sm \| default \| lg` | `default` | Heights 24 / 32 / 40 |
+| `placeholder` | `string` | `Please select` | |
+| `disabled` | `boolean` | `false` | |
+| `allowClear` | `boolean` | `false` | |
+| `showSearch` | `boolean` | `false` | Searchable dropdown |
+| `open` / `onOpenChange` | controlled | | Figma Open |
+| `maxTagCount` | `number` | | Collapse excess tags |
+| `tagRender` | `(props) => ReactNode` | | Custom Tag |
+| `filterOption` | `boolean \| fn` | `true` | |
+| `className` / `popupClassName` | `string` | | |
+
+## Variants (design)
+
+| Figma | Prop |
+| --- | --- |
+| Size large / medium / small | `size` lg / default / sm |
+| Filled | derived from value |
+| MultiSelect | `mode="multiple"` |
+| Custom Tag | `tagRender` / `maxTagCount` |
+| Disabled | `disabled` |
+| Open | `open` |
+| Hovering | CSS `:hover` |
+| Selection-Item Size / Disabled / Closeable | multi-select tags |
+
+## Accessibility
+
+- Trigger is a button; list uses `role="listbox"` / `option`
+- Disabled options are non-interactive; clear control stops propagation
+
+## Related
+
+- Cascader for hierarchical path selection
+- TreeSelect for tree-structured values
+- AutoComplete for free-text suggestions

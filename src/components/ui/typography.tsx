@@ -1,9 +1,9 @@
 import * as React from "react"
 import { Slot } from "@radix-ui/react-slot"
 import { cva, type VariantProps } from "class-variance-authority"
-import { Check, Copy } from "lucide-react"
 
 import { cn } from "@/lib/utils"
+import { Icon } from "./icon"
 
 /**
  * Typography — Ant Design Open Source kit (Figma page Typography).
@@ -185,7 +185,11 @@ const TypographyText = React.forwardRef<HTMLSpanElement, TypographyTextProps>(
             aria-label={copied ? "Copied" : "Copy"}
             onClick={onCopy}
           >
-            {copied ? <Check className="size-3.5" /> : <Copy className="size-3.5" />}
+            {copied ? (
+              <Icon name="check" size="sm" />
+            ) : (
+              <Icon name="copy" size="sm" />
+            )}
           </button>
         ) : null}
       </Comp>

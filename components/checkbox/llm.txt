@@ -1,0 +1,87 @@
+# Checkbox
+
+> Checkbox is used to select multiple values from several options.
+
+**Source**: Ant Design Open Source kit · page `Checkbox` (`figma/checkbox.json`)
+**Import**: `import { Checkbox } from "@/components/ui/checkbox"`
+**Visual**: Ant Design kit · **API shape**: Ant Design Checkbox + Group
+
+## Principles
+
+- Used to select multiple values from several options.
+- Often works together with a submit action for state (unlike Switch, which changes immediately).
+- A single checkbox can represent the switch of two states.
+
+## When to use
+
+- Selecting multiple values from several options.
+- One checkbox alone behaves like a Switch for two states, but Checkbox only marks the change until submit.
+
+## Do & Don't
+
+| Do | Don't |
+| --- | --- |
+| Use Group for related options | Use Checkbox when an immediate toggle (Switch) is clearer |
+| Use `indeterminate` for check-all parents | Leave mixed parent state looking fully checked |
+
+## Examples
+
+### Basic / Disabled
+
+```tsx
+<Checkbox defaultChecked>Checkbox</Checkbox>
+<Checkbox disabled>Disabled</Checkbox>
+<Checkbox disabled defaultChecked>Checked disabled</Checkbox>
+```
+
+### Group / Check all
+
+```tsx
+<Checkbox.Group options={["Apple", "Pear", "Orange"]} defaultValue={["Apple"]} />
+
+<Checkbox indeterminate={indeterminate} checked={checkAll} onChange={onCheckAll}>
+  Check all
+</Checkbox>
+```
+
+## API Reference
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `checked` | `boolean` | | Controlled checked |
+| `defaultChecked` | `boolean` | `false` | |
+| `indeterminate` | `boolean` | `false` | Figma Indeterminate |
+| `disabled` | `boolean` | `false` | Figma Disable |
+| `onChange` | `(e) => void` | | |
+| `children` | `ReactNode` | | Figma Label |
+| `value` | `string \| number` | | Group option value |
+
+### Checkbox.Group
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `direction` | `horizontal \| vertical` | `horizontal` | Figma Layout |
+| `options` | `(string \| Option)[]` | | |
+| `value` / `defaultValue` | `(string \| number)[]` | | |
+| `onChange` | `(checkedValue) => void` | | |
+| `disabled` | `boolean` | `false` | |
+
+## Variants (design)
+
+| Figma | Prop |
+| --- | --- |
+| Checked | `checked` |
+| Indeterminate | `indeterminate` |
+| Disable / Disabled | `disabled` |
+| Hovering | CSS `:hover` |
+| Label | `children` |
+| Group Layout / Items | `direction` / `options` |
+
+## Accessibility
+
+- Native `input[type=checkbox]`; `aria-checked="mixed"` when indeterminate
+- Label associated via `htmlFor` / wrapping `<label>`
+
+## Related
+
+- Switch (immediate two-state toggle; not on this page)

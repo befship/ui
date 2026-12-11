@@ -1,0 +1,34 @@
+{
+  "sourcePage": "TreeSelect",
+  "sourceFile": "figma/treeselect.json",
+  "componentSetId": "80657:23385",
+  "componentSetName": "Select",
+  "codePath": "src/components/ui/tree-select.tsx",
+  "llmPath": "components/tree-select/llm.txt",
+  "axes": {
+    "Expanded": {
+      "figma": "VARIANT",
+      "options": ["true", "false"],
+      "prop": "open",
+      "note": "Page COMPONENT_SET named Select; TreeSelect reuses Select trigger visually"
+    }
+  },
+  "usageFeatures": [
+    "Basic",
+    "Multiple Selection",
+    "Generate from treeData",
+    "Checkable",
+    "Asynchronous loading"
+  ],
+  "tokens": {
+    "trigger": "shared with Select (selectTriggerVariants)",
+    "radius": 2,
+    "treeIndent": 16,
+    "shadow": "0 3px 6px -4px rgba(0,0,0,.12), 0 6px 16px 0 rgba(0,0,0,.08), 0 9px 28px 8px rgba(0,0,0,.05)"
+  },
+  "textStats": {
+    "principles": 0,
+    "usage": 23
+  },
+  "variantCount": 2
+}

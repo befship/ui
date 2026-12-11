@@ -10,7 +10,7 @@ export default defineConfig({
     tailwindcss(),
     dts({
       include: ["src"],
-      exclude: ["src/main.tsx", "src/App.tsx", "src/**/*.stories.tsx"],
+      exclude: ["src/main.tsx", "src/App.tsx"],
       rollupTypes: true,
     }),
   ],
@@ -26,7 +26,7 @@ export default defineConfig({
       fileName: "index",
     },
     rollupOptions: {
-      external: ["react", "react-dom", "react/jsx-runtime", "lucide-react"],
+      external: ["react", "react-dom", "react/jsx-runtime"],
     },
   },
 })

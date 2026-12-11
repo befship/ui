@@ -1,0 +1,54 @@
+{
+  "sourcePage": "InputNumber",
+  "sourceFile": "figma/inputnumber.json",
+  "componentSetId": "39050:54",
+  "componentSetName": "Input-Number",
+  "codePath": "src/components/ui/input-number.tsx",
+  "llmPath": "components/input-number/llm.txt",
+  "axes": {
+    "Size": {
+      "figma": "VARIANT",
+      "options": ["medium", "large", "small"],
+      "prop": "size",
+      "map": { "large": "lg", "medium": "default", "small": "sm" }
+    },
+    "Disabled": {
+      "figma": "VARIANT",
+      "options": ["true", "false"],
+      "prop": "disabled"
+    },
+    "Active": {
+      "figma": "VARIANT",
+      "options": ["true", "false"],
+      "map": "CSS :focus-within"
+    },
+    "Filled": {
+      "figma": "VARIANT",
+      "options": ["true", "false"],
+      "map": "value != null"
+    },
+    "<Addon": {
+      "figma": "VARIANT",
+      "options": ["true", "false"],
+      "prop": "addonBefore"
+    },
+    "Addon>": {
+      "figma": "VARIANT",
+      "options": ["true", "false"],
+      "prop": "addonAfter"
+    }
+  },
+  "tokens": {
+    "height": { "sm": 24, "default": 32, "lg": 40 },
+    "radius": 2,
+    "border": "#d9d9d9",
+    "activeBorder": "#1890ff",
+    "handlerWidth": 22,
+    "paddingX": { "sm": 8, "default": 12 }
+  },
+  "textStats": {
+    "principles": 0,
+    "usage": 32
+  },
+  "variantCount": 72
+}
