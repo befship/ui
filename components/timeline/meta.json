@@ -1,0 +1,64 @@
+{
+  "sourcePage": "Timeline",
+  "sourceFile": "figma/timeline.json",
+  "componentSetId": "163345:172747",
+  "componentSetName": "Timeline",
+  "relatedComponentSets": [
+    {
+      "id": "103710:170577",
+      "name": "Timeline.Item/Alternate"
+    },
+    {
+      "id": "103710:170445",
+      "name": "Component/Timeline-Item-Head"
+    }
+  ],
+  "codePath": "src/components/ui/timeline.tsx",
+  "llmPath": "components/timeline/llm.txt",
+  "axes": {
+    "Timeline.Mode": {
+      "figma": "VARIANT",
+      "options": ["left", "right", "alternate"],
+      "prop": "mode"
+    },
+    "Timeline.Item/Alternate.Position": {
+      "figma": "VARIANT",
+      "options": ["←", "→", "<- & →"],
+      "prop": "position",
+      "map": { "←": "left", "→": "right" }
+    },
+    "Timeline-Item-Head.Type": {
+      "figma": "VARIANT",
+      "options": ["Icon", "Circle"],
+      "prop": "dot (Icon) / default Circle"
+    },
+    "Timeline-Item-Head.Trail": {
+      "figma": "VARIANT",
+      "options": ["true", "false"],
+      "map": "last item hides below trail"
+    }
+  },
+  "tokens": {
+    "headCircle": {
+      "size": 10,
+      "fill": "#ffffff",
+      "stroke": "#1890ff",
+      "strokeWeight": 2,
+      "radius": 100
+    },
+    "trail": "rgba(0,0,0,0.06)",
+    "iconWrapper": { "size": 16, "fill": "#ffffff" },
+    "itemColors": {
+      "green": "#52c41a",
+      "red": "#ff4d4f",
+      "blue": "#1890ff",
+      "gray": "rgba(0,0,0,0.25)"
+    }
+  },
+  "textStats": {
+    "principles": 0,
+    "usage": 61
+  },
+  "variantCount": 14,
+  "notes": "Principles column absent on this page; llm.txt notes the gap."
+}

@@ -1,0 +1,135 @@
+# Badge
+
+> Small numerical value or status descriptor for UI elements.
+
+**Source**: Ant Design Open Source kit · page `Badge` (`figma/badge.json`)
+**Import**: `import { Badge } from "@/components/ui/badge"`
+**Visual**: Ant Design kit · **API shape**: Ant Design Badge / shadcn-like
+
+## Principles
+
+- Principles column is **missing** on this Figma page; guidance below comes from Usage + Components.
+- Badge normally appears near notifications or user avatars with eye-catching appeal, typically for unread message counts.
+
+## When to use
+
+- Unread counts next to notifications, icons, or avatars.
+- Standalone status descriptors (`success` / `error` / `default` / `warning` / `processing`).
+- Red / colored dots without a specific count.
+- Ribbon labels on cards or content blocks (`Badge.Ribbon`).
+
+## Do & Don't
+
+| Do | Don't |
+| --- | --- |
+| Hide the count when `count` is `0` unless `showZero` | Show a misleading count when there is nothing unread |
+| Use `overflowCount` so large numbers become `${overflowCount}+` | Reimplement ribbon as a separate unrelated component |
+| Compose Avatar + Badge for reminders | Treat Figma Badge axes on Avatar as Avatar props |
+
+## Examples
+
+### Basic
+
+```tsx
+<Badge count={5}>
+  <Avatar shape="square" size="large" />
+</Badge>
+<Badge count={0} showZero />
+<Badge count={0} />
+```
+
+### Standalone / Overflow
+
+```tsx
+<Badge count={25} />
+<Badge count={100} />
+<Badge count={99} overflowCount={10} />
+<Badge count={1000} overflowCount={999} />
+```
+
+### Red badge (dot)
+
+```tsx
+<Badge dot>
+  <Avatar shape="square" size="large" />
+</Badge>
+```
+
+### Status
+
+```tsx
+<Badge status="success" text="Success" />
+<Badge status="error" text="Error" />
+<Badge status="default" text="Default" />
+<Badge status="processing" text="Processing" />
+<Badge status="warning" text="Warning" />
+```
+
+### Colorful
+
+```tsx
+<Badge color="pink" text="pink" />
+<Badge color="red" text="red" />
+<Badge color="#f50" text="#f50" />
+```
+
+### Ribbon
+
+```tsx
+<Badge.Ribbon text="Hippies" color="blue">
+  <div className="rounded border bg-white p-4">Pushes open the window</div>
+</Badge.Ribbon>
+<Badge.Ribbon text="Hippies" color="purple" placement="start">
+  <div className="rounded border bg-white p-4">Pushes open the window</div>
+</Badge.Ribbon>
+```
+
+## API Reference
+
+### Badge
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `count` | `ReactNode` | | Number / node to show |
+| `overflowCount` | `number` | `99` | Max before `${n}+` |
+| `showZero` | `boolean` | `false` | Show badge when count is 0 |
+| `dot` | `boolean` | `false` | Dot mode (no count) |
+| `status` | `success \| error \| default \| warning \| processing` | | Status indicator |
+| `color` | `string` | | Preset name or custom CSS color |
+| `text` | `ReactNode` | | Status / colorful label |
+| `size` | `default \| small` | `default` | Figma Size medium\|small |
+| `offset` | `[number, number]` | | `[x, y]` from default position |
+| `title` | `string` | | Native title; defaults to count text |
+| `children` | `ReactNode` | | Wrapped element |
+| `className` | `string` | | |
+
+### Badge.Ribbon
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `text` | `ReactNode` | | Ribbon label |
+| `color` | `string` | `blue` | Preset or custom |
+| `placement` | `start \| end` | `end` | Figma Placement |
+| `children` | `ReactNode` | | Wrapped content |
+| `className` | `string` | | |
+
+## Variants (design)
+
+| Figma | Prop / map |
+| --- | --- |
+| Badge/Count Size medium\|small | `size` `default`\|`small` |
+| Badge/Count Color red\|green\|blue\|blue invert\|gray | `color` |
+| Badge/Count Single Digit | derived from display length |
+| Badge/Status Type | `status` |
+| Badge/Dot Color (+ processing-animating) | `color` / pulse when processing |
+| Badge.Ribbon Color + Placement | `Ribbon` `color` / `placement` |
+
+## Accessibility
+
+- Count / dot use `<sup>` overlay; provide meaningful `title` when the count is truncated.
+- Status dots are decorative (`aria-hidden`); pair with visible `text` for meaning.
+- Clickable badges: wrap with `<a>` / button as in Usage “Clickable”.
+
+## Related
+
+- `Avatar` — compose `<Badge count={…}><Avatar /></Badge>` for reminders (Figma Avatar Badge axis is composition, not Avatar props)

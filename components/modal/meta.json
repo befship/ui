@@ -1,0 +1,29 @@
+{
+  "sourcePage": "Modal",
+  "sourceFile": "figma/modal.json",
+  "componentSetId": null,
+  "componentSetName": null,
+  "codePath": "src/components/ui/modal.tsx",
+  "llmPath": "components/modal/llm.txt",
+  "axes": {},
+  "tokens": {
+    "mask": "rgba(0,0,0,0.45)",
+    "dialogFill": "#ffffff",
+    "dialogRadius": 2,
+    "defaultWidth": 520,
+    "confirmWidth": 416,
+    "headerPadding": { "x": 24, "y": 16 },
+    "titleFontSize": 16,
+    "titleFontWeight": 500,
+    "bodyPadding": 24,
+    "footerAlign": "end",
+    "footerGap": 8,
+    "shadow": "0 3px 6px -4px rgba(0,0,0,.12), 0 6px 16px 0 rgba(0,0,0,.08), 0 9px 28px 8px rgba(0,0,0,.05)"
+  },
+  "textStats": {
+    "principles": 0,
+    "usage": 65
+  },
+  "variantCount": 0,
+  "notes": "No COMPONENT_SET in Figma export. Drafted from Usage + typical Ant Design Modal visuals. Portal + overlay (no @radix-ui/react-dialog). Static confirm/info/success/error/warning/destroyAll."
+}

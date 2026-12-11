@@ -1,0 +1,128 @@
+# Avatar
+
+> Avatars can be used to represent people or objects. It supports images, Icons, or letters.
+
+**Source**: Ant Design Open Source kit · page `Avatar` (`figma/avatar.json`)
+**Import**: `import { Avatar } from "@/components/ui/avatar"`
+**Visual**: Ant Design kit · **API shape**: Ant Design Avatar / shadcn-like
+
+## Principles
+
+- Principles column is **missing** on this Figma page; guidance below comes from Usage + Components.
+- Image, Icon, and letter types are supported; letter/icon avatars can use custom colors via `style` / `className`.
+- Figma **Badge** axis (`none` / `numeric` / `dot`) is composition with `Badge` — Avatar does **not** reimplement Badge.
+
+## When to use
+
+- Represent a person or object with image, icon, or initials.
+- Group multiple users with `Avatar.Group`.
+- Pair with `Badge` for reminders and notifications (“With Badge”).
+
+## Do & Don't
+
+| Do | Don't |
+| --- | --- |
+| Use `size` `large` / `default` / `small` or a custom number | Invent sizes outside the kit scale without a numeric `size` |
+| Compose `<Badge count={n}><Avatar /></Badge>` for badges | Add Badge count/dot props onto Avatar itself |
+| Use `gap` to tune letter autoscaling | Assume sticker-sheet demo fills (`#ffd8bf`) are the API default |
+
+## Examples
+
+### Basic
+
+```tsx
+<Avatar size="large" icon={<Icon name="user" />} />
+<Avatar size="default" icon={<Icon name="user" />} />
+<Avatar size="small" icon={<Icon name="user" />} />
+<Avatar shape="square" size="large" icon={<Icon name="user" />} />
+```
+
+### Type
+
+```tsx
+<Avatar icon={<Icon name="user" />} />
+<Avatar>U</Avatar>
+<Avatar src="https://example.com/avatar.jpg" alt="user" />
+<Avatar style={{ backgroundColor: "#87d068" }}>U</Avatar>
+```
+
+### With Badge
+
+```tsx
+<Badge count={5}>
+  <Avatar shape="square" size="large" />
+</Badge>
+<Badge dot>
+  <Avatar shape="square" size="large" />
+</Badge>
+```
+
+### Autoset font size
+
+```tsx
+<Avatar size={64} gap={4}>
+  USER
+</Avatar>
+```
+
+### Avatar.Group
+
+```tsx
+<Avatar.Group maxCount={3} size="default">
+  <Avatar src="…" />
+  <Avatar style={{ backgroundColor: "#f56a00" }}>K</Avatar>
+  <Avatar style={{ backgroundColor: "#87d068" }} icon={<Icon name="user" />} />
+  <Avatar style={{ backgroundColor: "#1890ff" }}>U</Avatar>
+</Avatar.Group>
+```
+
+## API Reference
+
+### Avatar
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `size` | `number \| large \| default \| small` | `default` | large→40, default→32, small→24 |
+| `shape` | `circle \| square` | `circle` | Square radius 2px |
+| `src` | `string` | | Image URL |
+| `srcSet` | `string` | | Image srcSet |
+| `alt` | `string` | | Image alt |
+| `icon` | `ReactNode` | user icon | Shown when no image/text |
+| `children` | `ReactNode` | | Letter / text content |
+| `gap` | `number` | `4` | Edge gap for autoset font scale |
+| `onError` | `(e) => boolean \| void` | | Return `false` to keep broken image |
+| `className` | `string` | | |
+| `style` | `CSSProperties` | | Custom bg / color |
+
+### Avatar.Group
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `maxCount` | `number` | | Max visible; rest as `+N` |
+| `maxStyle` | `CSSProperties` | | Overflow avatar style |
+| `size` | `number \| large \| default \| small` | `default` | Shared size |
+| `shape` | `circle \| square` | `circle` | Shared shape |
+| `children` | `ReactNode` | | Avatar items |
+| `className` | `string` | | |
+
+## Variants (design)
+
+| Figma | Prop / map |
+| --- | --- |
+| Size medium\|large\|small\|custom | `size` `default`\|`large`\|`small`\|`number` |
+| Type image\|text\|icon | `src` / `children` / `icon` |
+| Shape circle\|square | `shape` |
+| Badge none\|numeric\|dot | compose with `Badge` |
+| Avatar-Group Size | `Avatar.Group` `size` |
+| Avatar-Group Items 2–6 | children + `maxCount` |
+| Group gap -8 | `-ml-2` overlap + white ring |
+
+## Accessibility
+
+- Provide `alt` for image avatars.
+- Letter / icon avatars rely on surrounding context or `aria-label` on the wrapper when the avatar alone conveys identity.
+- Overflow `+N` in groups should stay readable (contrast via `maxStyle` if needed).
+
+## Related
+
+- `Badge` — numeric / dot overlays for “With Badge” Usage examples

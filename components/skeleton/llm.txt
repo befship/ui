@@ -1,0 +1,101 @@
+# Skeleton
+
+> Provide a placeholder while content loads, or visualize content that does not exist yet.
+
+**Source**: Ant Design Open Source kit · page `Skeleton` (`figma/skeleton.json`)
+**Import**: `import { Skeleton } from "@/components/ui/skeleton"`
+**Visual**: Ant Design kit (Usage draft) · **API shape**: Ant Design Skeleton / shadcn-like
+
+## Principles
+
+- Principles column is **missing** on this Figma page; guidance below comes from Usage.
+- Components column has **no COMPONENT_SET** — props drafted from Usage + Ant Design Skeleton API (no invented kit variants beyond documented examples).
+
+## When to use
+
+- When a resource needs a long time to load.
+- When the component contains lots of information (List / Card).
+- Only for first-time loading; can replace Spin for a better perceived experience.
+
+## Do & Don't
+
+| Do | Don't |
+| --- | --- |
+| Match skeleton shape to final layout | Keep skeleton after content is ready (`loading={false}`) |
+| Use `active` for long waits | Over-nest unrelated Skeleton shapes |
+
+## Examples
+
+### Basic
+
+```tsx
+<Skeleton />
+```
+
+### Complex / Active
+
+```tsx
+<Skeleton avatar paragraph={{ rows: 4 }} />
+<Skeleton active avatar paragraph={{ rows: 3 }} />
+```
+
+### Button / Avatar / Input / Image
+
+```tsx
+<Skeleton.Button active size="large" shape="round" />
+<Skeleton.Avatar active size="large" shape="circle" />
+<Skeleton.Input active style={{ width: 200 }} />
+<Skeleton.Image />
+```
+
+### Contains children
+
+```tsx
+<Skeleton loading={loading}>
+  <div>Loaded content</div>
+</Skeleton>
+```
+
+## API Reference
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `loading` | `boolean` | `true` | Show skeleton vs children |
+| `active` | `boolean` | `false` | Shimmer animation |
+| `avatar` | `boolean \| SkeletonAvatarProps` | `false` | Avatar placeholder |
+| `title` | `boolean \| { width? }` | auto | Title bar |
+| `paragraph` | `boolean \| { rows?, width? }` | `{ rows: 3 }` | Paragraph rows |
+| `round` | `boolean` | `false` | Round title/paragraph bars |
+| `children` | `ReactNode` | | Shown when `loading={false}` |
+
+### Skeleton.Button
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `size` | `large \| default \| small` | `default` |
+| `shape` | `default \| round \| circle` | `default` |
+| `active` | `boolean` | `false` |
+| `block` | `boolean` | `false` |
+
+### Skeleton.Avatar / Input / Image / Node
+
+Same `active` pattern; Avatar `shape` `circle\|square`; Input `size` + `block`; Node wraps custom node size.
+
+## Variants (design)
+
+| Usage | Prop / map |
+| --- | --- |
+| Basic | default paragraph + title |
+| Complex combination | `avatar` + `paragraph` |
+| Active Animation | `active` shimmer `#f2f2f2` → `#e6e6e6` |
+| Size large/default/small | subcomponent `size` |
+| Round / Circle / Square | `shape` |
+
+## Accessibility
+
+- Root sets `aria-busy` / `aria-live="polite"` while loading
+- Placeholder blocks are `aria-hidden`
+
+## Related
+
+- Spin (indeterminate wait without layout preview)

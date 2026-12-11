@@ -1,0 +1,90 @@
+# Empty
+
+> Empty state placeholder — friendly tips when there is no data, or a tutorial for a fresh situation.
+
+**Source**: Ant Design Open Source kit · page `Empty` (`figma/empty.json`)
+**Import**: `import { Empty } from "@/components/ui/empty"`
+**Visual**: Ant Design kit (Usage draft) · **API shape**: Ant Design Empty / shadcn-like
+
+## Principles
+
+- Principles column is **missing** on this Figma page; guidance below comes from Usage.
+- Components column has **no COMPONENT_SET** — props and SVGs are drafted from Usage + Ant Design Empty API (no invented kit variants).
+
+## When to use
+
+- When there is no data provided, display friendly tips.
+- User tutorial to create something in a fresh new situation.
+
+## Do & Don't
+
+| Do | Don't |
+| --- | --- |
+| Use `image={Empty.PRESENTED_IMAGE_SIMPLE}` for compact empty states | Invent illustration variants beyond default / simple |
+| Pass custom `description`, `image`, and `children` (extra) when needed | Rely on ConfigProvider global Empty style (not implemented here) |
+
+## Examples
+
+### Basic
+
+```tsx
+<Empty />
+```
+
+### Chose image
+
+```tsx
+<Empty image={Empty.PRESENTED_IMAGE_SIMPLE} />
+```
+
+### Customize
+
+```tsx
+<Empty
+  image="https://example.com/empty.svg"
+  imageStyle={{ height: 60 }}
+  description="Customize"
+>
+  <Button variant="primary">Create Now</Button>
+</Empty>
+```
+
+### No description
+
+```tsx
+<Empty description={false} />
+```
+
+## API Reference
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `image` | `ReactNode \| string \| "default" \| "simple"` | `Empty.PRESENTED_IMAGE_DEFAULT` | Preset, URL, or custom node |
+| `imageStyle` | `CSSProperties` | | Style applied to image wrapper |
+| `description` | `ReactNode \| false` | `"No Data"` | `false` hides description |
+| `children` | `ReactNode` | | Extra content below description |
+| `className` | `string` | | |
+
+### Static
+
+| Member | Description |
+| --- | --- |
+| `Empty.PRESENTED_IMAGE_DEFAULT` | Default box illustration (`"default"`) |
+| `Empty.PRESENTED_IMAGE_SIMPLE` | Simple gray illustration (`"simple"`) |
+
+## Variants (design)
+
+| Usage / kit | Prop / map |
+| --- | --- |
+| default image | `PRESENTED_IMAGE_DEFAULT` |
+| `Empty.PRESENTED_IMAGE_SIMPLE` | `PRESENTED_IMAGE_SIMPLE` |
+| Customize description / image / extra | `description` / `image` / `children` |
+
+## Accessibility
+
+- Illustrations are `aria-hidden`; convey meaning via `description` text
+- Extra actions (`children`) should be focusable controls (e.g. Button)
+
+## Related
+
+- Often composed inside Table / List / Select empty slots (Usage sticker examples)

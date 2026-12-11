@@ -1,0 +1,78 @@
+{
+  "sourcePage": "Descriptions",
+  "sourceFile": "figma/description.json",
+  "componentSetId": "57591:1075",
+  "componentSetName": "Descriptions",
+  "codePath": "src/components/ui/descriptions.tsx",
+  "llmPath": "components/descriptions/llm.txt",
+  "axes": {
+    "Layout": {
+      "figma": "VARIANT",
+      "options": ["horizontal", "vertical"],
+      "prop": "layout",
+      "default": "horizontal"
+    },
+    "Size": {
+      "figma": "VARIANT",
+      "options": ["large", "medium", "small"],
+      "prop": "size",
+      "map": { "large": "default", "medium": "middle", "small": "small" },
+      "default": "default"
+    },
+    "Title": {
+      "figma": "VARIANT",
+      "options": ["true", "false"],
+      "prop": "title"
+    },
+    "Extra": {
+      "figma": "VARIANT",
+      "options": ["true", "false"],
+      "prop": "extra"
+    },
+    "Bordered": {
+      "figma": "VARIANT",
+      "options": ["true", "false"],
+      "prop": "bordered",
+      "default": false
+    }
+  },
+  "relatedComponentSets": [
+    "Descriptions(Col-Span)",
+    "Components/Row",
+    "Components/Col1",
+    "Components/Col2",
+    "Components/Col3",
+    "Components/Col4",
+    "Components/Col5",
+    "Components/Col6",
+    "Components/Col7",
+    "Components/Col8"
+  ],
+  "relatedAxes": {
+    "Descriptions(Col-Span)": {
+      "Rows": { "options": ["2", "3", "4", "5", "6"], "map": "layout rows via Item packing" }
+    },
+    "Components/Col*": {
+      "Span": { "options": ["1–24"], "prop": "Descriptions.Item span" }
+    }
+  },
+  "tokens": {
+    "title": { "fontSize": 16, "fontWeight": 700, "lineHeight": 24, "color": "rgba(0,0,0,0.85)" },
+    "labelBg": "#fafafa",
+    "contentBg": "#ffffff",
+    "border": "#f0f0f0",
+    "cellPadding": {
+      "default": { "y": 16, "x": 24 },
+      "middle": { "y": 12, "x": 24 },
+      "small": { "y": 8, "x": 16 }
+    },
+    "textSize": 14,
+    "lineHeight": 22
+  },
+  "textStats": {
+    "principles": 0,
+    "usage": 145
+  },
+  "variantCount": 48,
+  "notes": "Principles missing. Size map prefers Ant Design default|middle|small from Figma large|medium|small. Border color from kit samples is #f0f0f0 (label bg #fafafa)."
+}

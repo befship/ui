@@ -1,0 +1,111 @@
+# Anchor
+
+> Hyperlinks to scroll on one page.
+
+**Source**: Ant Design Open Source kit · page `Anchor` (`figma/anchor.json`)
+**Import**: `import { Anchor } from "@/components/ui/anchor"`
+**Visual**: Ant Design kit (Usage draft) · **API shape**: Ant Design Anchor / shadcn-like
+
+## Principles
+
+- Principles column is **missing** on this Figma page; guidance below comes from Usage.
+- Components column has **no COMPONENT_SET** — props drafted from Usage + Ant Design Anchor API (no invented kit variants).
+
+## When to use
+
+- For displaying anchor hyperlinks on page and jumping between them.
+
+## Do & Don't
+
+| Do | Don't |
+| --- | --- |
+| Prefer `items` for nested links | Invent visual variants beyond vertical / horizontal |
+| Use `offsetTop` / `targetOffset` to align with sticky headers | Rely on hash navigation alone without matching `id`s on sections |
+| Use `onClick` / `onChange` for analytics or custom highlight | Expect Figma sticker tokens (none exported) |
+
+## Examples
+
+### Basic
+
+```tsx
+<Anchor
+  items={[
+    { key: "1", href: "#part-1", title: "Part 1" },
+    {
+      key: "2",
+      href: "#part-2",
+      title: "Part 2",
+      children: [{ key: "2-1", href: "#part-2-1", title: "Part 2-1" }],
+    },
+  ]}
+/>
+```
+
+### Static / Link children
+
+```tsx
+<Anchor affix={false}>
+  <Anchor.Link href="#part-1" title="Part 1" />
+  <Anchor.Link href="#part-2" title="Part 2" />
+</Anchor>
+```
+
+### Offset / Events
+
+```tsx
+<Anchor
+  offsetTop={64}
+  targetOffset={64}
+  onClick={(e, link) => console.log(link.href)}
+  onChange={(link) => console.log(link)}
+  items={[{ key: "1", href: "#center", title: "Center" }]}
+/>
+```
+
+## API Reference
+
+### Anchor
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `items` | `AnchorLinkItemProps[]` | | Nested link tree |
+| `affix` | `boolean` | `true` | Sticky positioning |
+| `offsetTop` | `number` | `0` | Affix / scroll offset |
+| `targetOffset` | `number` | | Scroll target offset |
+| `bounds` | `number` | `5` | Active highlight bounds |
+| `direction` | `vertical \| horizontal` | `vertical` | Layout |
+| `getContainer` | `() => HTMLElement \| Window` | `window` | Scroll container |
+| `getCurrentAnchor` | `(activeLink) => string` | | Customize highlight |
+| `onClick` | `(e, link) => void` | | Link click |
+| `onChange` | `(currentActiveLink) => void` | | Active change |
+| `replace` | `boolean` | | History replace on click |
+| `className` | `string` | | |
+| `children` | `ReactNode` | | `Anchor.Link` tree |
+
+### Anchor.Link
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `href` | `string` | | Target hash / URL |
+| `title` | `ReactNode` | | Link label |
+| `target` | `string` | | `<a target>` |
+| `children` | `ReactNode` | | Nested links |
+
+## Variants (design)
+
+| Usage | Prop / map |
+| --- | --- |
+| Basic / Static | `affix` / children Links |
+| offsetTop / targetOffset | `offsetTop` / `targetOffset` |
+| onClick / onChange | event props |
+| direction | `vertical` \| `horizontal` |
+
+## Accessibility
+
+- Links are native `<a href>` for keyboard and screen readers.
+- Active link uses `#1890ff` with a left ink bar (vertical).
+- Ensure section targets have matching `id` attributes.
+
+## Related
+
+- `Menu` — for app navigation trees (not in-page scroll anchors)

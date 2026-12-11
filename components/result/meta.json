@@ -1,0 +1,58 @@
+{
+  "sourcePage": "Result",
+  "sourceFile": "figma/result.json",
+  "componentSetId": "53581:104554",
+  "componentSetName": "Result",
+  "codePath": "src/components/ui/result.tsx",
+  "llmPath": "components/result/llm.txt",
+  "axes": {
+    "Status": {
+      "figma": "VARIANT",
+      "options": ["success", "error", "info", "warning", "403", "404", "500"],
+      "prop": "status"
+    },
+    "Subtitle": {
+      "figma": "VARIANT",
+      "options": ["false", "true"],
+      "prop": "subTitle"
+    },
+    "Extra": {
+      "figma": "VARIANT",
+      "options": ["true", "false"],
+      "prop": "extra"
+    }
+  },
+  "tokens": {
+    "iconSize": 80,
+    "title": {
+      "color": "rgba(0,0,0,0.85)",
+      "fontSize": 24,
+      "lineHeight": 32,
+      "fontWeight": 400
+    },
+    "subtitle": {
+      "color": "rgba(0,0,0,0.45)",
+      "fontSize": 14,
+      "lineHeight": 22
+    },
+    "contentBg": "#fafafa",
+    "statusColors": {
+      "success": "#52c41a",
+      "error": "#ff4d4f",
+      "info": "#1890ff",
+      "warning": "#ffc53d"
+    },
+    "statusIcons": {
+      "success": "check-circle",
+      "error": "close-circle",
+      "info": "exclamation-circle",
+      "warning": "warning"
+    }
+  },
+  "textStats": {
+    "principles": 39,
+    "usage": 36
+  },
+  "variantCount": 28,
+  "notes": "Principles column present — included in llm.txt. HTTP 403/404/500 use simplified kit-inspired illustrations."
+}

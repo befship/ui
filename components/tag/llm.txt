@@ -1,0 +1,139 @@
+# Tag
+
+> Tag for categorizing or markup.
+
+**Source**: Ant Design Open Source kit · page `Tag` (`figma/tag.json`)
+**Import**: `import { Tag } from "@/components/ui/tag"`
+**Visual**: Ant Design kit · **API shape**: Ant Design Tag / shadcn-like
+
+## Principles
+
+- Principles column is **missing** on this Figma page; guidance below comes from Usage + Components.
+
+## When to use
+
+- Tag by dimension or property.
+- When categorizing content.
+- Closable tags for editable collections; CheckableTag for filter / select chips.
+
+## Do & Don't
+
+| Do | Don't |
+| --- | --- |
+| Use preset colors for semantic categories | Invent kit colors outside the Color axis |
+| Use custom hex for brand-solid tags | Mix solid custom hex with preset tint expectation |
+| Compose TagGroup as a flex row of Tags | Treat TagGroup as a separate required export |
+
+## Examples
+
+### Basic
+
+```tsx
+<Tag>Tag 1</Tag>
+<Tag>
+  <a href="#link">Link</a>
+</Tag>
+<Tag closable onClose={(e) => console.log(e)}>
+  Tag 2
+</Tag>
+<Tag closable onClose={(e) => e.preventDefault()}>
+  Prevent Default
+</Tag>
+```
+
+### Colorful
+
+```tsx
+<Tag color="magenta">magenta</Tag>
+<Tag color="red">red</Tag>
+<Tag color="volcano">volcano</Tag>
+<Tag color="orange">orange</Tag>
+<Tag color="gold">gold</Tag>
+<Tag color="lime">lime</Tag>
+<Tag color="green">green</Tag>
+<Tag color="cyan">cyan</Tag>
+<Tag color="blue">blue</Tag>
+<Tag color="geekblue">geekblue</Tag>
+<Tag color="purple">purple</Tag>
+```
+
+### Custom hex (solid)
+
+```tsx
+<Tag color="#f50">#f50</Tag>
+<Tag color="#2db7f5">#2db7f5</Tag>
+<Tag color="#87d068">#87d068</Tag>
+<Tag color="#108ee9">#108ee9</Tag>
+```
+
+### Icon
+
+```tsx
+<Tag icon={<Icon name="check" />} color="green">
+  success
+</Tag>
+```
+
+### CheckableTag
+
+```tsx
+const [checked, setChecked] = React.useState(false)
+<Tag.CheckableTag checked={checked} onChange={setChecked}>
+  Checkable
+</Tag.CheckableTag>
+```
+
+### Tag group (composition)
+
+```tsx
+<div className="flex flex-wrap gap-2">
+  <Tag closable>Tag 1</Tag>
+  <Tag closable>Tag 2</Tag>
+  <Tag>Unremovable</Tag>
+</div>
+```
+
+## API Reference
+
+### Tag
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `color` | preset \| hex string | `default` | Figma Color; custom hex → solid |
+| `icon` | `ReactNode` | | Leading icon (Figma Icon) |
+| `closable` | `boolean` | `false` | Figma Closable |
+| `closeIcon` | `ReactNode` | Icon `close` | Custom close affordance |
+| `onClose` | `(e) => void` | | Close handler; `preventDefault` keeps tag |
+| `visible` | `boolean` | | Controlled visibility |
+| `children` | `ReactNode` | | |
+| `className` | `string` | | |
+
+### Tag.CheckableTag
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `checked` | `boolean` | `false` | Figma Checked |
+| `onChange` | `(checked) => void` | | Toggle callback |
+| `children` | `ReactNode` | | |
+| `className` | `string` | | |
+
+## Variants (design)
+
+| Figma | Prop / map |
+| --- | --- |
+| Tag Color default\|blue\|…\|magenta | `color` |
+| Tag Icon true\|false | `icon` |
+| Tag Closable#… | `closable` |
+| Tag.CheckableTag Checked | `checked` |
+| TagGroup Closable / Count | compose Tags; gap 8 |
+
+## Accessibility
+
+- Closable control is a `<button aria-label="Close">`.
+- CheckableTag uses `role="button"` + `aria-pressed`.
+- Prefer keyboard-activatable handlers for clickable tags.
+
+## Related
+
+- `Tag.CheckableTag` — selectable chip
+- TagGroup — layout composition only (Figma set; not a separate export)

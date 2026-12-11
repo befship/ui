@@ -1,0 +1,148 @@
+# Modal
+
+> Modal dialogs — floating layer for feedback without leaving the current page.
+
+**Source**: Ant Design Open Source kit · page `Modal` (`figma/modal.json`)
+**Import**: `import { Modal } from "@/components/ui/modal"`
+**Visual**: Ant Design kit (Usage draft; no COMPONENT_SET) · **API shape**: Ant Design Modal + portal overlay
+
+## Principles
+
+- Principles column is **missing** on this Figma page; guidance below comes from Usage.
+
+## When to use
+
+- Require user interaction without jumping to a new page.
+- Collect feedback or display information in a floating layer.
+- For simple confirmation, prefer `Modal.confirm()` / info / success / error / warning.
+
+## Do & Don't
+
+| Do | Don't |
+| --- | --- |
+| Use for focused tasks that stay in context | Navigate away when a modal would suffice |
+| Return a Promise from `onOk` to delay close while submitting | Leave confirm dialogs without an escape (keyboard / cancel) |
+| Set `footer={null}` when default buttons are not needed | Stack unrelated workflows in one modal |
+
+## Examples
+
+### Basic
+
+```tsx
+const [open, setOpen] = React.useState(false)
+<>
+  <Button variant="primary" onClick={() => setOpen(true)}>Open Modal</Button>
+  <Modal
+    open={open}
+    title="Basic Modal"
+    onOk={() => setOpen(false)}
+    onCancel={() => setOpen(false)}
+  >
+    <p>Some contents...</p>
+  </Modal>
+</>
+```
+
+### Asynchronously close
+
+```tsx
+<Modal
+  open={open}
+  title="Title"
+  onOk={() =>
+    new Promise((resolve) => {
+      setTimeout(resolve, 2000)
+    }).then(() => setOpen(false))
+  }
+  onCancel={() => setOpen(false)}
+>
+  <p>Submit a form, then close.</p>
+</Modal>
+```
+
+### Customized footer
+
+```tsx
+<Modal
+  open={open}
+  title="Title"
+  footer={
+    <div className="flex justify-end gap-2 px-6 py-4">
+      <Button onClick={() => setOpen(false)}>Return</Button>
+      <Button variant="primary" loading={loading} onClick={submit}>
+        Submit
+      </Button>
+    </div>
+  }
+  onCancel={() => setOpen(false)}
+>
+  Content
+</Modal>
+```
+
+### Confirmation / information dialogs
+
+```tsx
+Modal.confirm({
+  title: "Do you want to delete these items?",
+  content: "Some descriptions",
+  onOk() {
+    return new Promise((resolve, reject) => {
+      setTimeout(Math.random() > 0.5 ? resolve : reject, 1000)
+    })
+  },
+})
+
+Modal.info({ title: "This is a notification message", content: "..." })
+Modal.success({ title: "Success", content: "..." })
+Modal.error({ title: "Error", content: "..." })
+Modal.warning({ title: "Warning", content: "..." })
+Modal.destroyAll()
+```
+
+## API Reference
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `open` | `boolean` | | Controlled visibility |
+| `visible` | `boolean` | | Alias of `open` |
+| `title` | `ReactNode` | | Header title (16 medium) |
+| `children` | `ReactNode` | | Body content |
+| `onOk` | `(e?) => void \| Promise` | | OK handler; Promise delays close |
+| `onCancel` | `(e?) => void` | | Cancel / mask / Esc / X |
+| `afterClose` | `() => void` | | Called after close |
+| `confirmLoading` | `boolean` | `false` | OK button loading |
+| `footer` | `ReactNode \| null` | default buttons | `null` hides footer |
+| `width` | `number \| string` | `520` | Dialog width |
+| `centered` | `boolean` | `false` | Vertically center |
+| `destroyOnClose` | `boolean` | `false` | Unmount children when closed |
+| `maskClosable` | `boolean` | `true` | Click mask to close |
+| `keyboard` | `boolean` | `true` | Esc to close |
+| `closable` | `boolean` | `true` | Show close X |
+| `okText` / `cancelText` | `ReactNode` | `OK` / `Cancel` | Button labels |
+| `okType` | Button `variant` \| `"default"` | `primary` | OK button variant |
+| `okButtonProps` / `cancelButtonProps` | `ButtonProps` | | Passed to footer buttons |
+| `zIndex` | `number` | `1000` | Stacking order |
+| `getContainer` | `HTMLElement \| fn \| false` | `document.body` | Portal target |
+| `className` | `string` | | Dialog class |
+
+### Static methods
+
+`Modal.confirm` / `info` / `success` / `error` / `warning` `(props: ModalFuncProps)` → `{ destroy, update }`  
+`Modal.destroyAll()`
+
+## Variants (design)
+
+No Figma COMPONENT_SET — visuals match typical Ant Design Modal stickers / Usage demos (mask `rgba(0,0,0,0.45)`, radius `2`, dropdown-like shadow).
+
+## Accessibility
+
+- `role="dialog"` + `aria-modal="true"`
+- Escape closes when `keyboard`
+- Basic focus trap (Tab cycles within dialog); body scroll locked while open
+- Close control has `aria-label="Close"`
+
+## Related
+
+- `Popconfirm` — lightweight inline confirm
+- `Drawer` — edge panel for larger forms / subtasks

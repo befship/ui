@@ -1,0 +1,113 @@
+# Notification
+
+> Display a notification message globally at viewport corners.
+
+**Source**: Ant Design Open Source kit · page `Notification` (`figma/notification.json`)
+**Import**: `import { notification } from "@/components/ui/notification"`
+**Visual**: Ant Design kit · **API shape**: Ant Design notification / shadcn-like
+
+## Principles
+
+- Principles column is **missing** on this Figma page; guidance below comes from Usage + Components.
+
+## When to use
+
+- To display a notification message at any of the four corners of the viewport.
+- A notification with complex content.
+- Feedback based on user interaction, or details about upcoming steps.
+- A notification that is pushed by the application.
+
+## Do & Don't
+
+| Do | Don't |
+| --- | --- |
+| Use Notification for richer title + description + actions | Use it for single-line transient toasts (prefer Message) |
+| Set `duration={0}` when the user must dismiss manually | Auto-dismiss critical multi-step instructions too quickly |
+| Pass `key` to update content | Open unbounded stacks without `maxCount` |
+
+## Examples
+
+### Basic
+
+```tsx
+notification.open({
+  message: "Notification Title",
+  description: "This is the content of the notification.",
+})
+```
+
+### Duration / With icon
+
+```tsx
+notification.open({ message: "Title", description: "…", duration: 0 })
+notification.success({ message: "Success", description: "…" })
+notification.info({ message: "Info", description: "…" })
+notification.warning({ message: "Warning", description: "…" })
+notification.error({ message: "Error", description: "…" })
+```
+
+### Placement / Hook
+
+```tsx
+notification.open({
+  message: "Title",
+  description: "…",
+  placement: "bottomLeft",
+})
+
+const [api, contextHolder] = notification.useNotification()
+return (
+  <>
+    {contextHolder}
+    <button onClick={() => api.open({ message: "Hello", description: "World" })}>
+      Open
+    </button>
+  </>
+)
+```
+
+## API Reference
+
+### notification methods
+
+| Method | Description |
+| --- | --- |
+| `notification.open(config)` | Open notice |
+| `notification.success/info/warning/error(config)` | Typed with left icon |
+| `notification.destroy(key?)` | Destroy one or all |
+| `notification.config({ placement, duration, top, bottom, maxCount, getContainer })` | Globals |
+| `notification.useNotification()` | `[api, contextHolder]` |
+
+### open config
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `message` | `ReactNode` | | Title |
+| `description` | `ReactNode` | | Body text |
+| `type` | `success \| info \| warning \| error` | | Shows type icon |
+| `duration` | `number` | `4.5` | Seconds; `0` = persist |
+| `icon` | `ReactNode` | | Custom icon (`null` hides) |
+| `btn` | `ReactNode` | | Footer action |
+| `key` | `Key` | | Update / replace |
+| `placement` | `topLeft \| topRight \| bottomLeft \| bottomRight` | `topRight` | Corner |
+| `onClose` | `() => void` | | After close |
+| `onClick` | `() => void` | | Card click |
+| `closeIcon` | `ReactNode` | | Custom close |
+| `className` | `string` | | |
+| `style` | `CSSProperties` | | |
+
+## Variants (design)
+
+| Figma | Prop / map |
+| --- | --- |
+| Icon true\|false | `icon` / typed methods |
+
+## Accessibility
+
+- Cards use `role="alert"`.
+- Close is a native button with `aria-label="Close"`.
+
+## Related
+
+- `Message` — top-center light toast
+- `Alert` — inline persistent alert

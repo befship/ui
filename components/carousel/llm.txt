@@ -1,0 +1,86 @@
+# Carousel
+
+> A carousel component that scales with its container — revolving content for same-level groups.
+
+**Source**: Ant Design Open Source kit · page `Carousel` (`figma/carousel.json`)
+**Import**: `import { Carousel } from "@/components/ui/carousel"`
+**Visual**: Ant Design kit · **API shape**: Ant Design Carousel / shadcn-like
+
+## Principles
+
+- Principles column is **missing** on this Figma page; guidance below comes from Usage + Components.
+
+## When to use
+
+- When there is a group of content on the same level.
+- When space is insufficient — save space as a revolving door.
+- Commonly used for a group of pictures/cards.
+
+## Do & Don't
+
+| Do | Don't |
+| --- | --- |
+| Use `dotPosition` for Top / Bottom / Left / Right | Expose Figma Slick State as React props |
+| Use `autoplay` for timed scrolling | Rely on vertical `scrollx` without a bounded height |
+| Use `effect="fade"` for fade transitions | Add heavy carousel libraries for this kit surface |
+
+## Examples
+
+### Basic
+
+```tsx
+<Carousel>
+  <div><h3>1</h3></div>
+  <div><h3>2</h3></div>
+  <div><h3>3</h3></div>
+</Carousel>
+```
+
+### Position
+
+```tsx
+<Carousel dotPosition="top">…</Carousel>
+<Carousel dotPosition="bottom">…</Carousel>
+<Carousel dotPosition="left">…</Carousel>
+<Carousel dotPosition="right">…</Carousel>
+```
+
+### Autoplay / Fade
+
+```tsx
+<Carousel autoplay autoplaySpeed={3000}>…</Carousel>
+<Carousel effect="fade" autoplay>…</Carousel>
+```
+
+## API Reference
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `autoplay` | `boolean` | `false` | Scroll automatically |
+| `autoplaySpeed` | `number` | `3000` | Interval ms |
+| `dotPosition` | `top \| bottom \| left \| right` | `bottom` | Usage Position |
+| `dots` | `boolean \| { className? }` | `true` | Show Slick dots |
+| `effect` | `scrollx \| fade` | `scrollx` | Transition |
+| `afterChange` | `(current) => void` | | |
+| `beforeChange` | `(from, to) => void` | | |
+| `className` | `string` | | |
+| `children` | `ReactNode` | | Slides |
+
+## Variants (design)
+
+| Figma | Prop / map |
+| --- | --- |
+| Slick State inactive\|hover\|active | CSS on dots (`carouselDotVariants`) |
+| Usage Position | `dotPosition` |
+| Scroll automatically | `autoplay` |
+| Fade in | `effect="fade"` |
+
+## Accessibility
+
+- Dots use `role="tablist"` / `role="tab"` with `aria-selected`
+- Autoplay pauses while the pointer is over the carousel
+- Inactive slides set `aria-hidden`
+
+## Related
+
+- `Slick` (dot COMPONENT_SET on the same page)

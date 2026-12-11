@@ -1,0 +1,76 @@
+{
+  "sourcePage": "Tooltip",
+  "sourceFile": "figma/tooltip.json",
+  "componentSetId": "60669:112419",
+  "componentSetName": "Tooltip",
+  "relatedComponentSets": [
+    {
+      "id": "160623:170986",
+      "name": "Tooltip With Color"
+    }
+  ],
+  "codePath": "src/components/ui/tooltip.tsx",
+  "llmPath": "components/tooltip/llm.txt",
+  "axes": {
+    "Tooltip.Direction": {
+      "figma": "VARIANT",
+      "options": [
+        "Top↑",
+        "bottom↓",
+        "left←",
+        "right→",
+        "top-left↖︎",
+        "top-right↗︎",
+        "BottomLeft↙︎",
+        "BottomRight↘︎"
+      ],
+      "prop": "placement",
+      "map": {
+        "Top↑": "top",
+        "bottom↓": "bottom",
+        "left←": "left",
+        "right→": "right",
+        "top-left↖︎": "topLeft",
+        "top-right↗︎": "topRight",
+        "BottomLeft↙︎": "bottomLeft",
+        "BottomRight↘︎": "bottomRight"
+      },
+      "usageExtra": ["leftTop", "leftBottom", "rightTop", "rightBottom"]
+    },
+    "Tooltip With Color.Color": {
+      "figma": "VARIANT",
+      "options": [
+        "Red",
+        "Pink",
+        "Yellow",
+        "Orange",
+        "Cyan",
+        "Green",
+        "Blue",
+        "Purple",
+        "GeekBlue",
+        "Magenta",
+        "Vocano",
+        "Gold",
+        "Lime"
+      ],
+      "prop": "color",
+      "map": { "Vocano": "volcano", "GeekBlue": "geekblue" }
+    }
+  },
+  "tokens": {
+    "bodyFill": "rgba(0,0,0,0.75)",
+    "bodyRadius": 2,
+    "shadow": { "radius": 8, "color": "rgba(0,0,0,0.15)" },
+    "arrow": { "width": 11.31, "height": 5.66 },
+    "fontSize": 14,
+    "lineHeight": 22,
+    "padding": { "x": 8, "y": 6 }
+  },
+  "textStats": {
+    "principles": 0,
+    "usage": 56
+  },
+  "variantCount": 21,
+  "notes": "Principles column absent; Tooltip implemented without @radix-ui/react-tooltip (portal + hover/focus)."
+}

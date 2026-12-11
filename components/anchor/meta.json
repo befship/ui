@@ -1,0 +1,52 @@
+{
+  "sourcePage": "Anchor",
+  "sourceFile": "figma/anchor.json",
+  "componentSetId": null,
+  "componentSetName": null,
+  "codePath": "src/components/ui/anchor.tsx",
+  "llmPath": "components/anchor/llm.txt",
+  "axes": {
+    "items": {
+      "figma": "Usage (no COMPONENT_SET)",
+      "prop": "items"
+    },
+    "affix": {
+      "figma": "Usage Static / Basic",
+      "prop": "affix"
+    },
+    "offsetTop": {
+      "figma": "Usage",
+      "prop": "offsetTop"
+    },
+    "targetOffset": {
+      "figma": "Usage",
+      "prop": "targetOffset"
+    },
+    "direction": {
+      "figma": "Usage / Ant Design API",
+      "options": ["vertical", "horizontal"],
+      "prop": "direction"
+    },
+    "onClick": {
+      "figma": "Usage",
+      "prop": "onClick"
+    },
+    "onChange": {
+      "figma": "Usage",
+      "prop": "onChange"
+    }
+  },
+  "tokens": {
+    "fontSize": 14,
+    "activeColor": "#1890ff",
+    "inkBarWidth": 2,
+    "railColor": "rgba(0,0,0,0.06)",
+    "linkColor": "rgba(0,0,0,0.65)"
+  },
+  "textStats": {
+    "principles": 0,
+    "usage": 24
+  },
+  "variantCount": 0,
+  "notes": "Principles and Components COMPONENT_SET missing; drafted from Usage. llm.txt notes the gap."
+}

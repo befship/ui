@@ -1,0 +1,99 @@
+# Result
+
+> Used to feed back the results of a series of operational tasks — the strongest feedback pattern when a full page result is needed.
+
+**Source**: Ant Design Open Source kit · page `Result` (`figma/result.json`)
+**Import**: `import { Result } from "@/components/ui/result"`
+**Visual**: Ant Design kit · **API shape**: Ant Design Result / shadcn-like
+
+## Principles
+
+From kit Principles (Result Page):
+
+- **慎重使用** — Result is a heavy feedback pattern; use only when attention must be strong, information volume is large, and the page stays permanently. Prefer Message / Alert / Notification for lightweight feedback.
+- **即时结束** — On success, optionally auto-redirect after a few seconds (suggest 3–5s); primary CTA can mention the countdown.
+- **精简信息** — Show only result-related content. Validation belongs in the form, not the result page.
+- **标题构成** — Prefer「对象+动作+结果/状态」or「动作+结果/状态」.
+- **操作引导** — Suggest no more than **2** actions; more choices confuse users.
+- **布局** — 1) result feedback 2) optional explanation 3) suggested actions 4) optional supplements / marketing.
+
+## When to use
+
+- After finishing a flow, give clear result feedback (e.g. last step of a multi-step form).
+- When important operations need richer feedback than a toast.
+- When a large amount of information must appear on the result page.
+
+## Do & Don't
+
+| Do | Don't |
+| --- | --- |
+| Use clear title pattern: object + action + result | Use Result for lightweight confirmations |
+| Limit extra actions to ≤ 2 | Dump form validation errors onto Result |
+| Auto-redirect on success when appropriate | Invent statuses outside kit Status axis |
+
+## Examples
+
+### Success
+
+```tsx
+<Result
+  status="success"
+  title="Successfully Purchased Cloud Server ECS!"
+  subTitle="Order number: 2017182818828182881 Cloud server configuration takes 1-5 minutes, please wait."
+  extra={
+    <>
+      <Button variant="primary">Go Console</Button>
+      <Button variant="secondary">Buy Again</Button>
+    </>
+  }
+/>
+```
+
+### Error / HTTP
+
+```tsx
+<Result status="error" title="Submission Failed" subTitle="Please check and modify the following information before resubmitting." />
+<Result status="403" title="403" subTitle="Sorry, you are not authorized to access this page." />
+<Result status="404" title="404" subTitle="Sorry, the page you visited does not exist." />
+<Result status="500" title="500" subTitle="Sorry, something went wrong on server." />
+```
+
+### Custom icon
+
+```tsx
+<Result icon={<Icon name="smile" theme="twoTone" className="size-20" />} title="Great, we have done all the operations!" />
+```
+
+## API Reference
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `status` | `success \| error \| info \| warning \| 403 \| 404 \| 500` | `info` | Figma Status |
+| `title` | `ReactNode` | | Title (`rgba(0,0,0,0.85)` 24px) |
+| `subTitle` | `ReactNode` | | Figma Subtitle |
+| `extra` | `ReactNode` | | Figma Extra (actions) |
+| `icon` | `ReactNode` | status default | Override ~80px icon / illustration |
+| `children` | `ReactNode` | | Supplement content block |
+| `className` | `string` | | |
+
+## Variants (design)
+
+| Figma | Prop / map |
+| --- | --- |
+| Status success\|error\|info\|warning\|403\|404\|500 | `status` |
+| Subtitle true\|false | `subTitle` presence |
+| Extra true\|false | `extra` presence |
+| Icon ~80px | default Icon / HTTP illustration |
+| Title `rgba(0,0,0,0.85)` 24/400 | title styles |
+| Subtitle `rgba(0,0,0,0.45)` 14/400 | subTitle styles |
+
+## Accessibility
+
+- Root uses `role="status"`
+- Decorative icons / illustrations are `aria-hidden`
+- Ensure action buttons in `extra` have clear labels
+
+## Related
+
+- Alert / Message / Notification (lighter feedback)
+- Empty (no-data vs operation result)

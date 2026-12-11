@@ -1,0 +1,47 @@
+{
+  "sourcePage": "Collapse",
+  "sourceFile": "figma/collapse.json",
+  "componentSetId": "121004:183506",
+  "componentSetName": "Collapse",
+  "codePath": "src/components/ui/collapse.tsx",
+  "llmPath": "components/collapse/llm.txt",
+  "axes": {
+    "Item Count": {
+      "figma": "VARIANT",
+      "options": ["2", "3", "4", "5", "6", "7", "8"],
+      "prop": "children / items length",
+      "map": "not a runtime prop"
+    },
+    "Borderless": {
+      "figma": "VARIANT",
+      "options": ["true", "false"],
+      "prop": "bordered / ghost",
+      "map": { "true": "bordered=false or ghost", "false": "bordered=true" }
+    }
+  },
+  "relatedComponentSets": ["Collapse-Item"],
+  "relatedAxes": {
+    "Collapse-Item": {
+      "id": "121004:183410",
+      "Active": { "options": ["true", "false"], "prop": "activeKey" },
+      "Disabled": { "options": ["true", "false"], "prop": "disabled (panel)" },
+      "Borderless": { "options": ["true", "false"], "prop": "bordered / ghost" }
+    }
+  },
+  "tokens": {
+    "radius": 2,
+    "border": "#d9d9d9",
+    "headerPadding": [12, 16],
+    "contentPadding": 16,
+    "headerFontSize": 14,
+    "disabledColor": "rgba(0,0,0,0.25)",
+    "activeBorderlessBg": "#fafafa",
+    "activeBorderedBg": "#ffffff"
+  },
+  "textStats": {
+    "principles": 0,
+    "usage": 85
+  },
+  "variantCount": 14,
+  "notes": "Principles column absent; accordion / nested / showArrow / expandIconPosition from Usage. No new accordion dependency — plain React state."
+}

@@ -1,0 +1,65 @@
+{
+  "sourcePage": "Progress",
+  "sourceFile": "figma/progress.json",
+  "componentSetId": "80145:129287",
+  "componentSetName": "Progress-Line/Status-Normal",
+  "relatedComponentSets": [
+    {
+      "id": "80120:21",
+      "name": "Progress-Line-Mini/Status-Normal"
+    }
+  ],
+  "codePath": "src/components/ui/progress.tsx",
+  "llmPath": "components/progress/llm.txt",
+  "axes": {
+    "Progress-Line.Value": {
+      "figma": "VARIANT",
+      "options": ["5%", "10%", "…", "95%"],
+      "prop": "percent"
+    },
+    "Progress-Line-Mini.Value": {
+      "figma": "VARIANT",
+      "options": ["5%", "…", "95%"],
+      "prop": "percent + size=small"
+    },
+    "Usage.type": {
+      "figma": "Usage",
+      "options": ["line", "circle", "dashboard"],
+      "prop": "type"
+    },
+    "Usage.status": {
+      "figma": "Usage",
+      "options": ["normal", "exception", "active", "success"],
+      "prop": "status"
+    },
+    "Usage.strokeLinecap": {
+      "figma": "Usage",
+      "options": ["round", "square"],
+      "prop": "strokeLinecap"
+    },
+    "Usage.steps": {
+      "figma": "Usage",
+      "prop": "steps"
+    }
+  },
+  "tokens": {
+    "track": "#f5f5f5",
+    "trackRadius": 100,
+    "lineHeight": 8,
+    "miniHeight": 6,
+    "infoFontSize": 14,
+    "miniInfoFontSize": 12,
+    "stroke": {
+      "normal": "#1890ff",
+      "active": "#1890ff",
+      "success": "#52c41a",
+      "exception": "#ff4d4f"
+    }
+  },
+  "textStats": {
+    "principles": 0,
+    "usage": 51
+  },
+  "variantCount": 38,
+  "notes": "Principles missing. Circle/dashboard/steps/status come from Usage; COMPONENT_SETs cover line + mini percent matrix only."
+}

@@ -1,0 +1,109 @@
+# Comment
+
+> A comment displays user feedback and discussion to website content.
+
+**Source**: Ant Design Open Source kit · page `Comment` (`figma/comment.json`)
+**Import**: `import { Comment } from "@/components/ui/comment"`
+**Visual**: Ant Design kit (Usage draft) · **API shape**: Ant Design Comment / shadcn-like
+
+## Principles
+
+- Principles column is **missing** on this Figma page; guidance below comes from Usage.
+- Components column has **no COMPONENT_SET** — layout drafted from Usage examples (author, avatar, datetime, content, actions, nested).
+
+## When to use
+
+- Enable discussions on an entity such as a page, blog post, issue, or other.
+
+## Do & Don't
+
+| Do | Don't |
+| --- | --- |
+| Pass `avatar` as a ReactNode slot (Avatar / img / initials) | Hard-require `avatar.tsx` (may not exist yet) |
+| Nest replies via `children` | Invent kit-only action icons not shown in Usage |
+
+## Examples
+
+### Basic comment
+
+```tsx
+<Comment
+  author={<a href="#han">Han Solo</a>}
+  avatar={<span>U</span>}
+  content={
+    <p>
+      We supply a series of design principles, practical patterns and high
+      quality design resources…
+    </p>
+  }
+  datetime={<span>1 day ago</span>}
+  actions={[<span key="reply">Reply to</span>]}
+/>
+```
+
+### Nested comments
+
+```tsx
+<Comment author="Han Solo" content={<p>Parent</p>} datetime="1 day ago">
+  <Comment author="Han Solo" content={<p>Nested reply</p>} datetime="几秒前" />
+</Comment>
+```
+
+### Usage with list
+
+```tsx
+// Compose with List (or any list container) — Comment is the item body.
+<ul className="space-y-4">
+  {data.map((item) => (
+    <li key={item.id}>
+      <Comment {...item} />
+    </li>
+  ))}
+</ul>
+```
+
+### Reply editor
+
+```tsx
+<Comment
+  avatar={<span>U</span>}
+  content={
+    <>
+      <textarea placeholder="Autosize height based on content lines" />
+      <Button variant="primary">Add Comment</Button>
+    </>
+  }
+/>
+```
+
+## API Reference
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `author` | `ReactNode` | | Author name / link |
+| `avatar` | `ReactNode` | | Avatar slot (no Avatar import required) |
+| `content` | `ReactNode` | | Comment body |
+| `datetime` | `ReactNode` | | Relative / absolute time |
+| `actions` | `ReactNode[]` | | Action row (Reply to, Like, …) |
+| `children` | `ReactNode` | | Nested comments |
+| `className` | `string` | | |
+
+## Variants (design)
+
+| Usage | Prop / map |
+| --- | --- |
+| Basic comment | `author` + `avatar` + `content` + `datetime` + `actions` |
+| Nested comments | `children` |
+| Usage with list | compose with List |
+| Reply Editor | custom `content` as editor |
+
+## Accessibility
+
+- Author links should be real anchors or buttons
+- Actions should be keyboard-activatable controls
+- Nesting is visual; announce reply relationships in content when needed
+
+## Related
+
+- Avatar (compose via slot — `src/components/ui/avatar.tsx` when available)
+- List for series of comments

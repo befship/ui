@@ -1,0 +1,64 @@
+{
+  "sourcePage": "Calendar",
+  "sourceFile": "figma/calendar.json",
+  "componentSetId": "50607:107126",
+  "componentSetName": "Calendar",
+  "codePath": "src/components/ui/calendar.tsx",
+  "llmPath": "components/calendar/llm.txt",
+  "axes": {
+    "Mode": {
+      "figma": "VARIANT",
+      "options": ["year", "month"],
+      "prop": "mode",
+      "default": "month"
+    }
+  },
+  "relatedComponentSets": [
+    "Components/Date-Cell",
+    "Components/Month-Cell",
+    "Calendar-Card",
+    "Picker-Cell/Month",
+    "Picker-Cell/Year"
+  ],
+  "relatedAxes": {
+    "Components/Date-Cell": {
+      "In View": { "options": ["true", "false"], "map": "other-month muted" },
+      "Today": { "options": ["true", "false"], "map": "primary text / border" },
+      "Hovered": { "options": ["true", "false"], "map": "CSS :hover" },
+      "Selected": { "options": ["true", "false"], "map": "primary-bg / primary square" },
+      "Events": { "options": ["true", "false"], "map": "dateCellRender" }
+    },
+    "Components/Month-Cell": {
+      "Today": { "options": ["true", "false"], "map": "primary text" },
+      "Hovered": { "options": ["true", "false"], "map": "CSS :hover" },
+      "Selected": { "options": ["true", "false"], "map": "primary-bg / primary fill" }
+    },
+    "Calendar-Card": {
+      "Type": {
+        "options": ["month", "quarter", "year"],
+        "prop": "fullscreen=false (+ mode)",
+        "note": "quarter not implemented; month/year via mode"
+      }
+    }
+  },
+  "tokens": {
+    "fullscreenWidth": 856,
+    "fullscreenMonthHeight": 791,
+    "fullscreenYearHeight": 536,
+    "headerHeight": 56,
+    "dateCell": { "width": 122, "height": 116, "paddingX": 4 },
+    "monthCell": { "width": 244, "height": 116 },
+    "cardWidth": 280,
+    "selectedBg": "#e6f7ff",
+    "selectedText": "#1890ff",
+    "outOfViewText": "rgba(0,0,0,0.25)",
+    "hoverBg": "#f5f5f5",
+    "todayBorder": "#1890ff",
+    "weekday": ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"]
+  },
+  "textStats": {
+    "principles": 0,
+    "usage": 305
+  },
+  "variantCount": 2
+}

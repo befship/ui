@@ -1,0 +1,136 @@
+# Drawer
+
+> A panel which slides in from the edge of the screen.
+
+**Source**: Ant Design Open Source kit · page `Drawer` (`figma/drawer.json`)
+**Import**: `import { Drawer } from "@/components/ui/drawer"`
+**Visual**: Ant Design kit · **API shape**: Ant Design Drawer + portal overlay
+
+## Principles
+
+- Principles column is **missing** on this Figma page; guidance below comes from Usage + Components.
+
+## When to use
+
+- Overlay a panel from the side (or top/bottom) without leaving the page.
+- Create/edit forms, process subtasks heavier than a Popover, or reuse the same form in multiple places.
+- Quickly preview object details from a list.
+
+## Do & Don't
+
+| Do | Don't |
+| --- | --- |
+| Use for forms / subtasks that stay in context | Use when a full page navigation is clearer |
+| Pick placement (`right` / `left` / `top` / `bottom`) for the task | Nest drawers endlessly without clear hierarchy |
+| Provide `onClose` + Esc / mask for dismiss | Trap users with `maskClosable={false}` and no close control |
+
+## Examples
+
+### Basic
+
+```tsx
+const [open, setOpen] = React.useState(false)
+<>
+  <Button onClick={() => setOpen(true)}>Open</Button>
+  <Drawer
+    title="Basic Drawer"
+    open={open}
+    onClose={() => setOpen(false)}
+  >
+    <p>Some contents...</p>
+  </Drawer>
+</>
+```
+
+### Custom placement
+
+```tsx
+<Drawer
+  title="Drawer"
+  placement="left"
+  open={open}
+  onClose={() => setOpen(false)}
+  width={378}
+>
+  Content
+</Drawer>
+```
+
+### Extra + footer
+
+```tsx
+<Drawer
+  title="Account"
+  open={open}
+  onClose={() => setOpen(false)}
+  extra={<Button size="sm">Secondary</Button>}
+  footer={
+    <div className="flex w-full justify-end gap-2">
+      <Button onClick={() => setOpen(false)}>Cancel</Button>
+      <Button variant="primary">Submit</Button>
+    </div>
+  }
+>
+  Form fields…
+</Drawer>
+```
+
+### Custom container
+
+```tsx
+<div ref={boxRef} className="relative h-80 overflow-hidden">
+  <Drawer
+    open={open}
+    onClose={() => setOpen(false)}
+    getContainer={() => boxRef.current}
+    title="Render in current dom"
+  >
+    Content
+  </Drawer>
+</div>
+```
+
+## API Reference
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `open` | `boolean` | | Controlled visibility |
+| `visible` | `boolean` | | Alias of `open` |
+| `title` | `ReactNode` | | Header title |
+| `placement` | `right \| left \| top \| bottom` | `right` | Figma Placement axis |
+| `width` | `number \| string` | `378` | Side drawer width |
+| `height` | `number \| string` | `378` | Top/bottom drawer height |
+| `onClose` | `(e?) => void` | | Close handler |
+| `afterOpenChange` | `(open) => void` | | After open/close animation |
+| `closable` | `boolean` | `true` | Show close icon (16) |
+| `extra` | `ReactNode` | | Header extra (Button-Group slot) |
+| `footer` | `ReactNode` | | Footer slot |
+| `mask` | `boolean` | `true` | Show mask |
+| `maskClosable` | `boolean` | `true` | Click mask to close |
+| `destroyOnClose` | `boolean` | `false` | Unmount when closed |
+| `keyboard` | `boolean` | `true` | Esc to close |
+| `getContainer` | `HTMLElement \| fn \| false` | `document.body` | Portal target |
+| `zIndex` | `number` | `1000` | Stacking order |
+| `className` | `string` | | Panel class |
+| `children` | `ReactNode` | | Body |
+
+## Variants (design)
+
+| Figma Placement | Prop |
+| --- | --- |
+| `Right/Left` | `placement="right"` \| `"left"` (panel 378×900 sample) |
+| `Top//Bottom` | `placement="top"` \| `"bottom"` (panel 1280×378 sample) |
+
+Header: white, pad 24×16, height 64 · Body/footer pad 24 · Close 16.
+
+## Accessibility
+
+- `role="dialog"` + `aria-modal`
+- Escape closes when `keyboard`
+- Basic focus trap; body scroll lock when mask is shown
+- Close control has `aria-label="Close"`
+
+## Related
+
+- `Modal` — centered dialog
+- `Popconfirm` — compact confirm

@@ -1,0 +1,87 @@
+{
+  "sourcePage": "Tag",
+  "sourceFile": "figma/tag.json",
+  "componentSetId": "66303:1438",
+  "componentSetName": "Tag",
+  "relatedComponentSets": [
+    {
+      "id": "163327:171754",
+      "name": "Tag.CheckableTag"
+    },
+    {
+      "id": "162239:165422",
+      "name": "TagGroup"
+    }
+  ],
+  "codePath": "src/components/ui/tag.tsx",
+  "llmPath": "components/tag/llm.txt",
+  "axes": {
+    "Tag.Color": {
+      "figma": "VARIANT",
+      "options": [
+        "default",
+        "blue",
+        "cyan",
+        "geekblue",
+        "gold",
+        "green",
+        "lime",
+        "orange",
+        "purple",
+        "red",
+        "volcano",
+        "magenta"
+      ],
+      "prop": "color"
+    },
+    "Tag.Icon": {
+      "figma": "VARIANT",
+      "options": ["false", "true"],
+      "prop": "icon"
+    },
+    "Tag.Closable": {
+      "figma": "BOOLEAN",
+      "prop": "closable"
+    },
+    "Tag.CheckableTag.Checked": {
+      "figma": "VARIANT",
+      "options": ["false", "true"],
+      "prop": "checked"
+    },
+    "TagGroup.Closable": {
+      "figma": "VARIANT",
+      "options": ["true", "false"],
+      "map": "compose Tags with closable"
+    }
+  },
+  "tokens": {
+    "height": 22,
+    "radius": 2,
+    "padding": { "x": 8, "y": 1 },
+    "fontSize": 12,
+    "lineHeight": 20,
+    "itemSpacing": 3,
+    "iconGap": 8,
+    "checkableChecked": { "bg": "#1890ff", "fg": "#ffffff" },
+    "presets": {
+      "default": { "bg": "#fafafa", "border": "#d9d9d9", "fg": "rgba(0,0,0,0.85)" },
+      "magenta": { "bg": "#fff0f6", "border": "#ffadd2", "fg": "#eb2f96" },
+      "red": { "bg": "#fff1f0", "border": "#ffa39e", "fg": "#f5222d" },
+      "volcano": { "bg": "#fff2e8", "border": "#ffbb96", "fg": "#fa541c" },
+      "orange": { "bg": "#fff7e6", "border": "#ffd591", "fg": "#fa8c16" },
+      "gold": { "bg": "#fffbe6", "border": "#ffe58f", "fg": "#faad14" },
+      "lime": { "bg": "#fcffe6", "border": "#eaff8f", "fg": "#a0d911" },
+      "green": { "bg": "#f6ffed", "border": "#b7eb8f", "fg": "#52c41a" },
+      "cyan": { "bg": "#e6fffb", "border": "#87e8de", "fg": "#13c2c2" },
+      "blue": { "bg": "#e6f7ff", "border": "#91d5ff", "fg": "#1890ff" },
+      "geekblue": { "bg": "#f0f5ff", "border": "#adc6ff", "fg": "#2f54eb" },
+      "purple": { "bg": "#f9f0ff", "border": "#d3adf7", "fg": "#722ed1" }
+    }
+  },
+  "textStats": {
+    "principles": 0,
+    "usage": 87
+  },
+  "variantCount": 28,
+  "notes": "Principles column absent on this page; llm.txt notes the gap. Custom hex uses solid fill like Ant Design."
+}

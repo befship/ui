@@ -1,0 +1,125 @@
+# Collapse
+
+> 折叠面板 — collapsible content regions for grouping and hiding complexity.
+
+**Source**: Ant Design Open Source kit · page `Collapse` (`figma/collapse.json`)
+**Import**: `import { Collapse } from "@/components/ui/collapse"`
+**Visual**: Ant Design kit · **API shape**: Ant Design Collapse / shadcn-like
+
+## Principles
+
+- Principles column is **missing** on this Figma page; guidance below comes from Usage + Components.
+
+## When to use
+
+- Group and hide complex regions to keep the page tidy (对复杂区域进行分组和隐藏).
+- Accordion (手风琴) is a special mode that allows only one panel open at a time.
+- Supports nested panels, borderless/ghost style, custom expand icons, hide arrow, and extra header nodes.
+
+## Do & Don't
+
+| Do | Don't |
+| --- | --- |
+| Use `accordion` when only one section should expand | Leave many panels forced-open on dense pages |
+| Use `bordered={false}` / `ghost` for the compact style | Invent Active/Disabled as top-level Collapse props (they belong on panels) |
+| Set `showArrow={false}` when the header alone is enough | Forget keyboard Enter/Space on headers |
+
+## Examples
+
+### Basic
+
+```tsx
+<Collapse defaultActiveKey={["1"]}>
+  <Collapse.Panel header="This is panel header 1" key="1">
+    content
+  </Collapse.Panel>
+</Collapse>
+```
+
+### Accordion / Borderless / Nested
+
+```tsx
+<Collapse accordion defaultActiveKey="1">…</Collapse>
+<Collapse bordered={false}>…</Collapse>
+<Collapse>
+  <Collapse.Panel header="Outer" key="1">
+    <Collapse>
+      <Collapse.Panel header="Nested" key="1">…</Collapse.Panel>
+    </Collapse>
+  </Collapse.Panel>
+</Collapse>
+```
+
+### Custom / hide arrow / icon position / extra
+
+```tsx
+<Collapse
+  expandIcon={({ isActive }) => <Icon name="caret-right" className={isActive ? "rotate-90" : ""} />}
+  expandIconPosition="right"
+>
+  <Collapse.Panel header="No arrow" key="1" showArrow={false} extra={<Icon name="setting" />}>
+    content
+  </Collapse.Panel>
+</Collapse>
+```
+
+### Items API
+
+```tsx
+<Collapse
+  items={[
+    { key: "1", label: "Header 1", children: "content" },
+    { key: "2", label: "Disabled", disabled: true, children: "…" },
+  ]}
+/>
+```
+
+## API Reference
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `activeKey` | `string \| number \| Array` | | Controlled open keys |
+| `defaultActiveKey` | `string \| number \| Array` | | |
+| `accordion` | `boolean` | `false` | Only one open |
+| `bordered` | `boolean` | `true` | Figma Borderless inverse |
+| `ghost` | `boolean` | `false` | Borderless compact alias |
+| `expandIcon` | `(panelProps) => ReactNode` | right arrow | Custom icon |
+| `expandIconPosition` | `left \| right` | `left` | |
+| `onChange` | `(key) => void` | | Accordion: single key; else array |
+| `size` | `default \| small \| large` | `default` | Header/content padding |
+| `collapsible` | `header \| icon \| disabled` | | Where click toggles |
+| `items` | `CollapseItemType[]` | | Array API |
+| `className` | `string` | | |
+| `children` | `ReactNode` | | `Collapse.Panel` nodes |
+
+### Collapse.Panel
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `header` / `label` | `ReactNode` | | Panel title |
+| `key` | `string \| number` | | Panel identity |
+| `showArrow` | `boolean` | `true` | |
+| `extra` | `ReactNode` | | Header trailing node |
+| `disabled` | `boolean` | `false` | Figma Disabled |
+| `forceRender` | `boolean` | `false` | Keep content mounted |
+| `collapsible` | `header \| icon \| disabled` | | Per-panel override |
+
+## Variants (design)
+
+| Figma | Prop / map |
+| --- | --- |
+| Collapse Borderless | `bordered={false}` / `ghost` |
+| Collapse-Item Active | open via `activeKey` |
+| Collapse-Item Disabled | `disabled` on panel |
+| Item Count | children / `items` length |
+
+## Accessibility
+
+- Header is a focusable `role="button"` with `aria-expanded`
+- Disabled panels set `aria-disabled` and `tabIndex={-1}`
+- Keyboard: Enter / Space toggles (when collapsible allows)
+
+## Related
+
+- `Collapse-Item` (panel sticker)
+- `.Collapse (Legacy)` / `.Collapse-Item (Legacy)` (kit legacy sets)

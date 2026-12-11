@@ -1,0 +1,37 @@
+{
+  "sourcePage": "Notification",
+  "sourceFile": "figma/notification.json",
+  "componentSetId": "147864:182257",
+  "componentSetName": "Notification",
+  "codePath": "src/components/ui/notification.tsx",
+  "llmPath": "components/notification/llm.txt",
+  "axes": {
+    "Icon": {
+      "figma": "VARIANT",
+      "options": ["false", "true"],
+      "prop": "icon / type"
+    }
+  },
+  "tokens": {
+    "radius": 4,
+    "padding": { "x": 24, "y": 16 },
+    "width": 384,
+    "bg": "#ffffff",
+    "iconSize": 24,
+    "titleFontSize": 16,
+    "descriptionFontSize": 14,
+    "shadows": [
+      { "radius": 28, "color": "rgba(0,0,0,0.05)" },
+      { "radius": 16, "color": "rgba(0,0,0,0.08)" },
+      { "radius": 6, "color": "rgba(0,0,0,0.12)" }
+    ],
+    "defaultDuration": 4.5,
+    "defaultPlacement": "topRight"
+  },
+  "textStats": {
+    "principles": 0,
+    "usage": 43
+  },
+  "variantCount": 2,
+  "notes": "Principles column absent; static methods + useNotification with portal holder."
+}

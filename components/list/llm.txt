@@ -1,0 +1,148 @@
+# List
+
+> Simple List — display content related to a single subject with mixed element types and sizes.
+
+**Source**: Ant Design Open Source kit · page `List` (`figma/list.json`)
+**Import**: `import { List } from "@/components/ui/list"`
+**Visual**: Ant Design kit · **API shape**: Ant Design List / shadcn-like
+
+## Principles
+
+- Principles column is **missing** on this Figma page; guidance below comes from Usage + Components.
+
+## When to use
+
+- Display content related to a single subject. Content can include multiple elements of varying type and size.
+- Supports default / large / small sizes via `size`.
+- Customize header and footer with `header` / `footer`.
+- Load more lists with `loadMore`.
+
+## Do & Don't
+
+| Do | Don't |
+| --- | --- |
+| Use `renderItem` + `dataSource` for data-driven lists | Invent Figma Size as `medium` in the public API (map to `default`) |
+| Put actions on `List.Item` (`actions`) | Treat List-Item-Action Items count as a prop (derived from `actions.length`) |
+| Use `itemLayout="vertical"` for advanced meta + extra | Forget `split={false}` when separators are unwanted |
+
+## Examples
+
+### Simple list (sizes)
+
+```tsx
+const data = [
+  "Racing car sprays burning fuel into crowd.",
+  "Japanese princess to wed commoner.",
+  "Australian walks 100km after outback crash.",
+]
+
+<List
+  header={<div>Header</div>}
+  footer={<div>Footer</div>}
+  bordered
+  dataSource={data}
+  renderItem={(item) => <List.Item>{item}</List.Item>}
+/>
+<List size="small" bordered dataSource={data} renderItem={(item) => <List.Item>{item}</List.Item>} />
+<List size="large" bordered dataSource={data} renderItem={(item) => <List.Item>{item}</List.Item>} />
+```
+
+### Basic list with Meta / actions
+
+```tsx
+<List
+  itemLayout="horizontal"
+  dataSource={data}
+  renderItem={(item) => (
+    <List.Item
+      actions={[<a key="edit">edit</a>, <a key="more">more</a>]}
+    >
+      <List.Item.Meta
+        avatar={<Avatar />}
+        title={<a>{item.title}</a>}
+        description={item.description}
+      />
+    </List.Item>
+  )}
+/>
+```
+
+### Load more / grid
+
+```tsx
+<List
+  loading={false}
+  loadMore={<button>loading more</button>}
+  dataSource={data}
+  renderItem={(item) => <List.Item>{item}</List.Item>}
+/>
+<List
+  grid={{ gutter: 16, column: 4 }}
+  dataSource={data}
+  renderItem={(item) => (
+    <List.Item>
+      <Card title={item.title}>{item.content}</Card>
+    </List.Item>
+  )}
+/>
+```
+
+## API Reference
+
+### List
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `size` | `default \| small \| large` | `default` | Figma Size medium\|small\|large |
+| `header` | `ReactNode` | | Figma Header |
+| `footer` | `ReactNode` | | Figma Footer |
+| `loadMore` | `ReactNode` | | Figma Load More |
+| `loading` | `boolean` | `false` | Skeleton placeholder |
+| `bordered` | `boolean` | `false` | Outer border |
+| `split` | `boolean` | `true` | Item separators (#f0f0f0) |
+| `dataSource` | `T[]` | | Data array |
+| `renderItem` | `(item, index) => ReactNode` | | Item renderer |
+| `itemLayout` | `horizontal \| vertical` | `horizontal` | Figma Item Layout |
+| `grid` | `{ gutter?, column?, … }` | | Grid layout |
+| `rowKey` | `string \| (item, index) => Key` | index | Row key |
+| `locale` | `{ emptyText? }` | | Empty copy |
+| `className` | `string` | | |
+
+### List.Item
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `actions` | `ReactNode[]` | | Figma Actions / List-Item-Action |
+| `extra` | `ReactNode` | | Extra content (e.g. image) |
+| `children` | `ReactNode` | | Main content |
+
+### List.Item.Meta
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `avatar` | `ReactNode` | | Leading avatar |
+| `title` | `ReactNode` | | Title |
+| `description` | `ReactNode` | | Description |
+
+## Variants (design)
+
+| Figma | Prop / map |
+| --- | --- |
+| List Size medium\|small\|large | `size` default\|small\|large |
+| List Header / Footer / Load More | `header` / `footer` / `loadMore` |
+| List-Item/Basic Size | item padding from List `size` |
+| List-Item/Advanced Item Layout | `itemLayout` |
+| List-Item/Advanced Actions | `List.Item actions` |
+| List-Item-Action Items / Icon / separator | derived from `actions` (+ separators) |
+
+## Accessibility
+
+- Loading state sets `aria-busy` on the skeleton region.
+- Action separators are decorative (`aria-hidden`).
+- Prefer semantic links/buttons inside `actions`.
+
+## Related
+
+- `Avatar` — compose in `List.Item.Meta` avatar
+- `Card` — common grid cell content
+- `Empty` — can supply `locale.emptyText`

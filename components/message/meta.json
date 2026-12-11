@@ -1,0 +1,38 @@
+{
+  "sourcePage": "Message",
+  "sourceFile": "figma/message.json",
+  "componentSetId": "47956:89394",
+  "componentSetName": "Message",
+  "codePath": "src/components/ui/message.tsx",
+  "llmPath": "components/message/llm.txt",
+  "axes": {
+    "Type": {
+      "figma": "VARIANT",
+      "options": ["error", "info", "loading", "success", "warning"],
+      "prop": "type"
+    }
+  },
+  "tokens": {
+    "radius": 2,
+    "padding": { "x": 16, "y": 10 },
+    "bg": "#ffffff",
+    "fontSize": 14,
+    "color": "rgba(0,0,0,0.85)",
+    "iconSize": 16,
+    "shadow": "DROP_SHADOW radius 8 rgba(0,0,0,0.15) (implemented as antd dropdown shadow stack)",
+    "iconColors": {
+      "success": "#52c41a",
+      "error": "#f5222d",
+      "warning": "#ffa940",
+      "info": "#1890ff",
+      "loading": "#1890ff"
+    },
+    "defaultDuration": 3
+  },
+  "textStats": {
+    "principles": 0,
+    "usage": 40
+  },
+  "variantCount": 5,
+  "notes": "Principles column absent; static methods + useMessage with portal holder."
+}

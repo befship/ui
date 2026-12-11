@@ -1,0 +1,131 @@
+# Popconfirm
+
+> A simple and compact confirmation dialog of an action.
+
+**Source**: Ant Design Open Source kit · page `Popconfirm` (`figma/popconfirm.json`)
+**Import**: `import { Popconfirm } from "@/components/ui/popconfirm"`
+**Visual**: Ant Design kit · **API shape**: Ant Design Popconfirm + Radix Popover
+
+## Principles
+
+- Principles column is **missing** on this Figma page; guidance below comes from Usage + Components.
+
+## When to use
+
+- Ask for a quick confirmation before a destructive or irreversible action.
+- Prefer Popconfirm over a full-screen `Modal.confirm` when the prompt should stay next to the trigger.
+
+## Do & Don't
+
+| Do | Don't |
+| --- | --- |
+| Use for lightweight yes/no confirms | Use for long forms or multi-step flows (prefer Modal / Drawer) |
+| Set `okText` / `cancelText` for locale | Skip a clear title for destructive actions |
+| Pick one of 12 placements so the arrow points at the target | Force open when `disabled` |
+
+## Examples
+
+### Basic
+
+```tsx
+<Popconfirm
+  title="Delete the task"
+  description="Are you sure to delete this task?"
+  onConfirm={() => console.log("confirmed")}
+  onCancel={() => console.log("cancelled")}
+  okText="Yes"
+  cancelText="No"
+>
+  <Button danger>Delete</Button>
+</Popconfirm>
+```
+
+### Locale text
+
+```tsx
+<Popconfirm title="Are you sure？" okText="Yes" cancelText="No">
+  <Button>Delete</Button>
+</Popconfirm>
+```
+
+### Placement (12)
+
+```tsx
+<Popconfirm title="Delete a task" placement="topLeft">
+  <Button>TL</Button>
+</Popconfirm>
+```
+
+### Conditional trigger
+
+```tsx
+<Popconfirm
+  title="Are you sure?"
+  open={open}
+  onOpenChange={(next) => {
+    if (!condition) {
+      // skip popconfirm — run action directly
+      doAction()
+      return
+    }
+    setOpen(next)
+  }}
+>
+  <Button>Delete a task</Button>
+</Popconfirm>
+```
+
+### Customize icon
+
+```tsx
+<Popconfirm
+  title="Are you sure?"
+  icon={<Icon name="question-circle" theme="filled" className="text-primary" />}
+>
+  <Button>Delete</Button>
+</Popconfirm>
+```
+
+## API Reference
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `title` | `ReactNode` | | Confirm message |
+| `description` | `ReactNode` | | Secondary text under title |
+| `onConfirm` | `(e?) => void \| Promise` | | OK; Promise delays close |
+| `onCancel` | `(e?) => void` | | Cancel |
+| `okText` / `cancelText` | `ReactNode` | `OK` / `Cancel` | Button labels |
+| `placement` | 12 Popover placements | `top` | Figma Placement |
+| `okButtonProps` / `cancelButtonProps` | `ButtonProps` | | Footer buttons |
+| `okType` | Button `variant` \| `"default"` | `primary` | OK variant |
+| `disabled` | `boolean` | `false` | Disable trigger / open |
+| `open` | `boolean` | | Controlled open |
+| `defaultOpen` | `boolean` | | Uncontrolled initial |
+| `onOpenChange` | `(open) => void` | | Open change |
+| `visible` / `onVisibleChange` | | | Ant Design aliases |
+| `icon` | `ReactNode` | warning filled | Pass `null` to hide |
+| `arrow` | `boolean` | `true` | White arrow |
+| `children` | `ReactNode` | | Trigger (often `Button`) |
+| `className` | `string` | | Trigger class |
+
+## Variants (design)
+
+| Figma Placement | Prop |
+| --- | --- |
+| `top` / `top left` / `top right` | `top` / `topLeft` / `topRight` |
+| `bottom` / `bottom left` / `bottom right` | `bottom` / `bottomLeft` / `bottomRight` |
+| `left` / `left top` / `left bottom` | `left` / `leftTop` / `leftBottom` |
+| `right` / `right top` / `right bottom` | `right` / `rightTop` / `rightBottom` |
+
+Body: `#fff`, radius `2`, pad `16` · Arrow white · Button-Group Cancel/OK.
+
+## Accessibility
+
+- Built on Radix Popover (focus / dismiss primitives)
+- Trigger should be a focusable control (`Button`)
+- Warning icon is decorative (`aria-hidden`)
+
+## Related
+
+- `Popover` — general floating card
+- `Modal.confirm` — heavier full-mask confirm

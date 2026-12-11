@@ -1,0 +1,65 @@
+{
+  "sourcePage": "Card",
+  "sourceFile": "figma/card.json",
+  "componentSetId": "76005:84538",
+  "componentSetName": "Card",
+  "codePath": "src/components/ui/card.tsx",
+  "llmPath": "components/card/llm.txt",
+  "axes": {
+    "Size": {
+      "figma": "VARIANT",
+      "options": ["medium", "small"],
+      "prop": "size",
+      "map": { "medium": "default", "small": "small" }
+    },
+    "Bordered": {
+      "figma": "VARIANT",
+      "options": ["true", "false"],
+      "prop": "bordered"
+    },
+    "Head": {
+      "figma": "VARIANT",
+      "options": ["true", "false"],
+      "prop": "title / extra / tabList"
+    },
+    "Cover": {
+      "figma": "VARIANT",
+      "options": ["true", "false"],
+      "prop": "cover"
+    },
+    "Actions": {
+      "figma": "VARIANT",
+      "options": ["true", "false"],
+      "prop": "actions"
+    }
+  },
+  "relatedComponentSets": ["Card-Head"],
+  "relatedAxes": {
+    "Card-Head": {
+      "id": "76005:85019",
+      "Size": { "options": ["medium", "small"], "prop": "size" },
+      "Title": { "options": ["true", "false"], "prop": "title" },
+      "Extra": { "options": ["true", "false"], "prop": "extra" },
+      "Tabs": {
+        "options": ["none", "tabs-top", "card tab"],
+        "prop": "tabList"
+      }
+    }
+  },
+  "tokens": {
+    "radius": 2,
+    "bg": "#ffffff",
+    "border": "#f0f0f0",
+    "headTitleSize": 16,
+    "headPadding": { "default": [16, 24], "small": [8, 16] },
+    "bodyPadding": { "default": 24, "small": 16 },
+    "actionsHeight": 40,
+    "actionsPaddingY": 12
+  },
+  "textStats": {
+    "principles": 0,
+    "usage": 45
+  },
+  "variantCount": 32,
+  "notes": "Principles column absent on this page; llm.txt notes the gap. Figma Card stroke is #f0f0f0 (not #d9d9d9)."
+}

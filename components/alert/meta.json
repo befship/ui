@@ -1,0 +1,53 @@
+{
+  "sourcePage": "Alert",
+  "sourceFile": "figma/alert.json",
+  "componentSetId": "78837:88178",
+  "componentSetName": "Alert",
+  "codePath": "src/components/ui/alert.tsx",
+  "llmPath": "components/alert/llm.txt",
+  "axes": {
+    "Type": {
+      "figma": "VARIANT",
+      "options": ["error", "info", "success", "warning"],
+      "prop": "type"
+    },
+    "Description": {
+      "figma": "VARIANT",
+      "options": ["false", "true"],
+      "prop": "description"
+    },
+    "Icon": {
+      "figma": "VARIANT",
+      "options": ["True", "False"],
+      "prop": "showIcon"
+    },
+    "Close Btn": {
+      "figma": "VARIANT",
+      "options": ["True", "False"],
+      "prop": "closable"
+    },
+    "Custom": {
+      "figma": "VARIANT",
+      "options": ["False", "True"],
+      "prop": "action / closeText"
+    }
+  },
+  "tokens": {
+    "radius": 2,
+    "padding": { "x": 16, "y": 9 },
+    "title": { "fontSize": 16, "fontWeight": 400, "color": "rgba(0,0,0,0.85)" },
+    "description": { "fontSize": 14, "color": "rgba(0,0,0,0.65)" },
+    "types": {
+      "warning": { "bg": "#fffbe6", "border": "#ffe58f", "icon": "#faad14" },
+      "info": { "bg": "#e6f7ff", "border": "#91d5ff", "icon": "#1890ff" },
+      "success": { "bg": "#f6ffed", "border": "#b7eb8f", "icon": "#52c41a" },
+      "error": { "bg": "#fff2f0", "border": "#ffccc7", "icon": "#ff4d4f" }
+    }
+  },
+  "textStats": {
+    "principles": 0,
+    "usage": 56
+  },
+  "variantCount": 64,
+  "notes": "Principles column absent on this page; llm.txt notes the gap."
+}

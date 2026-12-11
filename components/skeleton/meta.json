@@ -1,0 +1,50 @@
+{
+  "sourcePage": "Skeleton",
+  "sourceFile": "figma/skeleton.json",
+  "componentSetId": null,
+  "componentSetName": null,
+  "codePath": "src/components/ui/skeleton.tsx",
+  "llmPath": "components/skeleton/llm.txt",
+  "axes": {
+    "active": {
+      "figma": "Usage",
+      "options": ["false", "true"],
+      "prop": "active"
+    },
+    "avatar": {
+      "figma": "Usage Complex",
+      "prop": "avatar"
+    },
+    "paragraph": {
+      "figma": "Usage",
+      "prop": "paragraph.rows"
+    },
+    "size": {
+      "figma": "Usage Size",
+      "options": ["large", "default", "small"],
+      "prop": "Skeleton.Button/Avatar/Input size"
+    },
+    "shape": {
+      "figma": "Usage Button/Avatar Shape",
+      "options": ["default", "round", "circle", "square"],
+      "prop": "shape"
+    }
+  },
+  "tokens": {
+    "placeholder": "#f2f2f2",
+    "shimmerMid": "#e6e6e6",
+    "radius": 2,
+    "animation": "skeleton-loading 1.4s ease infinite",
+    "sizes": {
+      "large": 40,
+      "default": 32,
+      "small": 24
+    }
+  },
+  "textStats": {
+    "principles": 0,
+    "usage": 33
+  },
+  "variantCount": 0,
+  "notes": "No COMPONENT_SET; Principles missing. Drafted from Usage sticker examples + Ant Design Skeleton API."
+}

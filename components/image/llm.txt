@@ -1,0 +1,118 @@
+# Image
+
+> Previewable image with placeholder and fault-tolerant fallback.
+
+**Source**: Ant Design Open Source kit · page `Image` (`figma/image.json`)
+**Import**: `import { Image } from "@/components/ui/image"`
+**Visual**: Ant Design kit · **API shape**: Ant Design Image / Image.PreviewGroup
+
+## Principles
+
+- Principles column is **missing** on this Figma page; guidance below comes from Usage + Components.
+
+## When to use
+
+- When you need to display pictures.
+- Display a placeholder while loading a large image, or show a fallback when loading fails.
+- Click the image to zoom in (preview lightbox).
+- Multiple images: use `Image.PreviewGroup` and switch with left / right controls.
+
+## Do & Don't
+
+| Do | Don't |
+| --- | --- |
+| Provide `fallback` for broken URLs | Leave failed loads as empty broken icons without fallback |
+| Use `placeholder` for progressive / large loads | Force preview when `preview={false}` is intentional |
+| Group related images with `PreviewGroup` | Reimplement a separate gallery without the shared preview |
+
+## Examples
+
+### Basic
+
+```tsx
+<Image
+  width={200}
+  src="https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png"
+/>
+```
+
+### Fault tolerant
+
+```tsx
+<Image
+  width={200}
+  src="error"
+  fallback="https://via.placeholder.com/200"
+/>
+```
+
+### Progressive loading / placeholder
+
+```tsx
+<Image
+  width={200}
+  src="https://example.com/large.png"
+  placeholder
+  ratio="16:9"
+/>
+```
+
+### Custom preview image
+
+```tsx
+<Image
+  width={200}
+  src="thumb.png"
+  preview={{ src: "full.png" }}
+/>
+```
+
+### Preview group
+
+```tsx
+<Image.PreviewGroup>
+  <Image width={100} src="a.png" />
+  <Image width={100} src="b.png" />
+</Image.PreviewGroup>
+```
+
+## API Reference
+
+### Image
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `src` | `string` | | Image URL |
+| `fallback` | `string` | | Shown when load fails |
+| `placeholder` | `ReactNode \| boolean` | | Loading placeholder (`#fafafa` kit bg) |
+| `ratio` | Figma Ratio union \| `custom` | `custom` | Aspect ratio from COMPONENT_SET |
+| `width` / `height` | `number \| string` | | Box size |
+| `preview` | `boolean \| { visible, onVisibleChange, src, mask, maskClassName }` | `true` | Lightbox; `false` disables |
+| `alt` | `string` | `""` | |
+| `wrapperClassName` | `string` | | |
+| `className` | `string` | | `<img>` class |
+
+### Image.PreviewGroup
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `items` | `Array<string \| { src }>` | | Explicit preview list |
+| `preview` | `{ visible, onVisibleChange }` | | Controlled group preview |
+| `children` | `ReactNode` | | Nested `Image`s |
+
+## Variants (design)
+
+| Figma | Prop / map |
+| --- | --- |
+| Image Ratio (13) | `ratio` (`1.618:1` … `5:2`, `custom`) |
+| Image Placeholder true\|false | `placeholder` |
+
+## Accessibility
+
+- Preview dialog uses `role="dialog"` + `aria-modal`; Escape closes.
+- Mask / open control should remain keyboard-activatable (`Enter` / `Space`).
+- Provide meaningful `alt` on the thumbnail image.
+
+## Related
+
+- `Empty` — empty-state illustration (different use case)

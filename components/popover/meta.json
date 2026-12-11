@@ -1,0 +1,58 @@
+{
+  "sourcePage": "Popover",
+  "sourceFile": "figma/popover.json",
+  "componentSetId": "101269:3",
+  "componentSetName": "Popover",
+  "codePath": "src/components/ui/popover.tsx",
+  "llmPath": "components/popover/llm.txt",
+  "axes": {
+    "Popover.Placement": {
+      "figma": "VARIANT",
+      "options": [
+        "bottom left",
+        "right",
+        "right bottom",
+        "top right",
+        "right top",
+        "bottom",
+        "left",
+        "left top",
+        "left bottom",
+        "top left",
+        "bottom right",
+        "top"
+      ],
+      "prop": "placement",
+      "map": {
+        "bottom left": "bottomLeft",
+        "right": "right",
+        "right bottom": "rightBottom",
+        "top right": "topRight",
+        "right top": "rightTop",
+        "bottom": "bottom",
+        "left": "left",
+        "left top": "leftTop",
+        "left bottom": "leftBottom",
+        "top left": "topLeft",
+        "bottom right": "bottomRight",
+        "top": "top"
+      }
+    }
+  },
+  "tokens": {
+    "bodyFill": "#ffffff",
+    "bodyRadius": 2,
+    "shadow": { "radius": 8, "color": "rgba(0,0,0,0.15)" },
+    "arrow": { "fill": "#ffffff", "approx": "11×6" },
+    "titlePadding": 16,
+    "contentPadding": { "x": 16, "y": 12 },
+    "fontSize": 14,
+    "lineHeight": 22
+  },
+  "textStats": {
+    "principles": 0,
+    "usage": 71
+  },
+  "variantCount": 12,
+  "notes": "Principles column absent; uses @radix-ui/react-popover."
+}

@@ -1,0 +1,37 @@
+{
+  "sourcePage": "Drawer",
+  "sourceFile": "figma/drawer.json",
+  "componentSetId": "151227:190188",
+  "componentSetName": "Drawer",
+  "codePath": "src/components/ui/drawer.tsx",
+  "llmPath": "components/drawer/llm.txt",
+  "axes": {
+    "Drawer.Placement": {
+      "figma": "VARIANT",
+      "options": ["Right/Left", "Top//Bottom"],
+      "prop": "placement",
+      "map": {
+        "Right/Left": ["right", "left"],
+        "Top//Bottom": ["top", "bottom"]
+      }
+    }
+  },
+  "tokens": {
+    "headerFill": "#ffffff",
+    "headerPadding": { "x": 24, "y": 16 },
+    "headerHeight": 64,
+    "closeSize": 16,
+    "bodyPadding": 24,
+    "footerPadding": { "x": 24, "y": 16 },
+    "footerHeight": 64,
+    "sideWidth": 378,
+    "topBottomHeight": 378,
+    "mask": "rgba(0,0,0,0.45)"
+  },
+  "textStats": {
+    "principles": 0,
+    "usage": 31
+  },
+  "variantCount": 2,
+  "notes": "Portal + slide overlay (no @radix-ui/react-dialog). Placement expands Figma Right/Left and Top/Bottom into four props."
+}

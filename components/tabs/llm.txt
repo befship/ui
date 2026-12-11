@@ -1,0 +1,149 @@
+# Tabs
+
+> Tabs make it easy to switch between different views.
+
+**Source**: Ant Design Open Source kit · page `Tabs` (`figma/tabs.json`)
+**Import**: `import { Tabs } from "@/components/ui/tabs"`
+**Visual**: Ant Design kit · **API shape**: Ant Design Tabs / shadcn-like
+
+## Principles
+
+- Principles column is **missing** on this Figma page; guidance below comes from Usage + Components.
+
+## When to use
+
+- Ant Design has 3 types of Tabs for different situations.
+- **Card Tabs**: for managing too many closeable views (`type="card"` / `editable-card`).
+- **Normal Tabs** (line): for functional aspects of a page (`type="line"`).
+- **Radio.Button**: for secondary tabs (compose with Radio — not part of this component).
+
+## Do & Don't
+
+| Do | Don't |
+| --- | --- |
+| Use `centered` when the bar should be centered | Invent a separate “fill height” prop unless you need CSS height stretch |
+| Prefer `items` for data-driven tabs | Reimplement overflow as custom pagination when basic scroll is enough |
+| Use `type="editable-card"` + `onEdit` for closable/add | Treat Figma Hovered/Selected as props (they are CSS / `activeKey`) |
+
+## Examples
+
+### Basic
+
+```tsx
+<Tabs
+  defaultActiveKey="1"
+  items={[
+    { key: "1", label: "Tab 1", children: "Content of Tab Pane 1" },
+    { key: "2", label: "Tab 2", children: "Content of Tab Pane 2" },
+    { key: "3", label: "Tab 3", children: "Content of Tab Pane 3" },
+  ]}
+/>
+```
+
+### Disabled / Centered / Icon
+
+```tsx
+<Tabs
+  centered
+  items={[
+    { key: "1", label: "Tab 1", children: "…" },
+    { key: "2", label: "Tab 2", disabled: true, children: "…" },
+    {
+      key: "3",
+      icon: <Icon name="apple" />,
+      label: "Tab 3",
+      children: "…",
+    },
+  ]}
+/>
+```
+
+### Slide (overflow)
+
+```tsx
+<Tabs
+  defaultActiveKey="1"
+  items={Array.from({ length: 10 }, (_, i) => ({
+    key: String(i + 1),
+    label: `Tab ${i + 1}`,
+    children: `Content of tab ${i + 1}`,
+  }))}
+/>
+```
+
+### Extra / Card / Editable
+
+```tsx
+<Tabs tabBarExtraContent={<a>Extra Action</a>} items={[…]} />
+<Tabs type="card" items={[…]} />
+<Tabs
+  type="editable-card"
+  hideAdd={false}
+  onEdit={(key, action) => { /* add | remove */ }}
+  items={[…]}
+/>
+```
+
+### TabPane composition
+
+```tsx
+<Tabs defaultActiveKey="1">
+  <Tabs.TabPane tab="Tab 1" key="1">Content 1</Tabs.TabPane>
+  <Tabs.TabPane tab="Tab 2" key="2">Content 2</Tabs.TabPane>
+</Tabs>
+```
+
+## API Reference
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `type` | `line \| card \| editable-card` | `line` | Line vs card; editable adds close/add |
+| `size` | `small \| middle \| large` | `middle` | Figma Size small\|medium\|large |
+| `tabPosition` | `top \| left \| right \| bottom` | `top` | Tabs/Top vs Tabs/Left (+ bottom/right) |
+| `centered` | `boolean` | `false` | Figma Centered |
+| `items` | `TabItemType[]` | | Preferred data API |
+| `activeKey` | `string` | | Controlled key |
+| `defaultActiveKey` | `string` | first enabled | Uncontrolled |
+| `onChange` | `(key) => void` | | Active change |
+| `onEdit` | `(key\|event, "add"\|"remove") => void` | | editable-card |
+| `tabBarExtraContent` | `ReactNode \| { left?, right? }` | | Figma Extra |
+| `hideAdd` | `boolean` | `false` | Hide add button |
+| `destroyInactiveTabPane` | `boolean` | `false` | Unmount inactive panes |
+| `className` | `string` | | |
+
+### TabItemType / TabPane
+
+| Prop | Type | Description |
+| --- | --- | --- |
+| `key` | `string` | Required |
+| `label` / `tab` | `ReactNode` | Tab title |
+| `children` | `ReactNode` | Pane content |
+| `disabled` | `boolean` | Figma Disabled |
+| `icon` | `ReactNode` | Figma Icon |
+| `closable` | `boolean` | Per-tab close (editable-card) |
+
+## Variants (design)
+
+| Figma | Prop / map |
+| --- | --- |
+| Tabs/Top Centered | `centered` |
+| Tabs/Top Overflow | scroll on tab list |
+| Tabs/Top Extra | `tabBarExtraContent` |
+| Tabs/Card Size / Closable / Add | `size` / `closable` / `editable-card` |
+| Tabs/Left Overflow / Extra | `tabPosition="left"` |
+| Components/Tab Size medium\|large\|small | `size` middle\|large\|small |
+| Components/Tab Selected / Hovered / Disabled | `activeKey` / CSS / `disabled` |
+| Components/Card-Tab/Item | `type="card"` styles |
+| Components/Card-Tab/Add | add button when editable |
+
+## Accessibility
+
+- Tablist uses `role="tablist"` / `role="tab"` / `role="tabpanel"` with `aria-selected`.
+- Disabled tabs use native `disabled`.
+- Close / add controls expose `aria-label`.
+- Line type ink bar is decorative (`aria-hidden`).
+
+## Related
+
+- `Radio` — secondary tab pattern mentioned in Usage (Radio.Button)
+- `Card` — card head can embed a lightweight tab strip via `tabList`

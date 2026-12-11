@@ -1,0 +1,107 @@
+# Message
+
+> Display global messages as feedback in response to user operations.
+
+**Source**: Ant Design Open Source kit · page `Message` (`figma/message.json`)
+**Import**: `import { message } from "@/components/ui/message"`
+**Visual**: Ant Design kit · **API shape**: Ant Design message / shadcn-like
+
+## Principles
+
+- Principles column is **missing** on this Figma page; guidance below comes from Usage + Components.
+
+## When to use
+
+- To provide feedback such as success, warning, error etc.
+- A message is displayed at top and center and will be dismissed automatically, as a non-interrupting light-weighted prompt.
+
+## Do & Don't
+
+| Do | Don't |
+| --- | --- |
+| Use short content for toasts | Put long forms or multi-step UI inside Message |
+| Prefer `useMessage()` + `contextHolder` under React 18 concurrent roots | Rely only on static `message.*` when you need ConfigProvider-like isolation |
+| Pass `key` to update sequential / loading content | Stack unlimited messages without `maxCount` in dense flows |
+
+## Examples
+
+### Normal prompt
+
+```tsx
+message.info("This is a normal message")
+```
+
+### Other types
+
+```tsx
+message.success("This is a success message")
+message.error("This is an error message")
+message.warning("This is a warning message")
+```
+
+### Duration / Loading
+
+```tsx
+message.success("This is a prompt message for success, and it will disappear in 10 seconds", 10)
+message.loading("Action in progress..", 2.5).then(() => message.success("Loading finished"))
+```
+
+### Update with key / Hook
+
+```tsx
+message.open({ type: "loading", content: "Loading...", key: "updatable", duration: 0 })
+message.open({ type: "success", content: "Loaded!", key: "updatable", duration: 2 })
+
+const [api, contextHolder] = message.useMessage()
+return (
+  <>
+    {contextHolder}
+    <button onClick={() => api.success("ok")}>OK</button>
+  </>
+)
+```
+
+## API Reference
+
+### message methods
+
+| Method | Description |
+| --- | --- |
+| `message.success(content, duration?, onClose?)` | Success toast |
+| `message.error(...)` | Error toast |
+| `message.info(...)` | Info toast |
+| `message.warning(...)` | Warning toast |
+| `message.loading(...)` | Loading toast |
+| `message.open(config)` | Open with `{ type, content, duration, icon, key, onClose, className, style }` |
+| `message.destroy(key?)` | Destroy one or all |
+| `message.config({ top, duration, maxCount, getContainer })` | Global defaults |
+| `message.useMessage()` | `[api, contextHolder]` |
+
+### open config
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `type` | `success \| error \| info \| warning \| loading` | | Figma Type |
+| `content` | `ReactNode` | | Message text |
+| `duration` | `number` | `3` | Seconds; `0` = persist |
+| `icon` | `ReactNode` | | Custom icon |
+| `key` | `Key` | | Update / replace |
+| `onClose` | `() => void` | | After close |
+| `className` | `string` | | |
+| `style` | `CSSProperties` | | |
+
+## Variants (design)
+
+| Figma | Prop / map |
+| --- | --- |
+| Type error\|info\|loading\|success\|warning | `type` |
+
+## Accessibility
+
+- Holder uses `role="region"` + `aria-live="polite"`; items use `role="alert"`.
+- Keep content concise for screen-reader announcements.
+
+## Related
+
+- `Alert` — persistent inline feedback
+- `Notification` — richer corner notifications

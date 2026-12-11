@@ -1,0 +1,139 @@
+# Descriptions
+
+> Display multiple read-only fields in groups — commonly on details pages.
+
+**Source**: Ant Design Open Source kit · page `Descriptions` (`figma/description.json`)
+**Import**: `import { Descriptions } from "@/components/ui/descriptions"`
+**Visual**: Ant Design kit · **API shape**: Ant Design Descriptions / shadcn-like
+
+## Principles
+
+- Principles column is **missing** on this Figma page; guidance below comes from Usage + Components.
+
+## When to use
+
+- Commonly displayed on the details page.
+- Group related read-only fields (user info, billing, config, …).
+
+## Do & Don't
+
+| Do | Don't |
+| --- | --- |
+| Use `bordered` for table-like label/content cells | Invent sizes outside `default` / `middle` / `small` |
+| Map Figma Size large\|medium\|small → `default`\|`middle`\|`small` | Pass responsive `column` objects (simplified to `number`) |
+| Span wide fields with `Descriptions.Item span` | Forget `colon={false}` when labels should omit `:` |
+
+## Examples
+
+### Basic
+
+```tsx
+<Descriptions title="User Info">
+  <Descriptions.Item label="UserName">Zhou Maomao</Descriptions.Item>
+  <Descriptions.Item label="Telephone">1810000000</Descriptions.Item>
+  <Descriptions.Item label="Live">Hangzhou, Zhejiang</Descriptions.Item>
+  <Descriptions.Item label="Remark">empty</Descriptions.Item>
+  <Descriptions.Item label="Address">
+    No. 18, Wantang Road, Xihu District, Hangzhou, Zhejiang, China
+  </Descriptions.Item>
+</Descriptions>
+```
+
+### Border
+
+```tsx
+<Descriptions title="User Info" bordered>
+  <Descriptions.Item label="Product">Cloud Database</Descriptions.Item>
+  <Descriptions.Item label="Billing Mode">Prepaid</Descriptions.Item>
+  <Descriptions.Item label="Automatic Renewal">YES</Descriptions.Item>
+</Descriptions>
+```
+
+### Custom size
+
+```tsx
+<Descriptions
+  title="Custom Size"
+  bordered
+  size="small"
+  extra={<Button size="sm">Edit</Button>}
+>
+  <Descriptions.Item label="Product">Cloud Database</Descriptions.Item>
+  <Descriptions.Item label="Billing">Prepaid</Descriptions.Item>
+</Descriptions>
+```
+
+### Vertical / vertical border
+
+```tsx
+<Descriptions title="User Info" layout="vertical">
+  <Descriptions.Item label="UserName">Zhou Maomao</Descriptions.Item>
+  <Descriptions.Item label="Telephone">1810000000</Descriptions.Item>
+</Descriptions>
+
+<Descriptions title="User Info" layout="vertical" bordered>
+  <Descriptions.Item label="Product">Cloud Database</Descriptions.Item>
+</Descriptions>
+```
+
+### Column span
+
+```tsx
+<Descriptions bordered column={3}>
+  <Descriptions.Item label="Product">Cloud Database</Descriptions.Item>
+  <Descriptions.Item label="Billing" span={2}>
+    Prepaid
+  </Descriptions.Item>
+  <Descriptions.Item label="Config Info" span={3}>
+    Data disk type: MongoDB…
+  </Descriptions.Item>
+</Descriptions>
+```
+
+## API Reference
+
+### Descriptions
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `title` | `ReactNode` | | Header title (Figma Title) |
+| `extra` | `ReactNode` | | Right-side actions (Figma Extra) |
+| `bordered` | `boolean` | `false` | Table-like bordered layout |
+| `column` | `number` | `3` | Columns per row |
+| `size` | `default \| middle \| small` | `default` | Figma large\|medium\|small |
+| `layout` | `horizontal \| vertical` | `horizontal` | Label placement |
+| `colon` | `boolean` | `true` | Append `:` after label (non-bordered) |
+| `className` | `string` | | |
+| `children` | `Descriptions.Item` | | |
+
+### Descriptions.Item
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `label` | `ReactNode` | | Field label |
+| `span` | `number` | `1` | Column span |
+| `labelStyle` | `CSSProperties` | | |
+| `contentStyle` | `CSSProperties` | | |
+| `children` | `ReactNode` | | Field content |
+| `className` | `string` | | |
+
+## Variants (design)
+
+| Figma | Prop / map |
+| --- | --- |
+| Layout horizontal\|vertical | `layout` |
+| Size large\|medium\|small | `size` `default`\|`middle`\|`small` |
+| Title true\|false | `title` prop |
+| Extra true\|false | `extra` prop |
+| Bordered true\|false | `bordered` |
+| Descriptions(Col-Span) / Col\* | `Descriptions.Item span` |
+
+## Accessibility
+
+- Prefer semantic table markup when `bordered` (implemented as `<table>`)
+- Title is visual heading text; wrap page-level headings outside when needed
+- Extra actions must be keyboard-accessible controls
+
+## Related
+
+- `Descriptions(Col-Span)` + `Components/Row` / `Components/Col*` sticker sets on the same page (span helpers)

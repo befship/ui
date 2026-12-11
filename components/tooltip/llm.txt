@@ -1,0 +1,101 @@
+# Tooltip
+
+> A simple text popup tip shown on mouse enter / focus.
+
+**Source**: Ant Design Open Source kit · page `Tooltip` (`figma/tooltip.json`)
+**Import**: `import { Tooltip } from "@/components/ui/tooltip"`
+**Visual**: Ant Design kit · **API shape**: Ant Design Tooltip (portal; no `@radix-ui/react-tooltip`)
+
+## Principles
+
+- Principles column is **missing** on this Figma page; guidance below comes from Usage + Components.
+
+## When to use
+
+- Explain a button, text, or operation — often instead of the native `title` attribute.
+- Keep content short: Tooltip does **not** support complex text or operations (use Popover for that).
+- Shown on mouse enter; hidden on mouse leave (default). Also supports focus / click triggers.
+
+## Do & Don't
+
+| Do | Don't |
+| --- | --- |
+| Use for brief explanatory tips | Put links, forms, or dense content in Tooltip |
+| Prefer Tooltip over native `title` for styled tips | Use Tooltip when Popover actions are needed |
+
+## Examples
+
+### Basic
+
+```tsx
+<Tooltip title="prompt text">
+  <Button>Hover</Button>
+</Tooltip>
+```
+
+### Placement (12)
+
+```tsx
+<Tooltip title="prompt" placement="topLeft">
+  <Button>TL</Button>
+</Tooltip>
+<Tooltip title="prompt" placement="leftTop">
+  <Button>LT</Button>
+</Tooltip>
+```
+
+### Arrow point at center
+
+```tsx
+<Tooltip title="prompt" arrow={{ pointAtCenter: true }}>
+  <Button>Arrow center</Button>
+</Tooltip>
+```
+
+### Color
+
+```tsx
+<Tooltip title="prompt" color="pink">
+  <Button>Pink</Button>
+</Tooltip>
+<Tooltip title="prompt" color="#f50">
+  <Button>Custom</Button>
+</Tooltip>
+```
+
+## API Reference
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `title` | `ReactNode` | | Tooltip content |
+| `placement` | `top \| topLeft \| topRight \| bottom \| bottomLeft \| bottomRight \| left \| leftTop \| leftBottom \| right \| rightTop \| rightBottom` | `top` | Figma Direction + Usage 12 placements |
+| `color` | `string` | | Preset (pink, red, …) or CSS color |
+| `arrow` | `boolean \| { pointAtCenter?: boolean }` | `true` | Arrow; pointAtCenter from Usage |
+| `trigger` | `Array<"hover" \| "focus" \| "click">` | `["hover","focus"]` | |
+| `open` | `boolean` | | Controlled visibility |
+| `defaultOpen` | `boolean` | `false` | |
+| `onOpenChange` | `(open: boolean) => void` | | |
+| `mouseEnterDelay` | `number` | `0.1` | Seconds |
+| `mouseLeaveDelay` | `number` | `0.1` | Seconds |
+| `destroyTooltipOnHide` | `boolean` | `true` | Unmount when hidden |
+| `overlayClassName` | `string` | | Class on tip body |
+| `children` | `ReactNode` | | Trigger |
+| `className` | `string` | | Wrapper |
+
+## Variants (design)
+
+| Figma | Prop / map |
+| --- | --- |
+| Tooltip Direction (8) | `placement` top / bottom / left / right / topLeft / topRight / bottomLeft / bottomRight |
+| Usage Placement (12) | also `leftTop` / `leftBottom` / `rightTop` / `rightBottom` |
+| Tooltip With Color | `color` presets (Pink…Lime; Vocano → volcano) |
+
+## Accessibility
+
+- Tip uses `role="tooltip"`.
+- Default triggers include `focus` so keyboard users can reveal tips.
+- Prefer visible text; do not rely on Tooltip alone for critical instructions.
+
+## Related
+
+- `Popover` — floating card with title, richer content, and actions

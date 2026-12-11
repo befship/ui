@@ -1,0 +1,92 @@
+# Progress
+
+> Display the current progress of an operation flow.
+
+**Source**: Ant Design Open Source kit · page `Progress` (`figma/progress.json`)
+**Import**: `import { Progress } from "@/components/ui/progress"`
+**Visual**: Ant Design kit · **API shape**: Ant Design Progress / shadcn-like
+
+## Principles
+
+- Principles column is **missing** on this Figma page; guidance below comes from Usage.
+
+## When to use
+
+- When an operation takes a long time — show current progress and status.
+- When an operation interrupts the UI or runs in the background for more than ~2 seconds.
+- When you need to display completion percentage.
+
+## Do & Don't
+
+| Do | Don't |
+| --- | --- |
+| Use mini (`size="small"`) in narrow layouts | Leave percent text when space is too tight — set `showInfo={false}` |
+| Prefer `status="exception"` for failures | Invent stroke colors outside brand / status tokens without need |
+
+## Examples
+
+### Line
+
+```tsx
+<Progress percent={30} />
+<Progress percent={50} status="active" />
+<Progress percent={70} status="exception" />
+<Progress percent={100} />
+```
+
+### Mini / Circle / Dashboard
+
+```tsx
+<Progress percent={50} size="small" />
+<Progress type="circle" percent={75} />
+<Progress type="dashboard" percent={75} />
+```
+
+### Format / Steps / Success segment
+
+```tsx
+<Progress percent={50} format={(p) => `${p} Days`} />
+<Progress percent={60} steps={5} />
+<Progress percent={60} success={{ percent: 30 }} />
+```
+
+## API Reference
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `percent` | `number` | `0` | Figma Value % |
+| `type` | `line \| circle \| dashboard` | `line` | Usage types |
+| `status` | `normal \| exception \| active \| success` | auto | Status color / icons |
+| `size` | `default \| small \| number` | `default` | Line mini / circle width |
+| `showInfo` | `boolean` | `true` | Trailing / center info |
+| `strokeColor` | `string \| Record<string,string>` | status color | Progress stroke |
+| `strokeLinecap` | `round \| butt \| square` | `round` | Caps |
+| `strokeWidth` | `number` | 8 / 6 | Line thickness |
+| `trailColor` | `string` | `#f5f5f5` | Track |
+| `format` | `(percent?, successPercent?) => ReactNode` | `` `${p}%` `` | Info text |
+| `steps` | `number` | | Step line mode |
+| `success` | `{ percent?, strokeColor? }` | | Success segment |
+| `gapDegree` | `number` | `75` (dashboard) | Dashboard gap |
+| `gapPosition` | `top \| bottom \| left \| right` | `bottom` | Gap position |
+| `className` | `string` | | |
+
+## Variants (design)
+
+| Figma / Usage | Prop / map |
+| --- | --- |
+| Progress-Line Value % | `percent` |
+| Progress-Line-Mini | `size="small"` (track h6, info 12px) |
+| Track `#f5f5f5` radius 100 height 8 | trail |
+| Default stroke `#1890ff` | `status=normal/active` |
+| Success `#52c41a` / Exception `#ff4d4f` | `status` |
+| Circle / Dashboard / Steps | `type` / `steps` |
+
+## Accessibility
+
+- Root uses `role="progressbar"` with `aria-valuenow/min/max`
+- Exception / success may show icon instead of percent text
+
+## Related
+
+- Spin (indeterminate)
+- Skeleton (layout placeholder)

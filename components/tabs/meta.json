@@ -1,0 +1,151 @@
+{
+  "sourcePage": "Tabs",
+  "sourceFile": "figma/tabs.json",
+  "componentSetId": "75992:85241",
+  "componentSetName": "Tabs/Top",
+  "relatedComponentSets": [
+    {
+      "id": "75575:0",
+      "name": "Tabs/Card"
+    },
+    {
+      "id": "121356:178254",
+      "name": "Tabs/Left"
+    },
+    {
+      "id": "76030:3",
+      "name": "Components/Tab"
+    },
+    {
+      "id": "121356:177245",
+      "name": "Components/Tab-Vertical"
+    },
+    {
+      "id": "75700:81874",
+      "name": "Components/Card-Tab/Item"
+    },
+    {
+      "id": "121227:188811",
+      "name": "_components/Card-Tab/Add"
+    },
+    {
+      "id": "75978:5979",
+      "name": "Components/Tabs-Top"
+    },
+    {
+      "id": "121356:176016",
+      "name": "Components/Tabs-Left"
+    }
+  ],
+  "codePath": "src/components/ui/tabs.tsx",
+  "llmPath": "components/tabs/llm.txt",
+  "axes": {
+    "Tabs/Top.Centered": {
+      "figma": "VARIANT",
+      "options": ["true", "false"],
+      "prop": "centered"
+    },
+    "Tabs/Top.Fill Height": {
+      "figma": "VARIANT",
+      "options": ["true", "false"],
+      "prop": "className / CSS height",
+      "map": "not a dedicated prop; stretch via layout"
+    },
+    "Tabs/Top.Overflow": {
+      "figma": "VARIANT",
+      "options": ["true", "false"],
+      "map": "overflow scroll on tab list"
+    },
+    "Tabs/Top.Icon": {
+      "figma": "VARIANT",
+      "options": ["true", "false"],
+      "prop": "items[].icon"
+    },
+    "Tabs/Top.Extra": {
+      "figma": "VARIANT",
+      "options": ["true", "false"],
+      "prop": "tabBarExtraContent"
+    },
+    "Tabs/Card.Size": {
+      "figma": "VARIANT",
+      "options": ["medium", "large", "small"],
+      "prop": "size",
+      "map": { "medium": "middle", "large": "large", "small": "small" }
+    },
+    "Tabs/Card.Closable": {
+      "figma": "VARIANT",
+      "options": ["true", "false"],
+      "prop": "type editable-card / items[].closable"
+    },
+    "Tabs/Card.Add": {
+      "figma": "VARIANT",
+      "options": ["true", "false"],
+      "prop": "hideAdd (inverse) + onEdit add"
+    },
+    "Tabs/Left.Overflow": {
+      "figma": "VARIANT",
+      "options": ["true", "false"],
+      "prop": "tabPosition left + scroll"
+    },
+    "Components/Tab.Size": {
+      "figma": "VARIANT",
+      "options": ["medium", "large", "small"],
+      "prop": "size",
+      "map": { "medium": "middle", "large": "large", "small": "small" }
+    },
+    "Components/Tab.Selected": {
+      "figma": "VARIANT",
+      "options": ["true", "false"],
+      "map": "activeKey"
+    },
+    "Components/Tab.Hovered": {
+      "figma": "VARIANT",
+      "options": ["true", "false"],
+      "map": "CSS :hover"
+    },
+    "Components/Tab.Disabled": {
+      "figma": "VARIANT",
+      "options": ["true", "false"],
+      "prop": "items[].disabled"
+    },
+    "Components/Tab.Icon": {
+      "figma": "VARIANT",
+      "options": ["true", "false"],
+      "prop": "items[].icon"
+    },
+    "Components/Tab.Badge": {
+      "figma": "VARIANT",
+      "options": ["true", "false"],
+      "map": "compose Badge in label"
+    }
+  },
+  "tokens": {
+    "line": {
+      "small": { "paddingY": 8, "fontSize": 14, "lineHeight": 22, "heightApprox": 38 },
+      "middle": { "paddingY": 12, "fontSize": 14, "lineHeight": 22, "heightApprox": 46 },
+      "large": { "paddingY": 16, "fontSize": 16, "lineHeight": 24, "heightApprox": 56 },
+      "inkBar": { "color": "#1890ff", "thickness": 2 },
+      "navBorder": "#f0f0f0",
+      "gapHorizontal": 32
+    },
+    "card": {
+      "small": { "paddingX": 16, "paddingY": 7, "height": 36, "fontSize": 14 },
+      "middle": { "paddingX": 16, "paddingY": 9, "height": 40, "fontSize": 14 },
+      "large": { "paddingX": 16, "paddingY": 8, "height": 40, "fontSize": 16 },
+      "unselected": { "bg": "#fafafa", "border": "#f0f0f0" },
+      "selected": { "bg": "#ffffff" },
+      "radius": 2
+    },
+    "vertical": {
+      "medium": { "paddingX": 24, "paddingY": 8 },
+      "large": { "paddingX": 24, "paddingTop": 9, "paddingBottom": 8 }
+    },
+    "add": { "paddingX": 16, "paddingY": 9, "bg": "#fafafa", "border": "#f0f0f0" }
+  },
+  "textStats": {
+    "principles": 0,
+    "usage": 83
+  },
+  "variantCount": 64,
+  "notes": "Principles column absent; Legacy COMPONENT_SETs ignored. Fill Height mapped to layout CSS only."
+}

@@ -1,0 +1,73 @@
+{
+  "sourcePage": "Segmented",
+  "sourceFile": "figma/segmented.json",
+  "componentSetId": "155207:157716",
+  "componentSetName": "Segmented-Item",
+  "relatedComponentSets": [
+    {
+      "id": "155207:159342",
+      "name": "Segmented-Group"
+    }
+  ],
+  "codePath": "src/components/ui/segmented.tsx",
+  "llmPath": "components/segmented/llm.txt",
+  "axes": {
+    "Segmented-Item.Selected": {
+      "figma": "VARIANT",
+      "options": ["false", "true"],
+      "prop": "value / selected state"
+    },
+    "Segmented-Item.Disabled": {
+      "figma": "VARIANT",
+      "options": ["true", "false"],
+      "prop": "disabled / option.disabled"
+    },
+    "Segmented-Item.Size": {
+      "figma": "VARIANT",
+      "options": ["medium", "small", "large"],
+      "prop": "size",
+      "map": { "medium": "middle", "small": "small", "large": "large" }
+    },
+    "Segmented-Item.Icon": {
+      "figma": "BOOLEAN",
+      "prop": "option.icon"
+    },
+    "Segmented-Group.Size": {
+      "figma": "VARIANT",
+      "options": ["medium", "large", "small"],
+      "prop": "size"
+    },
+    "Segmented-Group.Icon": {
+      "figma": "VARIANT",
+      "options": ["false", "true"],
+      "prop": "option.icon"
+    }
+  },
+  "tokens": {
+    "track": {
+      "fill": "rgba(0,0,0,0.06)",
+      "radius": 2,
+      "padding": 2
+    },
+    "item": {
+      "selectedBg": "#ffffff",
+      "selectedFg": "#262626",
+      "unselectedFg": "rgba(0,0,0,0.65)",
+      "radius": 2,
+      "shadow": "0 2px 8px rgba(0,0,0,0.05)",
+      "fontSize": 14,
+      "lineHeight": 22
+    },
+    "sizes": {
+      "small": { "height": 22, "padX": 7 },
+      "middle": { "height": 28, "padX": 11, "padY": 3 },
+      "large": { "height": 36, "padX": 11, "padY": 7 }
+    }
+  },
+  "textStats": {
+    "principles": 0,
+    "usage": 96
+  },
+  "variantCount": 15,
+  "notes": "Principles column absent; llm.txt notes the gap. Figma medium maps to Ant Design size middle."
+}

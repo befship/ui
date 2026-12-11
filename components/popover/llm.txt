@@ -1,0 +1,105 @@
+# Popover
+
+> The floating card popped by clicking or hovering.
+
+**Source**: Ant Design Open Source kit · page `Popover` (`figma/popover.json`)
+**Import**: `import { Popover } from "@/components/ui/popover"`
+**Visual**: Ant Design kit · **API shape**: Ant Design Popover + Radix Popover
+
+## Principles
+
+- Principles column is **missing** on this Figma page; guidance below comes from Usage + Components.
+
+## When to use
+
+- A simple popup menu for extra information or operations.
+- Compared with Tooltip, Popover can also provide action elements like links and buttons.
+
+## Do & Don't
+
+| Do | Don't |
+| --- | --- |
+| Use for richer content / actions | Use Popover for a single short tip (prefer Tooltip) |
+| Pick one of the 12 placements for the card | Rely on Tooltip when buttons/links are required |
+
+## Examples
+
+### Basic
+
+```tsx
+<Popover content="Card content" title="Title">
+  <Button>Hover me</Button>
+</Popover>
+```
+
+### Three ways to trigger
+
+```tsx
+<Popover content="content" trigger="hover">
+  <Button>Hover me</Button>
+</Popover>
+<Popover content="content" trigger="focus">
+  <Button>Focus me</Button>
+</Popover>
+<Popover content="content" trigger="click">
+  <Button>Click me</Button>
+</Popover>
+```
+
+### Placement (12)
+
+```tsx
+<Popover content="content" title="Title" placement="topLeft">
+  <Button>TL</Button>
+</Popover>
+```
+
+### Controlled
+
+```tsx
+<Popover
+  content={<a onClick={() => setOpen(false)}>Close</a>}
+  title="Title"
+  trigger="click"
+  open={open}
+  onOpenChange={setOpen}
+>
+  <Button>Click me</Button>
+</Popover>
+```
+
+## API Reference
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `content` | `ReactNode` | | Card body (pad 16×12) |
+| `title` | `ReactNode` | | Card-Head (pad 16) |
+| `placement` | `top \| topLeft \| topRight \| bottom \| bottomLeft \| bottomRight \| left \| leftTop \| leftBottom \| right \| rightTop \| rightBottom` | `top` | Figma Placement (12) |
+| `trigger` | `hover \| click \| focus \| Array<…>` | `hover` | Usage trigger modes |
+| `open` | `boolean` | | Controlled open |
+| `defaultOpen` | `boolean` | | |
+| `onOpenChange` | `(open: boolean) => void` | | |
+| `visible` | `boolean` | | Alias of `open` |
+| `onVisibleChange` | `(open: boolean) => void` | | Alias of `onOpenChange` |
+| `arrow` | `boolean` | `true` | White arrow |
+| `disabled` | `boolean` | `false` | |
+| `contentClassName` | `string` | | |
+| `className` | `string` | | Trigger class |
+| `children` | `ReactNode` | | Trigger |
+
+## Variants (design)
+
+| Figma | Prop / map |
+| --- | --- |
+| Popover Placement (12) | `placement` camelCase (`bottom left` → `bottomLeft`, `left top` → `leftTop`, …) |
+
+## Accessibility
+
+- Built on Radix Popover (focus scope / dismiss for click mode).
+- Hover / focus modes skip auto-focus into the card to match Ant Design tip behavior.
+- Prefer `trigger="click"` when the card contains interactive controls.
+
+## Related
+
+- `Tooltip` — short text tip without actions
+- Radix primitives: `PopoverRoot`, `PopoverTrigger`, `PopoverContent`, `PopoverClose`

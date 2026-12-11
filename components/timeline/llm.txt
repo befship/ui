@@ -1,0 +1,130 @@
+# Timeline
+
+> Vertical display timeline.
+
+**Source**: Ant Design Open Source kit · page `Timeline` (`figma/timeline.json`)
+**Import**: `import { Timeline } from "@/components/ui/timeline"`
+**Visual**: Ant Design kit · **API shape**: Ant Design Timeline / shadcn-like
+
+## Principles
+
+- Principles column is **missing** on this Figma page; guidance below comes from Usage + Components.
+
+## When to use
+
+- When a series of information needs to be ordered by time (ascending or descending).
+- When you need a timeline to make a visual connection.
+
+## Do & Don't
+
+| Do | Don't |
+| --- | --- |
+| Use `color` green/red/blue/gray for status meaning | Invent head colors outside Usage semantics |
+| Put a `pending` ghost node when the series is ongoing | Leave an unfinished process without a trailing cue |
+| Prefer `items` or `Timeline.Item` children consistently | Mix conflicting `mode` + per-item `position` without alternate |
+
+## Examples
+
+### Basic
+
+```tsx
+<Timeline>
+  <Timeline.Item>Create a services site 2015-09-01</Timeline.Item>
+  <Timeline.Item>Solve initial network problems 2015-09-01</Timeline.Item>
+  <Timeline.Item>Technical testing 2015-09-01</Timeline.Item>
+  <Timeline.Item>Network problems being solved 2015-09-01</Timeline.Item>
+</Timeline>
+```
+
+### Color
+
+```tsx
+<Timeline>
+  <Timeline.Item color="green">Create a services site 2015-09-01</Timeline.Item>
+  <Timeline.Item color="green">Solve initial network problems 2015-09-01</Timeline.Item>
+  <Timeline.Item color="red">
+    <p>Solve initial network problems 1</p>
+    <p>Solve initial network problems 2</p>
+  </Timeline.Item>
+  <Timeline.Item>Technical testing 2015-09-01</Timeline.Item>
+  <Timeline.Item color="gray">Technical testing 2015-09-01</Timeline.Item>
+</Timeline>
+```
+
+### Pending / Reverse
+
+```tsx
+<Timeline pending="Recording..." pendingDot={<Icon name="loading" spin />} reverse>
+  <Timeline.Item>Create a services site 2015-09-01</Timeline.Item>
+  <Timeline.Item>Solve initial network problems 2015-09-01</Timeline.Item>
+</Timeline>
+```
+
+### Mode
+
+```tsx
+<Timeline mode="alternate">
+  <Timeline.Item>left content</Timeline.Item>
+  <Timeline.Item>right content</Timeline.Item>
+</Timeline>
+<Timeline mode="right">
+  <Timeline.Item>right-aligned content</Timeline.Item>
+</Timeline>
+```
+
+### Custom dot / items API
+
+```tsx
+<Timeline
+  items={[
+    { children: "Create site", color: "green" },
+    { children: "Custom dot", dot: <Icon name="clock-circle" /> },
+  ]}
+/>
+```
+
+## API Reference
+
+### Timeline
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `mode` | `left \| right \| alternate` | `left` | Figma Mode |
+| `pending` | `boolean \| ReactNode` | `false` | Ghost last node |
+| `pendingDot` | `ReactNode` | loading Icon | Pending head |
+| `reverse` | `boolean` | `false` | Reverse nodes |
+| `items` | `TimelineItemType[]` | | Ant Design items API |
+| `children` | `ReactNode` | | `Timeline.Item` nodes |
+| `className` | `string` | | |
+
+### Timeline.Item
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `color` | `blue \| red \| green \| gray \| string` | `blue` | Circle stroke / icon color |
+| `dot` | `ReactNode` | | Custom head (Figma Type=Icon) |
+| `label` | `ReactNode` | | Opposite-side label |
+| `position` | `left \| right` | | Alternate item side |
+| `children` | `ReactNode` | | |
+| `className` | `string` | | |
+
+## Variants (design)
+
+| Figma | Prop / map |
+| --- | --- |
+| Timeline Mode left\|right\|alternate | `mode` |
+| Timeline.Item/Alternate Position | `position` / alternate index |
+| Head Type Circle | default 10×10 white + stroke |
+| Head Type Icon | `dot` |
+| Trail ↑/↓ | last item hides trail |
+
+## Accessibility
+
+- Structure is a semantic `<ul>` / `<li>` list.
+- Custom dots should include accessible text in the content, not rely on color alone.
+- Pending loading icon is decorative; convey status in pending content text.
+
+## Related
+
+- `Timeline.Item` — single node
+- Color semantics (Usage): green = completed/success, red = warning/error, blue = ongoing/default, gray = unfinished/disabled

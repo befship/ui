@@ -1,0 +1,130 @@
+# Statistic
+
+> Display statistic numbers.
+
+**Source**: Ant Design Open Source kit · page `Statistic` (`figma/statistic.json`)
+**Import**: `import { Statistic } from "@/components/ui/statistic"`
+**Visual**: Ant Design kit · **API shape**: Ant Design Statistic / shadcn-like
+
+## Principles
+
+- Principles column is **missing** on this Figma page; guidance below comes from Usage + Components.
+- Usage (中文): 展示统计数值；当需要突出某个或某组数字，或展示带描述的统计类数据时使用。
+
+## When to use
+
+- Highlight a single metric or a group of metrics.
+- Show descriptive statistics with title / prefix / suffix.
+- Countdown timers (`Statistic.Countdown`).
+- Optional trend (up / down / flat) under the value.
+
+## Do & Don't
+
+| Do | Don't |
+| --- | --- |
+| Use `precision` + separators for numeric clarity | Rely on Legacy `.Statistic(Legacy)` kit set |
+| Put units in `prefix` / `suffix` | Overload the value string with mixed styling |
+| Use Countdown `format` tokens (`HH:mm:ss`, `SSS`, …) | Invent undocumented format tokens |
+
+## Examples
+
+### Basic
+
+```tsx
+<Statistic title="Active Users" value={112893} />
+<Statistic title="Account Balance (CNY)" value={112893} precision={2} />
+```
+
+### Unit (prefix / suffix)
+
+```tsx
+<Statistic title="Feedback" value={1128} prefix={<Icon name="like" />} />
+<Statistic title="Unmerged" value={93} suffix="/ 100" />
+<Statistic title="Account Balance" value={112893} precision={2} prefix="$" suffix="USD" />
+```
+
+### Trend
+
+```tsx
+<Statistic title="Active" value={11.28} precision={2} suffix="%" trend="up" trendValue="12%" />
+<Statistic title="Idle" value={9.3} precision={2} suffix="%" trend="down" trendValue="11%" />
+```
+
+### Loading / valueStyle
+
+```tsx
+<Statistic title="Active Users" value={112893} loading />
+<Statistic title="Active" value={11.28} precision={2} valueStyle={{ color: "#3f8600" }} />
+```
+
+### Countdown
+
+```tsx
+<Statistic.Countdown
+  title="Countdown"
+  value={Date.now() + 1000 * 60 * 60 * 24 * 2}
+  format="HH:mm:ss"
+  onFinish={() => console.log("finished")}
+/>
+<Statistic.Countdown
+  title="Million Seconds"
+  value={Date.now() + 1000 * 60 * 60 * 24 * 2}
+  format="HH:mm:ss:SSS"
+/>
+```
+
+## API Reference
+
+### Statistic
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `title` | `ReactNode` | | Figma Title |
+| `value` | `string \| number` | | Figma Value |
+| `precision` | `number` | | Decimal places |
+| `prefix` | `ReactNode` | | Figma Prefix (icon\|text) |
+| `suffix` | `ReactNode` | | Figma Suffix |
+| `valueStyle` | `CSSProperties` | | Value inline style |
+| `formatter` | `(value) => ReactNode` | | Custom format |
+| `groupSeparator` | `string` | `,` | Thousands separator |
+| `decimalSeparator` | `string` | `.` | Decimal separator |
+| `loading` | `boolean` | `false` | Skeleton spinner |
+| `trend` | `up \| down \| flat` | | Figma Trend |
+| `trendValue` | `ReactNode` | | Trend label |
+| `status` | `ReactNode` | | Optional title status |
+| `extra` | `ReactNode` | | Footer (Figma Button area) |
+| `className` | `string` | | |
+
+### Statistic.Countdown
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `value` | `number \| Date` | | Target timestamp |
+| `format` | `string` | `HH:mm:ss` | Display format |
+| `onFinish` | `() => void` | | Fired at zero |
+| `onChange` | `(ms?) => void` | | Remaining ms ticks |
+| … | | | Inherits Statistic title / style props |
+
+## Variants (design)
+
+| Figma | Prop / map |
+| --- | --- |
+| Statistic Title true\|false | `title` |
+| Status | `status` |
+| Value true\|false | `value` |
+| Prefix icon\|none\|text | `prefix` |
+| Suffix | `suffix` |
+| Trend false\|true + up\|down\|flat | `trend` / `trendValue` |
+| Button | `extra` |
+| Legacy set | ignored |
+
+## Accessibility
+
+- Prefer a visible `title` so the number has context.
+- Loading sets `aria-busy`.
+- Trend color alone is insufficient — include `trendValue` text.
+
+## Related
+
+- `Statistic.Countdown` — countdown variant
+- Components/Trend — up / down / flat affordance under value

@@ -33,3 +33,31 @@
 - [Rate](./components/rate/llm.txt): Star rating — count 3–5, half star, clear, custom character
 - [Select](./components/select/llm.txt): Dropdown select — search, multiple, tags, option groups, sizes
 - [TreeSelect](./components/tree-select/llm.txt): Tree selection — treeData, multiple, checkable, async load
+- [Badge](./components/badge/llm.txt): Count / status / dot / ribbon — overflow, showZero, colors
+- [Avatar](./components/avatar/llm.txt): Image / icon / letter — sizes, shapes, Avatar.Group
+- [Empty](./components/empty/llm.txt): Empty state placeholder — image presets, description, extra
+- [Comment](./components/comment/llm.txt): Feedback discussion — author, avatar, actions, nested
+- [Descriptions](./components/descriptions/llm.txt): Read-only field groups — bordered, layout, sizes, span
+- [Card](./components/card/llm.txt): Content container — title, cover, actions, Meta, tabs, loading
+- [Collapse](./components/collapse/llm.txt): Expandable panels — accordion, ghost, expand icon, extra
+- [Carousel](./components/carousel/llm.txt): Sliding content — autoplay, fade, dot positions
+- [Calendar](./components/calendar/llm.txt): Date data container — month / year, fullscreen, cell render
+- [Tag](./components/tag/llm.txt): Categorize / markup — colors, closable, CheckableTag
+- [Timeline](./components/timeline/llm.txt): Vertical time sequence — mode, color, pending, reverse
+- [Statistic](./components/statistic/llm.txt): Highlight numbers — prefix/suffix, precision, Countdown, trend
+- [Tooltip](./components/tooltip/llm.txt): Simple text tip — placements, colors, arrow
+- [Popover](./components/popover/llm.txt): Rich floating card — title, content, click/hover/focus
+- [Image](./components/image/llm.txt): Previewable image — placeholder, fallback, PreviewGroup
+- [Tabs](./components/tabs/llm.txt): View switching — line / card / editable-card, positions
+- [List](./components/list/llm.txt): Related content list — sizes, Meta, loadMore, grid
+- [Segmented](./components/segmented/llm.txt): Single-option control — sizes, block, icons, disabled
+- [Skeleton](./components/skeleton/llm.txt): Loading placeholder — avatar, paragraph, Button/Input/Image, active
+- [Progress](./components/progress/llm.txt): Operation progress — line / circle / dashboard, status
+- [Result](./components/result/llm.txt): Operation result page — status, subTitle, extra
+- [Alert](./components/alert/llm.txt): Static feedback banner — types, description, closable, icon
+- [Message](./components/message/llm.txt): Global light feedback — success/error/info/warning/loading
+- [Notification](./components/notification/llm.txt): Corner notification — placements, duration, icons
+- [Anchor](./components/anchor/llm.txt): In-page scroll links — affix, offset, highlight
+- [Modal](./components/modal/llm.txt): Dialog overlay — confirm helpers, footer, async OK
+- [Drawer](./components/drawer/llm.txt): Edge panel — placements, extra, footer
+- [Popconfirm](./components/popconfirm/llm.txt): Lightweight confirm popover — placements, OK/Cancel

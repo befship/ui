@@ -1,0 +1,45 @@
+{
+  "sourcePage": "Image",
+  "sourceFile": "figma/image.json",
+  "componentSetId": "50501:0",
+  "componentSetName": "Image",
+  "codePath": "src/components/ui/image.tsx",
+  "llmPath": "components/image/llm.txt",
+  "axes": {
+    "Image.Ratio": {
+      "figma": "VARIANT",
+      "options": [
+        "1.618:1",
+        "16:10",
+        "16:9",
+        "1:1",
+        "1:1.618",
+        "2:1",
+        "2:3",
+        "3:1",
+        "3:2",
+        "3:4",
+        "4:3",
+        "5:2",
+        "custom"
+      ],
+      "prop": "ratio"
+    },
+    "Image.Placeholder": {
+      "figma": "VARIANT",
+      "options": ["true", "false"],
+      "prop": "placeholder"
+    }
+  },
+  "tokens": {
+    "placeholderBg": "#fafafa",
+    "previewMask": "rgba(0,0,0,0.5)",
+    "previewOverlay": "rgba(0,0,0,0.45)"
+  },
+  "textStats": {
+    "principles": 0,
+    "usage": 18
+  },
+  "variantCount": 25,
+  "notes": "Principles column absent; PreviewGroup is Usage-driven (not a Figma COMPONENT_SET)."
+}

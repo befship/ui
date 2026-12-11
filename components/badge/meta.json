@@ -1,0 +1,135 @@
+{
+  "sourcePage": "Badge",
+  "sourceFile": "figma/badge.json",
+  "componentSetId": "47705:88846",
+  "componentSetName": "Badge/Count",
+  "relatedComponentSets": [
+    {
+      "id": "49037:0",
+      "name": "Badge/Status"
+    },
+    {
+      "id": "49037:1",
+      "name": "Badge/Dot"
+    },
+    {
+      "id": "98144:112",
+      "name": "Badge.Ribbon"
+    }
+  ],
+  "codePath": "src/components/ui/badge.tsx",
+  "llmPath": "components/badge/llm.txt",
+  "axes": {
+    "Badge/Count.Size": {
+      "figma": "VARIANT",
+      "options": ["medium", "small"],
+      "prop": "size",
+      "map": { "medium": "default", "small": "small" }
+    },
+    "Badge/Count.Color": {
+      "figma": "VARIANT",
+      "options": ["red", "green", "blue", "blue invert", "gray"],
+      "prop": "color"
+    },
+    "Badge/Count.Single Digit": {
+      "figma": "VARIANT",
+      "options": ["true", "false"],
+      "map": "derived from count display length"
+    },
+    "Badge/Status.Type": {
+      "figma": "VARIANT",
+      "options": ["success", "error", "default", "warning", "processing"],
+      "prop": "status"
+    },
+    "Badge/Dot.Color": {
+      "figma": "VARIANT",
+      "options": [
+        "pink",
+        "red",
+        "yellow",
+        "orange",
+        "cyan",
+        "green",
+        "blue",
+        "purple",
+        "geek blue",
+        "magenta",
+        "volcano",
+        "gold",
+        "lime",
+        "gray",
+        "processing",
+        "processing-animating"
+      ],
+      "prop": "color",
+      "map": {
+        "processing-animating": "pulse animation"
+      }
+    },
+    "Badge.Ribbon.Color": {
+      "figma": "VARIANT",
+      "options": [
+        "cyan",
+        "blue",
+        "magenta",
+        "red",
+        "volcano",
+        "orange",
+        "yellow",
+        "gold",
+        "pink"
+      ],
+      "prop": "Badge.Ribbon color"
+    },
+    "Badge.Ribbon.Placement": {
+      "figma": "VARIANT",
+      "options": ["end", "start"],
+      "prop": "placement"
+    }
+  },
+  "tokens": {
+    "countMediumSingle": { "size": 20, "radius": 100, "fontSize": 12 },
+    "countMediumMulti": { "height": 20, "radius": 100, "fontSize": 12 },
+    "countSmallSingle": { "size": 16, "radius": 100, "fontSize": 12 },
+    "countSmallMulti": { "height": 16, "radius": 100, "fontSize": 12 },
+    "countColors": {
+      "red": { "bg": "#ff4d4f", "fg": "#ffffff" },
+      "green": { "bg": "#52c41a", "fg": "#ffffff" },
+      "blue": { "bg": "#1890ff", "fg": "#ffffff" },
+      "blue invert": { "bg": "#e6f7ff", "fg": "#1890ff" },
+      "gray": { "bg": "#f0f0f0", "fg": "rgba(0,0,0,0.45)" }
+    },
+    "statusDot": 6,
+    "statusColors": {
+      "success": "#52c41a",
+      "error": "#ff4d4f",
+      "default": "#d9d9d9",
+      "warning": "#faad14",
+      "processing": "#1890ff"
+    },
+    "dot": 6,
+    "presetColors": {
+      "pink": "#eb2f96",
+      "red": "#f5222d",
+      "yellow": "#fadb14",
+      "orange": "#fa8c16",
+      "cyan": "#13c2c2",
+      "green": "#52c41a",
+      "blue": "#1890ff",
+      "purple": "#722ed1",
+      "geekblue": "#2f54eb",
+      "magenta": "#eb2f96",
+      "volcano": "#fa541c",
+      "gold": "#faad14",
+      "lime": "#a0d911",
+      "gray": "#d9d9d9"
+    },
+    "ribbon": { "height": 22, "fontSize": 14, "paddingX": 8 }
+  },
+  "textStats": {
+    "principles": 0,
+    "usage": 78
+  },
+  "variantCount": 59,
+  "notes": "Principles column absent on this page; llm.txt notes the gap."
+}

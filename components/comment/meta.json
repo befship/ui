@@ -1,0 +1,31 @@
+{
+  "sourcePage": "Comment",
+  "sourceFile": "figma/comment.json",
+  "componentSetId": null,
+  "componentSetName": null,
+  "codePath": "src/components/ui/comment.tsx",
+  "llmPath": "components/comment/llm.txt",
+  "axes": {
+    "author": { "figma": "Usage", "prop": "author" },
+    "avatar": { "figma": "Usage", "prop": "avatar (ReactNode slot)" },
+    "content": { "figma": "Usage", "prop": "content" },
+    "datetime": { "figma": "Usage", "prop": "datetime" },
+    "actions": { "figma": "Usage Reply to / Like", "prop": "actions" },
+    "nested": { "figma": "Usage Nested comments", "prop": "children" }
+  },
+  "tokens": {
+    "authorColor": "#1890ff (primary)",
+    "datetimeColor": "#bfbfbf",
+    "avatarSize": 32,
+    "gap": 12,
+    "actionsGap": 16,
+    "fontSize": 12,
+    "contentFontSize": 14
+  },
+  "textStats": {
+    "principles": 0,
+    "usage": 143
+  },
+  "variantCount": 0,
+  "notes": "Principles missing; Components column has empty frame and no COMPONENT_SET. Drafted from Usage. Avatar is a ReactNode slot without importing avatar.tsx."
+}

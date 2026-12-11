@@ -1,0 +1,138 @@
+# Card
+
+> Simple rectangular container for content related to a single subject.
+
+**Source**: Ant Design Open Source kit · page `Card` (`figma/card.json`)
+**Import**: `import { Card } from "@/components/ui/card"`
+**Visual**: Ant Design kit · **API shape**: Ant Design Card / shadcn-like
+
+## Principles
+
+- Principles column is **missing** on this Figma page; guidance below comes from Usage + Components.
+
+## When to use
+
+- Display content related to a single subject.
+- Content can consist of multiple elements of varying types and sizes.
+- Common on overview pages with grid column layout; supports cover, avatar, title, description, actions, and tabs.
+
+## Do & Don't
+
+| Do | Don't |
+| --- | --- |
+| Use `size="small"` for dense layouts | Invent sizes outside default / small |
+| Use `bordered={false}` on gray backgrounds | Rely on borderless cards without surrounding contrast |
+| Use `Card.Meta` for flexible title/description/avatar | Mix unrelated subjects in one card |
+
+## Examples
+
+### Basic
+
+```tsx
+<Card title="Card Title" extra={<a>More</a>}>
+  <p>Card content</p>
+</Card>
+<Card size="small" title="Small size card" extra={<a>More</a>}>
+  <p>Card content</p>
+</Card>
+```
+
+### No border
+
+```tsx
+<div className="bg-muted p-6">
+  <Card bordered={false}>Card content</Card>
+</div>
+```
+
+### Customized content / Meta
+
+```tsx
+<Card
+  hoverable
+  cover={<img alt="example" src="..." />}
+>
+  <Card.Meta title="Europe Street beat" description="www.instagram.com" />
+</Card>
+```
+
+### Loading / Grid / Inner / Tabs
+
+```tsx
+<Card loading title="Card title">Content</Card>
+
+<Card title="Card Title">
+  <Card.Grid>Content</Card.Grid>
+</Card>
+
+<Card title="Card title">
+  <Card type="inner" title="Inner Card title">Inner Card content</Card>
+</Card>
+
+<Card
+  title="Card title"
+  tabList={[
+    { key: "tab1", tab: "Tab 1" },
+    { key: "tab2", tab: "Tab 2" },
+  ]}
+  activeTabKey={key}
+  onTabChange={setKey}
+>
+  {content}
+</Card>
+```
+
+## API Reference
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `title` | `ReactNode` | | Card head title |
+| `extra` | `ReactNode` | | Corner content in head |
+| `bordered` | `boolean` | `true` | Figma Bordered |
+| `size` | `default \| small` | `default` | Figma Size medium→default, small |
+| `cover` | `ReactNode` | | Cover image / node |
+| `actions` | `ReactNode[]` | | Equal-width action row |
+| `loading` | `boolean` | `false` | Skeleton bars in body |
+| `hoverable` | `boolean` | `false` | Lift shadow on hover |
+| `type` | `default \| inner` | `default` | Inner nested card |
+| `tabList` | `{ key, tab, disabled? }[]` | | Simple head tabs |
+| `activeTabKey` | `string` | | Controlled tab |
+| `defaultActiveTabKey` | `string` | | |
+| `onTabChange` | `(key) => void` | | |
+| `headStyle` | `CSSProperties` | | |
+| `bodyStyle` | `CSSProperties` | | |
+| `className` | `string` | | |
+| `children` | `ReactNode` | | |
+
+### Card.Meta
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `avatar` | `ReactNode` | | |
+| `title` | `ReactNode` | | |
+| `description` | `ReactNode` | | |
+
+### Card.Grid
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `hoverable` | `boolean` | `true` | |
+| `className` | `string` | | |
+
+## Variants (design)
+
+| Figma | Prop / map |
+| --- | --- |
+| Size medium\|small | `size` `default`\|`small` |
+| Bordered true\|false | `bordered` |
+| Head / Cover / Actions | `title`/`extra` / `cover` / `actions` |
+| Card-Head Tabs none\|tabs-top\|card tab | `tabList` (simple top tabs) |
+
+## Accessibility
+
+- Tab list uses `role="tablist"` / `role="tab"` with `aria-selected`
+- Loading skeleton is `aria-hidden`; prefer announcing loading via parent when needed
+
+## Related
+
+- `Card-Head` (head sticker: title / extra / tabs)

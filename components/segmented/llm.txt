@@ -1,0 +1,95 @@
+# Segmented
+
+> Segmented Controls — display multiple options where the user selects a single option and related content updates.
+
+**Source**: Ant Design Open Source kit · page `Segmented` (`figma/segmented.json`)
+**Import**: `import { Segmented } from "@/components/ui/segmented"`
+**Visual**: Ant Design kit · **API shape**: Ant Design Segmented / shadcn-like
+
+## Principles
+
+- Principles column is **missing** on this Figma page; guidance below comes from Usage.
+
+## When to use
+
+- When displaying multiple options and the user can select a single option.
+- When switching the selected option changes the content of the associated area.
+
+## Do & Don't
+
+| Do | Don't |
+| --- | --- |
+| Use for mutually exclusive views (e.g. Daily / Weekly) | Use for multi-select filters |
+| Prefer `block` when the control should fill the parent | Overcrowd labels — keep option text short |
+
+## Examples
+
+### Basic
+
+```tsx
+<Segmented options={["Daily", "Weekly", "Monthly"]} />
+```
+
+### Block
+
+```tsx
+<Segmented block options={["Map", "Transit", "Satellite"]} />
+```
+
+### Controlled / Disabled
+
+```tsx
+<Segmented
+  value={value}
+  onChange={setValue}
+  options={["Spring", "Summer", "Autumn", "Winter"]}
+/>
+<Segmented disabled options={["Daily", "Weekly"]} />
+```
+
+### Icon & size
+
+```tsx
+<Segmented
+  size="large"
+  options={[
+    { label: "List", value: "list", icon: <Icon name="bars" /> },
+    { label: "Kanban", value: "kanban", icon: <Icon name="appstore" /> },
+  ]}
+/>
+```
+
+## API Reference
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `options` | `(string \| number \| { label?, value, icon?, disabled? })[]` | | Segment items |
+| `value` | `string \| number` | | Controlled value |
+| `defaultValue` | `string \| number` | first option | Uncontrolled |
+| `onChange` | `(value) => void` | | Selection change |
+| `size` | `small \| middle \| large` | `middle` | Figma Size small\|medium\|large |
+| `block` | `boolean` | `false` | Fit parent width |
+| `disabled` | `boolean` | `false` | Disable all items |
+| `className` | `string` | | |
+
+## Variants (design)
+
+| Figma | Prop / map |
+| --- | --- |
+| Segmented-Item Size medium\|small\|large | `size` `middle`\|`small`\|`large` |
+| Segmented-Item Selected | `value` / selected item styles |
+| Segmented-Item Disabled | `disabled` / `option.disabled` |
+| Segmented-Item Icon | `option.icon` |
+| Segmented-Group track `rgba(0,0,0,0.06)` pad 2 radius 2 | group container |
+| Selected item bg white radius 2 text `#262626` | selected styles |
+
+## Accessibility
+
+- Group uses `role="radiogroup"`; items use `role="radio"` + `aria-checked`
+- Disabled items use native `disabled`
+- Focus ring via `:focus-visible`
+
+## Related
+
+- Tabs (page-level navigation vs inline option switching)
+- Radio.Group (form-bound single choice)

@@ -1,0 +1,40 @@
+{
+  "sourcePage": "Empty",
+  "sourceFile": "figma/empty.json",
+  "componentSetId": null,
+  "componentSetName": null,
+  "codePath": "src/components/ui/empty.tsx",
+  "llmPath": "components/empty/llm.txt",
+  "axes": {
+    "image": {
+      "figma": "Usage (no COMPONENT_SET)",
+      "options": ["default", "simple", "custom"],
+      "prop": "image",
+      "map": {
+        "default": "Empty.PRESENTED_IMAGE_DEFAULT",
+        "simple": "Empty.PRESENTED_IMAGE_SIMPLE",
+        "custom": "ReactNode | URL string"
+      }
+    },
+    "description": {
+      "figma": "Usage",
+      "prop": "description"
+    },
+    "extra": {
+      "figma": "Usage children / Create Now",
+      "prop": "children"
+    }
+  },
+  "tokens": {
+    "descriptionColor": "foreground-secondary / rgba(0,0,0,0.45)",
+    "defaultImageSize": { "width": 184, "height": 100 },
+    "simpleImageSize": { "width": 64, "height": 40 },
+    "extraMarginTop": 16
+  },
+  "textStats": {
+    "principles": 0,
+    "usage": 94
+  },
+  "variantCount": 0,
+  "notes": "Principles and Components COMPONENT_SET missing; drafted from Usage. llm.txt notes the gap."
+}

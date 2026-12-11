@@ -1,0 +1,57 @@
+{
+  "sourcePage": "Popconfirm",
+  "sourceFile": "figma/popconfirm.json",
+  "componentSetId": "62741:114015",
+  "componentSetName": "Popconfirm",
+  "codePath": "src/components/ui/popconfirm.tsx",
+  "llmPath": "components/popconfirm/llm.txt",
+  "axes": {
+    "Popconfirm.Placement": {
+      "figma": "VARIANT",
+      "options": [
+        "bottom left",
+        "right",
+        "right bottom",
+        "top right",
+        "right top",
+        "bottom",
+        "left",
+        "left top",
+        "left bottom",
+        "top left",
+        "bottom right",
+        "top"
+      ],
+      "prop": "placement",
+      "map": {
+        "bottom left": "bottomLeft",
+        "right": "right",
+        "right bottom": "rightBottom",
+        "top right": "topRight",
+        "right top": "rightTop",
+        "bottom": "bottom",
+        "left": "left",
+        "left top": "leftTop",
+        "left bottom": "leftBottom",
+        "top left": "topLeft",
+        "bottom right": "bottomRight",
+        "top": "top"
+      }
+    }
+  },
+  "tokens": {
+    "bodyFill": "#ffffff",
+    "bodyRadius": 2,
+    "bodyPadding": 16,
+    "shadow": { "radius": 8, "color": "rgba(0,0,0,0.15)" },
+    "arrow": { "fill": "#ffffff", "approx": "11×6" },
+    "warningIcon": "exclamation-circle filled #faad14",
+    "buttonGroup": "Cancel + OK (size sm)"
+  },
+  "textStats": {
+    "principles": 0,
+    "usage": 42
+  },
+  "variantCount": 12,
+  "notes": "Uses @radix-ui/react-popover like popover.tsx."
+}

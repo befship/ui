@@ -1,0 +1,90 @@
+{
+  "sourcePage": "Statistic",
+  "sourceFile": "figma/statistic.json",
+  "componentSetId": "76494:38",
+  "componentSetName": "Statistic",
+  "relatedComponentSets": [
+    {
+      "id": "76639:86746",
+      "name": "Components/Trend Group"
+    },
+    {
+      "id": "76617:800",
+      "name": "Components/Trend"
+    }
+  ],
+  "ignoredComponentSets": [
+    {
+      "id": "53119:127079",
+      "name": ".Statistic(Legacy)"
+    }
+  ],
+  "codePath": "src/components/ui/statistic.tsx",
+  "llmPath": "components/statistic/llm.txt",
+  "axes": {
+    "Statistic.Title": {
+      "figma": "VARIANT",
+      "options": ["true", "false"],
+      "prop": "title"
+    },
+    "Statistic.Status": {
+      "figma": "VARIANT",
+      "options": ["false", "true"],
+      "prop": "status"
+    },
+    "Statistic.Value": {
+      "figma": "VARIANT",
+      "options": ["true", "false"],
+      "prop": "value"
+    },
+    "Statistic.Prefix": {
+      "figma": "VARIANT",
+      "options": ["icon", "none", "text"],
+      "prop": "prefix"
+    },
+    "Statistic.Suffix": {
+      "figma": "VARIANT",
+      "options": ["true", "false"],
+      "prop": "suffix"
+    },
+    "Statistic.Trend": {
+      "figma": "VARIANT",
+      "options": ["false", "true"],
+      "prop": "trend"
+    },
+    "Statistic.Button": {
+      "figma": "VARIANT",
+      "options": ["true", "false"],
+      "prop": "extra"
+    },
+    "Components/Trend.Trend": {
+      "figma": "VARIANT",
+      "options": ["flat", "down", "up"],
+      "prop": "trend"
+    }
+  },
+  "tokens": {
+    "title": {
+      "fontSize": 14,
+      "lineHeight": 22,
+      "color": "rgba(0,0,0,0.45)"
+    },
+    "value": {
+      "fontSize": 24,
+      "lineHeight": 32,
+      "color": "rgba(0,0,0,0.85)"
+    },
+    "gap": 4,
+    "trendColors": {
+      "up": "#3f8600",
+      "down": "#cf1322",
+      "flat": "rgba(0,0,0,0.45)"
+    }
+  },
+  "textStats": {
+    "principles": 0,
+    "usage": 37
+  },
+  "variantCount": 176,
+  "notes": "Principles column absent on this page; llm.txt notes the gap. Legacy Statistic set ignored."
+}

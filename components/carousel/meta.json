@@ -1,0 +1,36 @@
+{
+  "sourcePage": "Carousel",
+  "sourceFile": "figma/carousel.json",
+  "componentSetId": "120859:174250",
+  "componentSetName": "Slick",
+  "codePath": "src/components/ui/carousel.tsx",
+  "llmPath": "components/carousel/llm.txt",
+  "axes": {
+    "State": {
+      "figma": "VARIANT",
+      "options": ["inactive", "hover", "active"],
+      "prop": "CSS on dots",
+      "map": {
+        "inactive": "carouselDotVariants state=inactive",
+        "hover": ":hover on inactive",
+        "active": "carouselDotVariants state=active"
+      }
+    }
+  },
+  "tokens": {
+    "dotInactive": { "width": 16, "height": 3, "radius": 1, "fillNote": "kit white; impl gray on light bg" },
+    "dotActive": { "width": 24, "height": 3, "radius": 1, "fill": "primary #1890ff" },
+    "dotHover": "inactive with stronger opacity"
+  },
+  "usageProps": {
+    "dotPosition": ["top", "bottom", "left", "right"],
+    "autoplay": true,
+    "effect": ["scrollx", "fade"]
+  },
+  "textStats": {
+    "principles": 0,
+    "usage": 39
+  },
+  "variantCount": 3,
+  "notes": "Principles column absent. Only Slick COMPONENT_SET on page; carousel behavior from Usage. No slick/embla dependency."
+}

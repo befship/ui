@@ -1,0 +1,104 @@
+{
+  "sourcePage": "List",
+  "sourceFile": "figma/list.json",
+  "componentSetId": "70188:43",
+  "componentSetName": "List",
+  "relatedComponentSets": [
+    {
+      "id": "70188:1945",
+      "name": "List-Item/Basic"
+    },
+    {
+      "id": "63727:8",
+      "name": "List-Item/Advanced"
+    },
+    {
+      "id": "64344:112304",
+      "name": "List-Item-Action"
+    }
+  ],
+  "codePath": "src/components/ui/list.tsx",
+  "llmPath": "components/list/llm.txt",
+  "axes": {
+    "List.Size": {
+      "figma": "VARIANT",
+      "options": ["medium", "small", "large"],
+      "prop": "size",
+      "map": { "medium": "default", "small": "small", "large": "large" }
+    },
+    "List.Header": {
+      "figma": "VARIANT",
+      "options": ["true", "false"],
+      "prop": "header"
+    },
+    "List.Footer": {
+      "figma": "VARIANT",
+      "options": ["true", "false"],
+      "prop": "footer"
+    },
+    "List.Load More": {
+      "figma": "VARIANT",
+      "options": ["true", "false"],
+      "prop": "loadMore"
+    },
+    "List-Item/Basic.Size": {
+      "figma": "VARIANT",
+      "options": ["large", "medium", "small"],
+      "prop": "size (inherited)"
+    },
+    "List-Item/Advanced.Item Layout": {
+      "figma": "VARIANT",
+      "options": ["vertical", "horizontal"],
+      "prop": "itemLayout"
+    },
+    "List-Item/Advanced.Actions": {
+      "figma": "VARIANT",
+      "options": ["true", "false"],
+      "prop": "List.Item actions"
+    },
+    "List-Item-Action.Items": {
+      "figma": "VARIANT",
+      "options": ["1", "2", "3", "4"],
+      "map": "actions.length"
+    },
+    "List-Item-Action.Icon": {
+      "figma": "VARIANT",
+      "options": ["true", "false"],
+      "map": "action node content"
+    },
+    "List-Item-Action.separator": {
+      "figma": "VARIANT",
+      "options": ["true", "false"],
+      "map": "always render separators between actions"
+    }
+  },
+  "tokens": {
+    "item": {
+      "small": { "paddingX": 16, "paddingY": 8, "heightApprox": 38 },
+      "default": { "paddingX": 24, "paddingY": 12, "heightApprox": 46 },
+      "large": { "paddingX": 24, "paddingY": 16, "heightApprox": 54 },
+      "bg": "#ffffff",
+      "split": "#f0f0f0"
+    },
+    "advanced": {
+      "paddingX": 24,
+      "paddingY": 16,
+      "itemSpacing": 40,
+      "bg": "#ffffff"
+    },
+    "action": {
+      "color": "#1890ff",
+      "fontSize": 14,
+      "lineHeight": 22,
+      "gapWithSeparator": 8,
+      "gapWithoutSeparator": 16,
+      "separator": "rgba(0,0,0,0.06)"
+    }
+  },
+  "textStats": {
+    "principles": 0,
+    "usage": 105
+  },
+  "variantCount": 24,
+  "notes": "Principles column absent on this page; llm.txt notes the gap."
+}

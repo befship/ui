@@ -1,0 +1,118 @@
+# Alert
+
+> Alert component for feedback — persistent static container closable by user actions.
+
+**Source**: Ant Design Open Source kit · page `Alert` (`figma/alert.json`)
+**Import**: `import { Alert } from "@/components/ui/alert"`
+**Visual**: Ant Design kit · **API shape**: Ant Design Alert / shadcn-like
+
+## Principles
+
+- Principles column is **missing** on this Figma page; guidance below comes from Usage + Components.
+
+## When to use
+
+- When you need to show alert messages to users.
+- When you need a persistent static container which is closable by user actions.
+- Four types: `success`, `info`, `warning`, `error`.
+
+## Do & Don't
+
+| Do | Don't |
+| --- | --- |
+| Use `type` for semantic feedback color | Invent types beyond error / info / success / warning |
+| Pair `description` for longer advice | Overload Message toast when a persistent Alert is needed |
+| Use `closable` / `closeText` when users should dismiss | Hide critical errors without a clear message |
+
+## Examples
+
+### Basic
+
+```tsx
+<Alert message="Success Text" type="success" />
+<Alert message="Info Text" type="info" />
+<Alert message="Warning Text" type="warning" />
+<Alert message="Error Text" type="error" />
+```
+
+### Closable
+
+```tsx
+<Alert
+  message="Warning Text Warning Text Warning Text"
+  type="warning"
+  closable
+  onClose={() => {}}
+/>
+```
+
+### Description
+
+```tsx
+<Alert
+  message="Success Tips"
+  description="Detailed description and advice about successful copywriting."
+  type="success"
+  showIcon
+/>
+```
+
+### Icon / Custom close / Action
+
+```tsx
+<Alert message="Informational Notes" type="info" showIcon />
+<Alert message="Warning" type="warning" closable closeText="Close Now" />
+<Alert
+  message="Error"
+  description="This is an error message about copywriting."
+  type="error"
+  showIcon
+  action={<Button size="sm">UNDO</Button>}
+/>
+```
+
+### Banner
+
+```tsx
+<Alert message="Warning text" banner />
+```
+
+## API Reference
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `type` | `success \| info \| warning \| error` | `info` | Figma Type axis |
+| `message` | `ReactNode` | | Title / main content |
+| `description` | `ReactNode` | | Figma Description=true |
+| `showIcon` | `boolean` | `false` | Figma Icon axis |
+| `icon` | `ReactNode` | | Custom leading icon |
+| `closable` | `boolean` | `false` | Figma Close Btn |
+| `closeText` | `ReactNode` | | Custom close content |
+| `closeIcon` | `ReactNode` | | Custom close icon |
+| `onClose` | `(e) => void` | | Close handler |
+| `afterClose` | `() => void` | | After unmount |
+| `banner` | `boolean` | `false` | Full-bleed banner style |
+| `action` | `ReactNode` | | Extra action (Figma Custom) |
+| `className` | `string` | | |
+| `children` | `ReactNode` | | Extra body content |
+
+## Variants (design)
+
+| Figma | Prop / map |
+| --- | --- |
+| Type error\|info\|success\|warning | `type` |
+| Description true\|false | `description` present |
+| Icon True\|False | `showIcon` |
+| Close Btn True\|False | `closable` |
+| Custom True\|False | `action` / `closeText` |
+
+## Accessibility
+
+- Root uses `role="alert"`.
+- Close control is a native `<button>` with `aria-label="Close"`.
+- Prefer visible `message` text; do not rely on color alone.
+
+## Related
+
+- `Message` — light top-center toast feedback
+- `Notification` — corner notification with richer content

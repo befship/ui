@@ -1,0 +1,70 @@
+{
+  "sourcePage": "Avatar",
+  "sourceFile": "figma/avatar.json",
+  "componentSetId": "48746:91142",
+  "componentSetName": "Avatar",
+  "relatedComponentSets": [
+    {
+      "id": "49021:93",
+      "name": "Avatar-Group"
+    }
+  ],
+  "codePath": "src/components/ui/avatar.tsx",
+  "llmPath": "components/avatar/llm.txt",
+  "axes": {
+    "Size": {
+      "figma": "VARIANT",
+      "options": ["medium", "large", "small", "custom"],
+      "prop": "size",
+      "map": {
+        "large": 40,
+        "medium": "default → 32",
+        "small": 24,
+        "custom": "number"
+      }
+    },
+    "Type": {
+      "figma": "VARIANT",
+      "options": ["image", "text", "icon"],
+      "prop": "src / children / icon"
+    },
+    "Shape": {
+      "figma": "VARIANT",
+      "options": ["circle", "square"],
+      "prop": "shape"
+    },
+    "Badge": {
+      "figma": "VARIANT",
+      "options": ["none", "numeric", "dot"],
+      "map": "compose with Badge component (not Avatar props)"
+    },
+    "Avatar-Group.Size": {
+      "figma": "VARIANT",
+      "options": ["large", "medium", "small"],
+      "prop": "Avatar.Group size"
+    },
+    "Avatar-Group.Items": {
+      "figma": "VARIANT",
+      "options": ["2", "3", "4", "5", "6"],
+      "prop": "children + maxCount"
+    }
+  },
+  "tokens": {
+    "sizes": { "large": 40, "default": 32, "small": 24, "customExample": 64 },
+    "squareRadius": 2,
+    "fontSizes": { "small": 12, "default": 14, "large": 16, "custom64": 20 },
+    "iconBg": "#bfbfbf",
+    "textBgDefault": "#1890ff",
+    "textFg": "#ffffff",
+    "imagePlaceholder": "#cccccc",
+    "figmaTextDemo": { "bg": "#ffd8bf", "fg": "#fa541c" },
+    "groupGap": -8,
+    "groupRing": "2px white"
+  },
+  "textStats": {
+    "principles": 0,
+    "usage": 26
+  },
+  "variantCount": 87,
+  "notes": "Principles column absent on this page; Badge axis is composition with Badge."
+}
