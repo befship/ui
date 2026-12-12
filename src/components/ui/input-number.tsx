@@ -77,6 +77,17 @@ function toNumber(raw: string, parser?: InputNumberProps["parser"]): number | nu
   return Number.isFinite(n) ? n : null
 }
 
+/** Form.Item may pass "" / string for empty or typed values — normalize before math. */
+function normalizeValue(v: unknown): number | null {
+  if (v == null || v === "") return null
+  if (typeof v === "number") return Number.isFinite(v) ? v : null
+  if (typeof v === "string") {
+    const n = Number(v)
+    return Number.isFinite(n) ? n : null
+  }
+  return null
+}
+
 function clamp(n: number, min?: number, max?: number) {
   let next = n
   if (min != null && next < min) next = min
@@ -85,6 +96,7 @@ function clamp(n: number, min?: number, max?: number) {
 }
 
 function applyPrecision(n: number, precision?: number, step?: number | string) {
+  if (!Number.isFinite(n)) return n
   if (precision != null) return Number(n.toFixed(precision))
   if (typeof step === "number") {
     const decimals = String(step).includes(".")
@@ -147,10 +159,12 @@ const InputNumber = React.forwardRef<HTMLInputElement, InputNumberProps>(
     ref
   ) => {
     const isControlled = value !== undefined
-    const [inner, setInner] = React.useState<number | null>(defaultValue ?? null)
+    const [inner, setInner] = React.useState<number | null>(
+      normalizeValue(defaultValue)
+    )
     const [input, setInput] = React.useState("")
     const [focused, setFocused] = React.useState(false)
-    const current = isControlled ? value : inner
+    const current = isControlled ? normalizeValue(value) : inner
 
     const display = React.useMemo(() => {
       if (focused) return input

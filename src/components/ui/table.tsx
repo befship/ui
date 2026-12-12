@@ -634,9 +634,12 @@ function TableInner<RecordType extends AnyRecord = AnyRecord>(
             tableLayout === "fixed" && "table-fixed"
           )}
           style={{
+            // `scroll.x: true` → grow past the viewport (horizontal scroll) while
+            // keeping fixed layout so column `width` + ellipsis actually clip.
+            // Numeric/string `scroll.x` is an explicit min width.
             minWidth:
               scroll?.x === true
-                ? "100%"
+                ? "max-content"
                 : typeof scroll?.x === "number"
                   ? scroll.x
                   : scroll?.x,

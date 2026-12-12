@@ -288,7 +288,7 @@ const ModalRoot = ({
   keyboard = true,
   centered = false,
   maskClassName,
-  zIndex = 1000,
+  zIndex = 50,
   getContainer,
   className,
   children,

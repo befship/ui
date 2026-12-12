@@ -72,6 +72,8 @@ const lineTabVariants = cva(
     "text-foreground outline-none transition-colors",
     "hover:text-primary",
     "disabled:cursor-not-allowed disabled:text-[rgba(0,0,0,0.25)] disabled:hover:text-[rgba(0,0,0,0.25)]",
+    // Ink underline via ::after (avoids JS InkBar clipped by overflow / zero-size).
+    "after:pointer-events-none after:absolute after:bg-primary after:opacity-0 after:transition-opacity after:content-['']",
   ].join(" "),
   {
     variants: {
@@ -84,12 +86,12 @@ const lineTabVariants = cva(
         large: "px-0 py-4 text-[16px] leading-6",
       },
       selected: {
-        true: "text-primary",
+        true: "text-primary after:opacity-100",
         false: "",
       },
       vertical: {
-        true: "w-full justify-center px-6",
-        false: "",
+        true: "w-full justify-center px-6 after:inset-y-0 after:right-0 after:left-auto after:h-auto after:w-0.5",
+        false: "after:inset-x-0 after:bottom-0 after:top-auto after:h-0.5 after:w-auto",
       },
     },
     compoundVariants: [
@@ -236,79 +238,6 @@ function itemsFromChildren(children: React.ReactNode): TabItemType[] {
     })
   })
   return items
-}
-
-function InkBar({
-  navRef,
-  activeKey,
-  tabPosition,
-  size,
-}: {
-  navRef: React.RefObject<HTMLDivElement | null>
-  activeKey: string
-  tabPosition: TabPosition
-  size: TabsSize
-}) {
-  const [style, setStyle] = React.useState<React.CSSProperties>({
-    opacity: 0,
-  })
-  const vertical = tabPosition === "left" || tabPosition === "right"
-
-  const update = React.useCallback(() => {
-    const nav = navRef.current
-    if (!nav) return
-    const active = nav.querySelector<HTMLElement>(
-      `[data-tab-key="${CSS.escape(activeKey)}"]`
-    )
-    if (!active) {
-      setStyle({ opacity: 0 })
-      return
-    }
-    if (vertical) {
-      setStyle({
-        opacity: 1,
-        height: active.offsetHeight,
-        top: active.offsetTop,
-        width: 2,
-        ...(tabPosition === "left"
-          ? { right: 0, left: "auto" }
-          : { left: 0, right: "auto" }),
-      })
-    } else {
-      setStyle({
-        opacity: 1,
-        width: active.offsetWidth,
-        left: active.offsetLeft,
-        height: 2,
-        ...(tabPosition === "top"
-          ? { bottom: 0, top: "auto" }
-          : { top: 0, bottom: "auto" }),
-      })
-    }
-  }, [activeKey, navRef, tabPosition, vertical])
-
-  React.useLayoutEffect(() => {
-    update()
-    const nav = navRef.current
-    if (!nav) return
-    const ro = new ResizeObserver(update)
-    ro.observe(nav)
-    const active = nav.querySelector(`[data-tab-key="${CSS.escape(activeKey)}"]`)
-    if (active) ro.observe(active)
-    window.addEventListener("resize", update)
-    return () => {
-      ro.disconnect()
-      window.removeEventListener("resize", update)
-    }
-  }, [update, activeKey, navRef, size])
-
-  return (
-    <div
-      aria-hidden
-      className="pointer-events-none absolute bg-primary transition-[left,top,width,height] duration-200"
-      style={style}
-    />
-  )
 }
 
 const TabPane = React.forwardRef<HTMLDivElement, TabPaneProps>(
@@ -495,14 +424,6 @@ const Tabs = React.forwardRef<HTMLDivElement, TabsProps>(
             >
               <Icon name="plus" className="size-3.5" />
             </button>
-          ) : null}
-          {!isCard ? (
-            <InkBar
-              navRef={navListRef}
-              activeKey={activeKey}
-              tabPosition={resolvedPosition}
-              size={resolvedSize}
-            />
           ) : null}
         </div>
       </div>

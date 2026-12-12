@@ -154,7 +154,7 @@ const Drawer = ({
   destroyOnClose = false,
   keyboard = true,
   getContainer,
-  zIndex = 1000,
+  zIndex = 50,
   className,
   bodyClassName,
   headerClassName,

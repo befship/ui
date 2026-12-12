@@ -539,7 +539,13 @@ const FormItem = React.forwardRef<HTMLDivElement, FormItemProps>(
 
     const controlProps: Record<string, unknown> = {}
     if (fieldName) {
-      controlProps[valuePropName] = value ?? (valuePropName === "checked" ? false : "")
+      // Keep null as null (InputNumber). Only coerce undefined → "" for text inputs.
+      controlProps[valuePropName] =
+        valuePropName === "checked"
+          ? (value ?? false)
+          : value === undefined
+            ? ""
+            : value
       controlProps.id = htmlFor ?? id
       controlProps[trigger] = (...args: unknown[]) => {
         const next = getValueFromEvent
