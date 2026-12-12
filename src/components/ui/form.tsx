@@ -78,6 +78,17 @@ const FormItemContext = React.createContext<{
   disabled?: boolean
 } | null>(null)
 
+/**
+ * useForm() and <Form form={…}> must share one store. Otherwise Modal/Drawer
+ * destroyOnClose remounts Form with a fresh empty store and drops values that
+ * were set via form.setFieldsValue before open (edit modals look blank).
+ */
+type FormInstanceBag = {
+  store: FormStore
+  listeners: Set<() => void>
+}
+const formInstanceBag = new WeakMap<FormInstance, FormInstanceBag>()
+
 function nameToString(name: NamePath): string {
   return Array.isArray(name) ? name.map(String).join(".") : String(name)
 }
@@ -296,15 +307,23 @@ function useForm(form?: FormInstance): [FormInstance] {
     [internal]
   )
 
-  return [form ?? api]
+  const instance = form ?? api
+  if (!formInstanceBag.has(instance)) {
+    formInstanceBag.set(instance, { store: internal, listeners })
+  }
+
+  return [instance]
 }
 
 /** Internal hook for Form to attach store */
 function useFormStore(
-  _form?: FormInstance,
+  form?: FormInstance,
   initialValues?: Record<string, unknown>
 ): FormStore {
-  const listeners = React.useRef(new Set<() => void>()).current
+  const localListeners = React.useRef(new Set<() => void>()).current
+  const linked = form ? formInstanceBag.get(form) : undefined
+  const listeners = linked?.listeners ?? localListeners
+
   const [, bump] = React.useState(0)
   React.useEffect(() => {
     const l = () => bump((n) => n + 1)
@@ -316,7 +335,15 @@ function useFormStore(
 
   const storeRef = React.useRef<FormStore | null>(null)
   if (!storeRef.current) {
-    storeRef.current = createFormStore(initialValues ?? {}, listeners)
+    if (linked) {
+      storeRef.current = linked.store
+    } else {
+      const created = createFormStore(initialValues ?? {}, listeners)
+      storeRef.current = created
+      if (form) {
+        formInstanceBag.set(form, { store: created, listeners })
+      }
+    }
   }
 
   return storeRef.current
@@ -389,7 +416,9 @@ const Form = React.forwardRef<HTMLFormElement, FormProps>(
         })
     }
 
-    // Bridge public FormInstance methods if provided
+    // Bridge public FormInstance methods if provided.
+    // initialValues only seed a store created without useForm(); with
+    // form={useForm()} the page owns fill via setFieldsValue (shadcn-style).
     React.useEffect(() => {
       if (!form) return
       form.submit = () => store.submit()

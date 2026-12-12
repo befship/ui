@@ -248,7 +248,11 @@ const DescriptionsRoot = React.forwardRef<HTMLDivElement, DescriptionsProps>(
 
           {bordered ? (
             <div className="overflow-x-auto rounded-sm border border-[#f0f0f0]">
-              <table className="w-full table-fixed border-collapse">
+              {/*
+                Use table-auto (not fixed): with column=3 → 6 cells, table-fixed +
+                w-[1%] labels crush nowrap text so it paints over neighboring values.
+              */}
+              <table className="w-full border-collapse">
                 <tbody>
                   {rows.map((row, rowIndex) => (
                     <tr key={rowIndex} className="border-b border-[#f0f0f0] last:border-b-0">
@@ -263,7 +267,7 @@ const DescriptionsRoot = React.forwardRef<HTMLDivElement, DescriptionsProps>(
                               <div
                                 className={cn(
                                   descriptionsCellVariants({ size, role: "label" }),
-                                  "border-b border-[#f0f0f0]"
+                                  "border-b border-[#f0f0f0] whitespace-nowrap"
                                 )}
                                 style={item.labelStyle}
                               >
@@ -272,6 +276,7 @@ const DescriptionsRoot = React.forwardRef<HTMLDivElement, DescriptionsProps>(
                               <div
                                 className={cn(
                                   descriptionsCellVariants({ size, role: "content" }),
+                                  "min-w-0 break-words",
                                   item.className
                                 )}
                                 style={item.contentStyle}
@@ -287,7 +292,7 @@ const DescriptionsRoot = React.forwardRef<HTMLDivElement, DescriptionsProps>(
                             <th
                               className={cn(
                                 descriptionsCellVariants({ size, role: "label" }),
-                                "w-[1%] whitespace-nowrap border-r border-[#f0f0f0] text-left font-normal"
+                                "w-px whitespace-nowrap border-r border-[#f0f0f0] text-left font-normal"
                               )}
                               style={item.labelStyle}
                             >
@@ -297,7 +302,7 @@ const DescriptionsRoot = React.forwardRef<HTMLDivElement, DescriptionsProps>(
                               colSpan={Math.max(1, item.span * 2 - 1)}
                               className={cn(
                                 descriptionsCellVariants({ size, role: "content" }),
-                                "border-r border-[#f0f0f0] last:border-r-0",
+                                "min-w-0 break-words border-r border-[#f0f0f0] last:border-r-0",
                                 item.className
                               )}
                               style={item.contentStyle}
