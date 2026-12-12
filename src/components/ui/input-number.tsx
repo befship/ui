@@ -13,13 +13,14 @@ import { Icon } from "./icon"
  *   Filled → value | <Addon / Addon> → addonBefore / addonAfter
  */
 
+// Disabled look is applied from the `disabled` prop — not has-[:disabled],
+// because stepper buttons disable at min/max and must not gray out the field.
 const inputNumberVariants = cva(
   [
     "inline-flex w-full min-w-0 items-stretch overflow-hidden rounded-[2px] border border-border bg-background",
     "transition-colors",
     "hover:border-primary",
     "focus-within:border-primary focus-within:shadow-[0_0_0_2px_rgba(24,144,255,0.2)]",
-    "has-[:disabled]:pointer-events-none has-[:disabled]:border-border has-[:disabled]:bg-muted",
   ].join(" "),
   {
     variants: {
@@ -203,6 +204,7 @@ const InputNumber = React.forwardRef<HTMLInputElement, InputNumberProps>(
       <span
         className={cn(
           inputNumberVariants({ size }),
+          disabled && "pointer-events-none border-border bg-muted hover:border-border",
           addonBefore && "rounded-l-none",
           addonAfter && "rounded-r-none",
           !addonBefore && !addonAfter && className

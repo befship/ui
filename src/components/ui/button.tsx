@@ -124,9 +124,13 @@ const buttonVariants = cva(
       { shape: "square", size: "sm", class: "h-[22px] w-[22px] px-0" },
       { shape: "square", size: "default", class: "h-8 w-8 px-0" },
       { shape: "square", size: "lg", class: "h-10 w-10 px-0" },
-      // link/text stay shorter in kit (~30 for medium)
-      { variant: "link", size: "default", class: "h-[30px]" },
-      { variant: "text", size: "default", class: "h-[30px]" },
+      // link/text: padding 0 (antd-like); medium height ~30
+      { variant: "link", size: "sm", class: "p-0" },
+      { variant: "link", size: "default", class: "h-[30px] p-0" },
+      { variant: "link", size: "lg", class: "p-0" },
+      { variant: "text", size: "sm", class: "p-0" },
+      { variant: "text", size: "default", class: "h-[30px] p-0" },
+      { variant: "text", size: "lg", class: "p-0" },
     ],
     defaultVariants: {
       variant: "secondary",
