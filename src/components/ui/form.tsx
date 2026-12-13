@@ -161,10 +161,11 @@ async function runRules(
         errors.push(String(rule.message ?? `Max is ${rule.max}`))
       }
     }
-    if (rule.pattern && typeof value === "string" && !rule.pattern.test(value)) {
+    // Skip format checks on empty optional values (Ant Design / async-validator behavior).
+    if (rule.pattern && typeof value === "string" && value !== "" && !rule.pattern.test(value)) {
       errors.push(String(rule.message ?? "Invalid format"))
     }
-    if (rule.type === "email" && typeof value === "string") {
+    if (rule.type === "email" && typeof value === "string" && value !== "") {
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
         errors.push(String(rule.message ?? "Invalid email"))
       }

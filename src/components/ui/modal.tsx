@@ -9,18 +9,20 @@ import { Icon } from "./icon"
 
 /**
  * Modal — Ant Design Open Source kit (Figma page Modal).
- * No COMPONENT_SET in export; drafted from Usage + typical kit visuals.
+ * No COMPONENT_SET in export; drafted from Usage + Ant Design 5 Modal tokens.
  * Implemented with React portal + fixed overlay (no @radix-ui/react-dialog).
  *
- * Visual: mask rgba(0,0,0,0.45); dialog white radius 2; width 520;
- * header pad 24/16 title 16 medium; body pad 24; footer right-aligned.
+ * Visual (Ant Design 5, non-wireframe):
+ * mask rgba(0,0,0,0.45); content white · radius 8 (borderRadiusLG) · pad 20/24;
+ * title 16 / 600 / rgba(0,0,0,0.88); header mb 8; body pad 0; footer mt 12 right-aligned;
+ * close absolute 32² top/end 12.
  */
 
 const modalContentVariants = cva(
   [
     "relative flex w-full flex-col bg-white text-foreground",
-    "rounded-[2px]",
-    "shadow-[0_3px_6px_-4px_rgba(0,0,0,0.12),0_6px_16px_0_rgba(0,0,0,0.08),0_9px_28px_8px_rgba(0,0,0,0.05)]",
+    "rounded-[8px] px-6 py-5",
+    "shadow-[0_6px_16px_0_rgba(0,0,0,0.08),0_3px_6px_-4px_rgba(0,0,0,0.12),0_9px_28px_8px_rgba(0,0,0,0.05)]",
     "outline-none",
   ].join(" "),
   {
@@ -33,6 +35,38 @@ const modalContentVariants = cva(
     defaultVariants: { centered: false },
   }
 )
+
+/** Ant Design `ClosableType` — boolean or close-button config */
+export type ModalClosable =
+  | boolean
+  | {
+      "aria-label"?: string
+      closeIcon?: React.ReactNode
+      disabled?: boolean
+      onClose?: () => void
+    }
+
+function resolveClosable(closable: ModalClosable | undefined): {
+  show: boolean
+  ariaLabel: string
+  closeIcon?: React.ReactNode
+  disabled: boolean
+  onClose?: () => void
+} {
+  if (closable === false) {
+    return { show: false, ariaLabel: "Close", disabled: false }
+  }
+  if (closable === true || closable == null) {
+    return { show: true, ariaLabel: "Close", disabled: false }
+  }
+  return {
+    show: true,
+    ariaLabel: closable["aria-label"] ?? "Close",
+    closeIcon: closable.closeIcon,
+    disabled: closable.disabled ?? false,
+    onClose: closable.onClose,
+  }
+}
 
 type OkType = NonNullable<ButtonProps["variant"]> | "default"
 
@@ -59,7 +93,10 @@ export interface ModalProps
   destroyOnClose?: boolean
   maskClosable?: boolean
   keyboard?: boolean
-  closable?: boolean
+  /** Show close (x); pass object for aria-label / closeIcon / disabled */
+  closable?: ModalClosable
+  /** Custom close icon; `null` / `false` hides the close button */
+  closeIcon?: React.ReactNode
   okText?: React.ReactNode
   cancelText?: React.ReactNode
   okType?: OkType
@@ -161,6 +198,7 @@ const ModalPanel = React.forwardRef<HTMLDivElement, ModalPanelProps>(
       width = 520,
       centered = false,
       closable = true,
+      closeIcon,
       okText = "OK",
       cancelText = "Cancel",
       okType = "primary",
@@ -174,6 +212,11 @@ const ModalPanel = React.forwardRef<HTMLDivElement, ModalPanelProps>(
   ) => {
     const [internalLoading, setInternalLoading] = React.useState(false)
     const loading = confirmLoading || internalLoading
+    const closeCfg = resolveClosable(closable)
+    const resolvedCloseIcon =
+      closeIcon !== undefined ? closeIcon : closeCfg.closeIcon
+    const showClose =
+      closeCfg.show && resolvedCloseIcon !== null && resolvedCloseIcon !== false
 
     const handleOk = async (e: React.MouseEvent) => {
       if (!onOk) {
@@ -196,31 +239,43 @@ const ModalPanel = React.forwardRef<HTMLDivElement, ModalPanelProps>(
       }
     }
 
+    const handleClose = (e: React.MouseEvent | React.KeyboardEvent) => {
+      if (closeCfg.disabled) return
+      closeCfg.onClose?.()
+      onRequestClose(e)
+    }
+
     const widthStyle =
       typeof width === "number" ? `${width}px` : (width ?? "520px")
 
-    const defaultFooter =
-      footer === null ? null : footer !== undefined ? (
-        footer
-      ) : (
-        <div className="flex items-center justify-end gap-2 px-6 py-4">
-          {cancelButtonVisible ? (
-            <Button
-              variant="secondary"
-              onClick={onRequestClose}
-              {...cancelButtonProps}
-            >
-              {cancelText}
-            </Button>
-          ) : null}
+    const defaultButtons = (
+      <>
+        {cancelButtonVisible ? (
           <Button
-            variant={mapOkType(okType)}
-            loading={loading}
-            onClick={handleOk}
-            {...okButtonProps}
+            variant="secondary"
+            onClick={onRequestClose}
+            {...cancelButtonProps}
           >
-            {okText}
+            {cancelText}
           </Button>
+        ) : null}
+        <Button
+          variant={mapOkType(okType)}
+          loading={loading}
+          onClick={handleOk}
+          {...okButtonProps}
+        >
+          {okText}
+        </Button>
+      </>
+    )
+
+    const footerNode =
+      footer === null ? null : footer !== undefined ? (
+        <div className="mt-3">{footer}</div>
+      ) : (
+        <div className="mt-3 flex items-center justify-end gap-2">
+          {defaultButtons}
         </div>
       )
 
@@ -235,31 +290,34 @@ const ModalPanel = React.forwardRef<HTMLDivElement, ModalPanelProps>(
         style={{ width: widthStyle, maxWidth: "calc(100vw - 32px)" }}
         onClick={(e) => e.stopPropagation()}
       >
-        {(title != null && title !== false) || closable ? (
-          <div className="flex items-start gap-3 px-6 py-4">
-            <div className="min-w-0 flex-1">
-              {title != null && title !== false ? (
-                <div
-                  id="ui-modal-title"
-                  className="text-[16px] font-medium leading-6 text-black/85"
-                >
-                  {title}
-                </div>
-              ) : null}
+        {showClose ? (
+          <button
+            type="button"
+            aria-label={closeCfg.ariaLabel}
+            disabled={closeCfg.disabled}
+            className={cn(
+              "absolute end-3 top-3 inline-flex size-8 items-center justify-center rounded-[4px]",
+              "text-black/45 transition-colors hover:bg-black/[0.06] hover:text-black/88",
+              "disabled:pointer-events-none disabled:opacity-40"
+            )}
+            onClick={handleClose}
+          >
+            {resolvedCloseIcon ?? (
+              <Icon name="close" size="sm" aria-hidden />
+            )}
+          </button>
+        ) : null}
+        {title != null && title !== false ? (
+          <div className={cn("mb-2 min-w-0", showClose && "pr-8")}>
+            <div
+              id="ui-modal-title"
+              className="text-[16px] font-semibold leading-6 text-black/[0.88]"
+            >
+              {title}
             </div>
-            {closable ? (
-              <button
-                type="button"
-                aria-label="Close"
-                className="inline-flex size-4 shrink-0 items-center justify-center text-black/45 hover:text-black/75"
-                onClick={onRequestClose}
-              >
-                <Icon name="close" size="sm" aria-hidden />
-              </button>
-            ) : null}
           </div>
         ) : null}
-        <div className="px-6 py-6 text-[14px] leading-[22px] text-black/85">
+        <div className="text-[14px] leading-[22px] text-black/[0.88] [&_p]:mb-2 [&_p]:mt-0 [&_p:last-child]:mb-0">
           {icon ? (
             <div className="flex gap-4">
               <span className="mt-0.5 shrink-0 text-[22px] leading-none">
@@ -271,7 +329,7 @@ const ModalPanel = React.forwardRef<HTMLDivElement, ModalPanelProps>(
             children
           )}
         </div>
-        {defaultFooter}
+        {footerNode}
       </div>
     )
   }
@@ -343,33 +401,39 @@ const ModalRoot = ({
 
   const node = (
     <div
-      className={cn(
-        "fixed inset-0",
-        centered ? "flex items-center justify-center" : "overflow-auto",
-        !open && "pointer-events-none invisible"
-      )}
+      className={cn(!open && "pointer-events-none invisible")}
       style={{ zIndex }}
       aria-hidden={!open}
     >
+      {/* Mask must be fixed (not absolute inside the scroll wrap) so it always covers the viewport */}
       <div
-        className={cn("absolute inset-0 bg-black/45", maskClassName)}
+        className={cn("fixed inset-0 bg-black/45", maskClassName)}
+        style={{ zIndex }}
         onClick={maskClosable ? handleClose : undefined}
       />
       <div
         className={cn(
-          "relative",
-          centered ? "mx-4" : "mx-auto my-[100px] flex justify-center px-4"
+          "fixed inset-0",
+          centered ? "flex items-center justify-center" : "overflow-auto"
         )}
+        style={{ zIndex }}
       >
-        <ModalPanel
-          ref={panelRef}
-          centered={centered}
-          className={className}
-          onRequestClose={handleClose}
-          {...rest}
+        <div
+          className={cn(
+            "relative",
+            centered ? "mx-4" : "mx-auto my-[100px] flex justify-center px-4"
+          )}
         >
-          {children}
-        </ModalPanel>
+          <ModalPanel
+            ref={panelRef}
+            centered={centered}
+            className={className}
+            onRequestClose={handleClose}
+            {...rest}
+          >
+            {children}
+          </ModalPanel>
+        </div>
       </div>
     </div>
   )

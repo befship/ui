@@ -4,7 +4,7 @@
 
 **Source**: Ant Design Open Source kit · page `Modal` (`figma/modal.json`)
 **Import**: `import { Modal } from "@/components/ui/modal"`
-**Visual**: Ant Design kit (Usage draft; no COMPONENT_SET) · **API shape**: Ant Design Modal + portal overlay
+**Visual**: Ant Design 5 Modal (Usage draft; no COMPONENT_SET) · **API shape**: Ant Design Modal + portal overlay
 
 ## Principles
 
@@ -33,11 +33,14 @@ const [open, setOpen] = React.useState(false)
 <>
   <Button variant="primary" onClick={() => setOpen(true)}>Open Modal</Button>
   <Modal
-    open={open}
     title="Basic Modal"
+    closable={{ "aria-label": "Custom Close Button" }}
+    open={open}
     onOk={() => setOpen(false)}
     onCancel={() => setOpen(false)}
   >
+    <p>Some contents...</p>
+    <p>Some contents...</p>
     <p>Some contents...</p>
   </Modal>
 </>
@@ -67,7 +70,7 @@ const [open, setOpen] = React.useState(false)
   open={open}
   title="Title"
   footer={
-    <div className="flex justify-end gap-2 px-6 py-4">
+    <div className="flex justify-end gap-2">
       <Button onClick={() => setOpen(false)}>Return</Button>
       <Button variant="primary" loading={loading} onClick={submit}>
         Submit
@@ -118,7 +121,8 @@ Modal.destroyAll()
 | `destroyOnClose` | `boolean` | `false` | Unmount children when closed |
 | `maskClosable` | `boolean` | `true` | Click mask to close |
 | `keyboard` | `boolean` | `true` | Esc to close |
-| `closable` | `boolean` | `true` | Show close X |
+| `closable` | `boolean \| ClosableType` | `true` | Show close X; object supports `aria-label` / `closeIcon` / `disabled` |
+| `closeIcon` | `ReactNode` | | Custom close icon; `null` / `false` hides close |
 | `okText` / `cancelText` | `ReactNode` | `OK` / `Cancel` | Button labels |
 | `okType` | Button `variant` \| `"default"` | `primary` | OK button variant |
 | `okButtonProps` / `cancelButtonProps` | `ButtonProps` | | Passed to footer buttons |
@@ -133,7 +137,7 @@ Modal.destroyAll()
 
 ## Variants (design)
 
-No Figma COMPONENT_SET — visuals match typical Ant Design Modal stickers / Usage demos (mask `rgba(0,0,0,0.45)`, radius `2`, dropdown-like shadow).
+No Figma COMPONENT_SET — visuals match Ant Design 5 Modal (non-wireframe): mask `rgba(0,0,0,0.45)`, content radius `8`, pad `20px 24px`, title `16/600`, header `mb-8`, footer `mt-12`, absolute close `32²`.
 
 ## Accessibility
 

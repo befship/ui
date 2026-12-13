@@ -25,13 +25,15 @@ export const Basic: Story = {
           Open Modal
         </Button>
         <Modal
-          open={open}
           title="Basic Modal"
+          closable={{ "aria-label": "Custom Close Button" }}
+          open={open}
           onOk={() => setOpen(false)}
           onCancel={() => setOpen(false)}
         >
-          <p className="m-0">Some contents...</p>
-          <p className="m-0">Some contents...</p>
+          <p>Some contents...</p>
+          <p>Some contents...</p>
+          <p>Some contents...</p>
         </Modal>
       </>
     )
@@ -82,7 +84,7 @@ export const CustomFooter: Story = {
           title="Title"
           onCancel={() => setOpen(false)}
           footer={
-            <div className="flex justify-end gap-2 px-6 py-4">
+            <div className="flex justify-end gap-2">
               <Button onClick={() => setOpen(false)}>Return</Button>
               <Button
                 variant="primary"
