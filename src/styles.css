@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 /*
-  Ant Design Open Source kit tokens.
-  Product colors from figma/colors.json — Brand blue-6, Functional red-5/gold-6/green-6, Neutral alpha scale.
+  Ant Design 6 default tokens.
+  Brand blue-6 #1677ff, Functional red-5/gold-6/green-6, Neutral alpha scale.
   Visual: Ant Design · API shape: shadcn-like
 */
 
@@ -88,16 +88,16 @@
   --palette-cyan-8: #006d75;
   --palette-cyan-9: #00474f;
   --palette-cyan-10: #002329;
-  --palette-blue-1: #e6f7ff;
-  --palette-blue-2: #bae7ff;
-  --palette-blue-3: #91d5ff;
-  --palette-blue-4: #69c0ff;
-  --palette-blue-5: #40a9ff;
-  --palette-blue-6: #1890ff;
-  --palette-blue-7: #096dd9;
-  --palette-blue-8: #0050b3;
-  --palette-blue-9: #003a8c;
-  --palette-blue-10: #002766;
+  --palette-blue-1: #e6f4ff;
+  --palette-blue-2: #bae0ff;
+  --palette-blue-3: #91caff;
+  --palette-blue-4: #69b1ff;
+  --palette-blue-5: #4096ff;
+  --palette-blue-6: #1677ff;
+  --palette-blue-7: #0958d9;
+  --palette-blue-8: #003eb3;
+  --palette-blue-9: #002c8c;
+  --palette-blue-10: #001d66;
   --palette-geekblue-1: #f0f5ff;
   --palette-geekblue-2: #d6e4ff;
   --palette-geekblue-3: #adc6ff;
@@ -145,13 +145,14 @@
 
 @theme inline {
   --color-background: #ffffff;
-  --color-foreground: rgba(0, 0, 0, 0.85);
+  --color-foreground: rgba(0, 0, 0, 0.88);
   --color-foreground-secondary: rgba(0, 0, 0, 0.45);
 
-  --color-primary: #1890ff;
-  --color-primary-hover: #40a9ff;
+  --color-primary: #1677ff;
+  --color-primary-hover: #4096ff;
+  --color-primary-active: #0958d9;
   --color-primary-foreground: #ffffff;
-  --color-primary-bg: #e6f7ff;
+  --color-primary-bg: #e6f4ff;
 
   --color-destructive: #ff4d4f;
   --color-destructive-hover: #ff7875;
@@ -169,9 +170,11 @@
   --color-layout-header: #001529;
   --color-layout-sider: #001529;
   --color-layout-trigger: #002140;
-  --color-layout-body: #f0f2f5;
+  --color-layout-body: #f5f5f5;
 
-  --radius-sm: 2px;
+  --radius-sm: 4px;
+  --radius: 6px;
+  --radius-lg: 8px;
   --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue",
     Arial, "Noto Sans", sans-serif;
 

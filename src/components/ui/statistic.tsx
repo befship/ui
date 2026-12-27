@@ -149,7 +149,7 @@ const StatisticRoot = React.forwardRef<HTMLDivElement, StatisticProps>(
         ) : null}
 
         <div
-          className="flex items-center text-[24px] leading-8 text-black/85"
+          className="flex items-center text-[24px] leading-8 text-black/[0.88]"
           style={valueStyle}
         >
           {prefix != null ? (

@@ -17,8 +17,8 @@ import { Icon } from "./icon"
  */
 
 const STATUS_STROKE: Record<string, string> = {
-  normal: "#1890ff",
-  active: "#1890ff",
+  normal: "#1677ff",
+  active: "#1677ff",
   success: "#52c41a",
   exception: "#ff4d4f",
 }
@@ -27,7 +27,7 @@ export type ProgressStatus = "normal" | "exception" | "active" | "success"
 export type ProgressType = "line" | "circle" | "dashboard"
 export type ProgressSize = "default" | "small"
 
-const progressInfoVariants = cva("shrink-0 whitespace-nowrap text-black/85", {
+const progressInfoVariants = cva("shrink-0 whitespace-nowrap text-black/[0.88]", {
   variants: {
     size: {
       default: "text-[14px] leading-[22px]",
@@ -339,7 +339,7 @@ const Progress = React.forwardRef<HTMLDivElement, ProgressProps>(
               ) : (
                 <span
                   className={cn(
-                    "text-black/85",
+                    "text-black/[0.88]",
                     isSmall ? "text-[12px]" : "text-2xl leading-8"
                   )}
                 >

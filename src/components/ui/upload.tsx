@@ -89,7 +89,7 @@ export interface UploadProps
 const pictureCardVariants = cva(
   [
     "relative flex size-[104px] flex-col items-center justify-center overflow-hidden",
-    "rounded-[2px] border border-border bg-background text-sm",
+    "rounded-[8px] border border-border bg-background text-sm",
     "transition-colors",
   ].join(" "),
   {
@@ -274,12 +274,12 @@ function UploadList({
             <div
               key={file.uid}
               className={cn(
-                "group flex h-16 items-center gap-3 rounded-[2px] border border-border px-2",
+                "group flex h-16 items-center gap-3 rounded-[8px] border border-border px-2",
                 "hover:bg-accent",
                 isError && "border-destructive"
               )}
             >
-              <div className="flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-[2px] bg-accent">
+              <div className="flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-[4px] bg-accent">
                 {file.thumbUrl || file.url ? (
                   <img
                     src={file.thumbUrl || file.url}
@@ -326,7 +326,7 @@ function UploadList({
           <div
             key={file.uid}
             className={cn(
-              "group flex h-[22px] items-center gap-2 rounded-[2px] px-1 text-sm hover:bg-accent",
+              "group flex h-[22px] items-center gap-2 rounded-[4px] px-1 text-sm hover:bg-accent",
               isError && "text-destructive"
             )}
           >
@@ -575,7 +575,7 @@ const Upload = React.forwardRef<HTMLDivElement, UploadProps>(
             className={cn(
               pictureCardVariants({ status: "normal" }),
               "cursor-pointer border-dashed bg-accent text-foreground-secondary",
-              "hover:border-primary hover:text-primary",
+              "hover:border-primary-hover hover:text-primary",
               mergedDisabled && "pointer-events-none opacity-50"
             )}
             onClick={openDialog}
@@ -624,7 +624,7 @@ const Upload = React.forwardRef<HTMLDivElement, UploadProps>(
             tabIndex={mergedDisabled ? -1 : 0}
             aria-disabled={mergedDisabled || undefined}
             className={cn(
-              "flex w-full max-w-[395px] cursor-pointer flex-col items-center justify-center rounded-[2px]",
+              "flex w-full max-w-[395px] cursor-pointer flex-col items-center justify-center rounded-[8px]",
               "border border-dashed border-border bg-accent px-4 py-8 text-center transition-colors",
               dragOver && "border-primary",
               mergedDisabled && "pointer-events-none opacity-50"

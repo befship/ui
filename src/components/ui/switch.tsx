@@ -33,8 +33,8 @@ const switchTrackVariants = cva(
         default: "h-[22px] min-w-11",
       },
       checked: {
-        true: "bg-primary",
-        false: "bg-[#bfbfbf]",
+        true: "bg-primary hover:bg-primary-hover",
+        false: "bg-black/25 hover:bg-black/45",
       },
     },
     defaultVariants: {

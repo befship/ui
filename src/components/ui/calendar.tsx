@@ -21,7 +21,7 @@ const calendarVariants = cva(
     variants: {
       fullscreen: {
         true: "min-w-[280px]",
-        false: "w-[280px] rounded-[2px] border border-border shadow-[0_3px_6px_-4px_rgba(0,0,0,.12),0_6px_16px_0_rgba(0,0,0,.08),0_9px_28px_8px_rgba(0,0,0,.05)]",
+        false: "w-[280px] rounded-[8px] border border-border shadow-[0_3px_6px_-4px_rgba(0,0,0,.12),0_6px_16px_0_rgba(0,0,0,.08),0_9px_28px_8px_rgba(0,0,0,.05)]",
       },
     },
     defaultVariants: { fullscreen: true },
@@ -69,7 +69,7 @@ const dateCellVariants = cva(
         fullscreen: false,
         selected: false,
         disabled: false,
-        class: "hover:bg-muted rounded-[2px]",
+        class: "hover:bg-muted rounded-[4px]",
       },
     ],
     defaultVariants: {
@@ -88,7 +88,7 @@ const dateValueVariants = cva(
     variants: {
       fullscreen: {
         true: "h-[22px] px-0.5",
-        false: "size-6 rounded-[2px]",
+        false: "size-6 rounded-[4px]",
       },
       inView: {
         true: "",
@@ -144,7 +144,7 @@ const monthCellVariants = cva(
     variants: {
       fullscreen: {
         true: "min-h-[116px] cursor-pointer border-t border-divider px-1 pt-1 text-left hover:bg-muted",
-        false: "flex h-8 cursor-pointer items-center justify-center rounded-[2px] hover:bg-muted",
+        false: "flex h-8 cursor-pointer items-center justify-center rounded-[4px] hover:bg-muted",
       },
       selected: {
         true: "",
@@ -343,7 +343,7 @@ function HeaderSelect({
   return (
     <label
       className={cn(
-        "relative inline-flex h-8 items-center gap-1 rounded-[2px] border border-border bg-background px-2 text-sm",
+        "relative inline-flex h-8 items-center gap-1 rounded-[6px] border border-border bg-background px-2 text-sm",
         className
       )}
     >
@@ -379,7 +379,7 @@ function ModeSwitch({
     <div
       role="group"
       aria-label="Calendar mode"
-      className="inline-flex h-8 overflow-hidden rounded-[2px] border border-border"
+      className="inline-flex h-8 overflow-hidden rounded-[6px] border border-border"
     >
       {(["month", "year"] as const).map((m) => (
         <button

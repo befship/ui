@@ -17,17 +17,17 @@ import { Icon } from "./icon"
 // because stepper buttons disable at min/max and must not gray out the field.
 const inputNumberVariants = cva(
   [
-    "inline-flex w-full min-w-0 items-stretch overflow-hidden rounded-[2px] border border-border bg-background",
+    "inline-flex w-full min-w-0 items-stretch overflow-hidden rounded-[6px] border border-border bg-background",
     "transition-colors",
-    "hover:border-primary",
-    "focus-within:border-primary focus-within:shadow-[0_0_0_2px_rgba(24,144,255,0.2)]",
+    "hover:border-primary-hover",
+    "focus-within:border-primary focus-within:shadow-[0_0_0_2px_rgba(5,145,255,0.1)]",
   ].join(" "),
   {
     variants: {
       size: {
-        sm: "h-6",
+        sm: "h-6 rounded-[4px]",
         default: "h-8",
-        lg: "h-10",
+        lg: "h-10 rounded-[8px]",
       },
     },
     defaultVariants: { size: "default" },
@@ -124,8 +124,8 @@ const Addon = ({
   <span
     className={cn(
       "inline-flex shrink-0 items-center border border-border bg-accent px-3 text-sm text-foreground",
-      position === "before" && "rounded-l-[2px] border-r-0",
-      position === "after" && "rounded-r-[2px] border-l-0"
+      position === "before" && "rounded-l-[6px] border-r-0",
+      position === "after" && "rounded-r-[6px] border-l-0"
     )}
   >
     {children}

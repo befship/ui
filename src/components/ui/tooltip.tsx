@@ -23,7 +23,7 @@ const PRESET_COLORS: Record<string, string> = {
   orange: "#fa8c16",
   cyan: "#13c2c2",
   green: "#52c41a",
-  blue: "#1890ff",
+  blue: "#1677ff",
   purple: "#722ed1",
   geekblue: "#2f54eb",
   "geek blue": "#2f54eb",
@@ -50,7 +50,7 @@ export type TooltipPlacement =
 
 const tooltipBodyVariants = cva(
   [
-    "z-50 max-w-xs break-words rounded-[2px] px-2 py-[6px]",
+    "z-50 max-w-xs break-words rounded-[6px] px-2 py-[6px]",
     "text-[14px] leading-[22px] text-white",
     "shadow-[0_0_8px_rgba(0,0,0,0.15)]",
   ].join(" "),
@@ -379,7 +379,7 @@ const Tooltip = React.forwardRef<HTMLSpanElement, TooltipProps>(
                 top: coords?.top ?? -9999,
                 left: coords?.left ?? -9999,
                 backgroundColor: isColored ? bg : undefined,
-                color: isLight ? "rgba(0,0,0,0.85)" : "#ffffff",
+                color: isLight ? "rgba(0,0,0,0.88)" : "#ffffff",
                 zIndex: 50,
               }}
               onMouseEnter={isHover ? show : undefined}

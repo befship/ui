@@ -140,7 +140,7 @@ type AnyRecord = Record<string, unknown>
 const tableCellVariants = cva(
   [
     "box-border border-0 border-b border-solid border-[rgba(0,0,0,0.06)]",
-    "text-sm leading-[22px] text-[rgba(0,0,0,0.85)]",
+    "text-sm leading-[22px] text-[rgba(0,0,0,0.88)]",
     "transition-colors",
   ].join(" "),
   {
@@ -149,7 +149,7 @@ const tableCellVariants = cva(
         /** Figma Size=small — pad 8, h 39 */
         small: "px-2 py-2",
         /** Figma Size=medium — pad 12, h 47 */
-        middle: "px-3 py-3",
+        middle: "px-2 py-3",
         /** Figma Size=large — pad 16, h 55 */
         large: "px-4 py-4",
       },
@@ -159,7 +159,7 @@ const tableCellVariants = cva(
         right: "text-right",
       },
       header: {
-        true: "bg-[#fafafa] font-medium",
+        true: "bg-[#fafafa] font-semibold whitespace-nowrap",
         false: "bg-transparent font-normal",
       },
       bordered: {
@@ -189,7 +189,7 @@ const tableRowVariants = cva("transition-colors", {
     },
     selected: {
       /** Ant Design selected row (kit usage); hover kit uses #fafafa */
-      true: "bg-[#e6f7ff] hover:bg-[#e6f7ff]",
+      true: "bg-[#e6f4ff] hover:bg-[#bae0ff]",
       false: "",
     },
   },
@@ -286,7 +286,7 @@ function DefaultExpandIcon({
     <button
       type="button"
       className={cn(
-        "inline-flex size-4 items-center justify-center rounded-[2px] border border-solid border-[#d9d9d9]",
+        "inline-flex size-4 items-center justify-center rounded-[4px] border border-solid border-[#d9d9d9]",
         "bg-white text-[10px] leading-none text-[rgba(0,0,0,0.65)]",
         "hover:border-primary hover:text-primary"
       )}
@@ -613,7 +613,7 @@ function TableInner<RecordType extends AnyRecord = AnyRecord>(
       {...props}
     >
       {renderTitle != null ? (
-        <div className="box-border px-2 py-5 text-base font-medium text-[rgba(0,0,0,0.85)]">
+        <div className="box-border px-2 py-5 text-base font-medium text-[rgba(0,0,0,0.88)]">
           {renderTitle}
         </div>
       ) : null}
@@ -621,7 +621,7 @@ function TableInner<RecordType extends AnyRecord = AnyRecord>(
       <div
         className={cn(
           "relative overflow-auto",
-          bordered && "rounded-[2px] border border-solid border-[rgba(0,0,0,0.06)]"
+          bordered && "rounded-[8px] border border-solid border-[rgba(0,0,0,0.06)]"
         )}
         style={{
           maxHeight: scroll?.y,
@@ -637,13 +637,18 @@ function TableInner<RecordType extends AnyRecord = AnyRecord>(
             // `scroll.x: true` → grow past the viewport (horizontal scroll) while
             // keeping fixed layout so column `width` + ellipsis actually clip.
             // Numeric/string `scroll.x` is an explicit min width.
+            // `scroll.x: "max-content"` sizes columns to content, which needs
+            // auto layout — fixed layout splits width evenly and nowrap
+            // headers paint over neighbouring columns.
             minWidth:
               scroll?.x === true
                 ? "max-content"
                 : typeof scroll?.x === "number"
                   ? scroll.x
                   : scroll?.x,
-            tableLayout: tableLayout ?? (scroll?.x ? "fixed" : undefined),
+            tableLayout:
+              tableLayout ??
+              (scroll?.x && scroll.x !== "max-content" ? "fixed" : undefined),
           }}
         >
           {showHeader ? (
@@ -736,6 +741,9 @@ function TableInner<RecordType extends AnyRecord = AnyRecord>(
                           bordered,
                           ellipsis: !!col.ellipsis,
                         }),
+                        // Fixed/numeric widths + table-fixed still let header
+                        // text paint over the next column unless clipped.
+                        col.width != null && "overflow-hidden",
                         col.sorter && "cursor-pointer select-none",
                         headerCell.className,
                         col.className
@@ -991,7 +999,7 @@ function TableInner<RecordType extends AnyRecord = AnyRecord>(
       </div>
 
       {renderFooter != null ? (
-        <div className="box-border border-0 border-t border-solid border-[rgba(0,0,0,0.06)] px-2 py-4 text-sm text-[rgba(0,0,0,0.85)]">
+        <div className="box-border border-0 border-t border-solid border-[rgba(0,0,0,0.06)] px-2 py-4 text-sm text-[rgba(0,0,0,0.88)]">
           {renderFooter}
         </div>
       ) : null}

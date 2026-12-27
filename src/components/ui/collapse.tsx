@@ -38,7 +38,7 @@ export type CollapseItemType = {
 const collapseVariants = cva("box-border text-[14px] leading-[22px] text-foreground", {
   variants: {
     bordered: {
-      true: "rounded-[2px] border border-solid border-border bg-transparent",
+      true: "rounded-[8px] border border-solid border-border bg-transparent",
       false: "border-0 bg-transparent",
     },
     ghost: {

@@ -23,17 +23,17 @@ const inputSizeMap = {
 } as const
 
 const inputPaddingMap = {
-  sm: "px-2",
-  default: "px-3",
-  lg: "px-3",
+  sm: "rounded-[4px] px-[7px]",
+  default: "px-[11px]",
+  lg: "rounded-[8px] px-[11px]",
 } as const
 
 const inputWrapperVariants = cva(
   [
-    "inline-flex w-full min-w-0 items-center rounded-[2px] border border-border bg-background",
+    "inline-flex w-full min-w-0 items-center rounded-[6px] border border-border bg-background",
     "transition-colors",
-    "hover:border-primary",
-    "focus-within:border-primary focus-within:shadow-[0_0_0_2px_rgba(24,144,255,0.2)]",
+    "hover:border-primary-hover",
+    "focus-within:border-primary focus-within:shadow-[0_0_0_2px_rgba(5,145,255,0.1)]",
     "has-[:disabled]:pointer-events-none has-[:disabled]:border-border has-[:disabled]:bg-muted",
   ].join(" "),
   {
@@ -46,9 +46,9 @@ const inputWrapperVariants = cva(
       status: {
         default: "",
         error:
-          "border-destructive hover:border-destructive focus-within:border-destructive focus-within:shadow-[0_0_0_2px_rgba(255,77,79,0.2)]",
+          "border-destructive hover:border-destructive focus-within:border-destructive focus-within:shadow-[0_0_0_2px_rgba(255,38,5,0.06)]",
         warning:
-          "border-warning hover:border-warning focus-within:border-warning focus-within:shadow-[0_0_0_2px_rgba(250,173,20,0.2)]",
+          "border-warning hover:border-warning focus-within:border-warning focus-within:shadow-[0_0_0_2px_rgba(255,215,5,0.1)]",
       },
     },
     defaultVariants: {
@@ -90,8 +90,8 @@ const Addon = ({
   <span
     className={cn(
       "inline-flex shrink-0 items-center border border-border bg-accent px-3 text-sm text-foreground",
-      position === "before" && "rounded-l-[2px] border-r-0",
-      position === "after" && "rounded-r-[2px] border-l-0"
+      position === "before" && "rounded-l-[6px] border-r-0",
+      position === "after" && "rounded-r-[6px] border-l-0"
     )}
   >
     {children}
@@ -288,11 +288,11 @@ const InputSearch = React.forwardRef<HTMLInputElement, InputSearchProps>(
             type="button"
             disabled={disabled || loading}
             className={cn(
-              "inline-flex shrink-0 items-center justify-center rounded-r-[2px] border border-l-0 border-primary bg-primary px-3 text-primary-foreground",
+              "inline-flex shrink-0 items-center justify-center rounded-r-[6px] border border-l-0 border-primary bg-primary px-3 text-primary-foreground",
               "hover:bg-primary-hover disabled:pointer-events-none disabled:opacity-50",
-              size === "sm" && "h-6",
+              size === "sm" && "h-6 rounded-r-[4px]",
               size === "default" && "h-8",
-              size === "lg" && "h-10 px-4 text-base"
+              size === "lg" && "h-10 rounded-r-[8px] px-4 text-base"
             )}
             onClick={(e) => commitSearch(e)}
           >
@@ -385,26 +385,26 @@ export interface InputTextAreaProps
 
 const textAreaVariants = cva(
   [
-    "w-full min-w-0 rounded-[2px] border border-border bg-background text-sm leading-[22px] text-foreground",
-    "px-3 py-[5px] outline-none transition-colors",
+    "w-full min-w-0 rounded-[6px] border border-border bg-background text-sm leading-[22px] text-foreground",
+    "px-[11px] py-1 outline-none transition-colors",
     "placeholder:text-muted-foreground",
-    "hover:border-primary",
-    "focus:border-primary focus:shadow-[0_0_0_2px_rgba(24,144,255,0.2)]",
+    "hover:border-primary-hover",
+    "focus:border-primary focus:shadow-[0_0_0_2px_rgba(5,145,255,0.1)]",
     "disabled:pointer-events-none disabled:bg-muted disabled:text-muted-foreground disabled:border-border",
   ].join(" "),
   {
     variants: {
       size: {
-        sm: "text-sm",
+        sm: "rounded-[4px] text-sm",
         default: "text-sm",
-        lg: "text-base leading-6",
+        lg: "rounded-[8px] text-base leading-6",
       },
       status: {
         default: "",
         error:
-          "border-destructive hover:border-destructive focus:border-destructive focus:shadow-[0_0_0_2px_rgba(255,77,79,0.2)]",
+          "border-destructive hover:border-destructive focus:border-destructive focus:shadow-[0_0_0_2px_rgba(255,38,5,0.06)]",
         warning:
-          "border-warning hover:border-warning focus:border-warning focus:shadow-[0_0_0_2px_rgba(250,173,20,0.2)]",
+          "border-warning hover:border-warning focus:border-warning focus:shadow-[0_0_0_2px_rgba(255,215,5,0.1)]",
       },
     },
     defaultVariants: { size: "default", status: "default" },

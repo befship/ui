@@ -24,7 +24,7 @@ const skeletonBlock = cva(
       },
       round: {
         true: "rounded-full",
-        false: "rounded-[2px]",
+        false: "rounded-[4px]",
       },
     },
     defaultVariants: {
@@ -118,7 +118,7 @@ const SkeletonAvatar = React.forwardRef<HTMLSpanElement, SkeletonAvatarProps>(
             active: !!active,
             round: shape !== "square",
           }),
-          shape === "square" && "rounded-[2px]",
+          shape === "square" && "rounded-[4px]",
           className
         )}
         style={{ width: dim, height: dim, ...style }}
@@ -155,7 +155,7 @@ const SkeletonInput = React.forwardRef<HTMLSpanElement, SkeletonInputProps>(
         aria-hidden
         className={cn(
           skeletonBlock({ active: !!active, round: false }),
-          "inline-block min-w-[160px] rounded-[2px]",
+          "inline-block min-w-[160px] rounded-[4px]",
           block && "w-full min-w-0",
           className
         )}
@@ -179,7 +179,7 @@ const SkeletonImage = React.forwardRef<HTMLDivElement, SkeletonImageProps>(
         aria-hidden
         className={cn(
           skeletonBlock({ active: !!active, round: false }),
-          "relative flex size-[96px] items-center justify-center overflow-hidden rounded-[2px]",
+          "relative flex size-[96px] items-center justify-center overflow-hidden rounded-[4px]",
           className
         )}
         style={style}
@@ -216,7 +216,7 @@ const SkeletonNode = React.forwardRef<HTMLDivElement, SkeletonNodeProps>(
         aria-hidden
         className={cn(
           skeletonBlock({ active: !!active, round: false }),
-          "inline-flex items-center justify-center rounded-[2px]",
+          "inline-flex items-center justify-center rounded-[4px]",
           fullSize ? "size-full" : "size-20",
           className
         )}

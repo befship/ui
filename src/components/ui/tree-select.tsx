@@ -490,7 +490,7 @@ const TreeSelect = React.forwardRef<HTMLButtonElement, TreeSelectProps>(
               if (showSearch) e.preventDefault()
             }}
             className={cn(
-              "z-50 max-h-64 min-w-[var(--radix-popover-trigger-width)] overflow-auto rounded-[2px] bg-background py-1",
+              "z-50 max-h-64 min-w-[var(--radix-popover-trigger-width)] overflow-auto rounded-[8px] bg-background py-1",
               "shadow-[0_3px_6px_-4px_rgba(0,0,0,0.12),0_6px_16px_0_rgba(0,0,0,0.08),0_9px_28px_8px_rgba(0,0,0,0.05)]",
               popupClassName
             )}
@@ -502,7 +502,7 @@ const TreeSelect = React.forwardRef<HTMLButtonElement, TreeSelectProps>(
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                   placeholder="Search"
-                  className="h-7 w-full rounded-[2px] border border-border bg-background px-2 text-sm outline-none focus:border-primary"
+                  className="h-7 w-full rounded-[6px] border border-border bg-background px-2 text-sm outline-none focus:border-primary"
                 />
               </div>
             ) : null}

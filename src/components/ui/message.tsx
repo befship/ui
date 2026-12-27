@@ -24,17 +24,17 @@ export type MessageType =
 
 const TYPE_ICON: Record<MessageType, { name: string; color: string; spin?: boolean }> = {
   success: { name: "check-circle", color: "#52c41a" },
-  error: { name: "close-circle", color: "#f5222d" },
-  info: { name: "info-circle", color: "#1890ff" },
-  warning: { name: "exclamation-circle", color: "#ffa940" },
-  loading: { name: "loading", color: "#1890ff", spin: true },
+  error: { name: "close-circle", color: "#ff4d4f" },
+  info: { name: "info-circle", color: "#1677ff" },
+  warning: { name: "exclamation-circle", color: "#faad14" },
+  loading: { name: "loading", color: "#1677ff", spin: true },
 }
 
 const messageItemVariants = cva(
   [
     "pointer-events-auto inline-flex items-center gap-2",
-    "rounded-[2px] bg-white px-4 py-2.5",
-    "text-[14px] leading-[22px] font-normal text-black/85",
+    "rounded-[8px] bg-white px-3 py-[9px]",
+    "text-[14px] leading-[22px] font-normal text-black/[0.88]",
     "shadow-[0_3px_6px_-4px_rgba(0,0,0,0.12),0_6px_16px_0_rgba(0,0,0,0.08),0_9px_28px_8px_rgba(0,0,0,0.05)]",
   ].join(" ")
 )

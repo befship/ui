@@ -73,12 +73,12 @@ const anchorVariants = cva("relative text-[14px] leading-[22px]", {
 const linkVariants = cva(
   [
     "relative block truncate text-black/65 transition-colors",
-    "hover:text-black/85",
+    "hover:text-black/[0.88]",
   ].join(" "),
   {
     variants: {
       active: {
-        true: "text-[#1890ff] hover:text-[#1890ff]",
+        true: "text-primary hover:text-primary",
         false: "",
       },
       direction: {
@@ -472,7 +472,7 @@ function ActiveInk({ activeHref }: { activeHref: string }) {
     <div
       ref={ref}
       aria-hidden
-      className="absolute left-0 w-0.5 bg-[#1890ff] transition-[top,height] duration-200"
+      className="absolute left-0 w-0.5 bg-primary transition-[top,height] duration-200"
       style={{ top: 0, height: 0 }}
     />
   )

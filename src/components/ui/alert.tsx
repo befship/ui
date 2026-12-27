@@ -20,7 +20,7 @@ export type AlertType = "success" | "info" | "warning" | "error"
 
 const TYPE_ICON: Record<AlertType, { name: string; color: string }> = {
   success: { name: "check-circle", color: "#52c41a" },
-  info: { name: "info-circle", color: "#1890ff" },
+  info: { name: "info-circle", color: "#1677ff" },
   warning: { name: "exclamation-circle", color: "#faad14" },
   error: { name: "close-circle", color: "#ff4d4f" },
 }
@@ -28,14 +28,14 @@ const TYPE_ICON: Record<AlertType, { name: string; color: string }> = {
 const alertVariants = cva(
   [
     "box-border relative flex w-full gap-2",
-    "rounded-[2px] border border-solid px-4 py-[9px]",
-    "text-[14px] leading-[22px] font-normal text-black/85",
+    "rounded-[8px] border border-solid px-3 py-2",
+    "text-[14px] leading-[22px] font-normal text-black/[0.88]",
   ].join(" "),
   {
     variants: {
       type: {
         success: "border-[#b7eb8f] bg-[#f6ffed]",
-        info: "border-[#91d5ff] bg-[#e6f7ff]",
+        info: "border-[#91caff] bg-[#e6f4ff]",
         warning: "border-[#ffe58f] bg-[#fffbe6]",
         error: "border-[#ffccc7] bg-[#fff2f0]",
       },
@@ -43,17 +43,22 @@ const alertVariants = cva(
         true: "rounded-none border-x-0 border-t-0",
         false: "",
       },
+      withDescription: {
+        true: "items-start px-6 py-5",
+        false: "items-center",
+      },
     },
     defaultVariants: {
       type: "info",
       banner: false,
+      withDescription: false,
     },
   }
 )
 
 export interface AlertProps
   extends Omit<React.HTMLAttributes<HTMLDivElement>, "title">,
-    VariantProps<typeof alertVariants> {
+    Omit<VariantProps<typeof alertVariants>, "withDescription"> {
   /** Figma Type axis */
   type?: AlertType
   /** Title / main message */
@@ -132,8 +137,7 @@ const Alert = React.forwardRef<HTMLDivElement, AlertProps>(
         ref={ref}
         role="alert"
         className={cn(
-          alertVariants({ type: resolvedType, banner }),
-          hasDescription ? "items-start" : "items-center",
+          alertVariants({ type: resolvedType, banner, withDescription: hasDescription }),
           className
         )}
         style={style}
@@ -155,8 +159,8 @@ const Alert = React.forwardRef<HTMLDivElement, AlertProps>(
             <div
               className={cn(
                 hasDescription
-                  ? "mb-1 text-[16px] leading-6 font-normal text-black/85"
-                  : "text-[14px] leading-[22px] text-black/85"
+                  ? "mb-1 text-[16px] leading-6 font-normal text-black/[0.88]"
+                  : "text-[14px] leading-[22px] text-black/[0.88]"
               )}
             >
               {message}

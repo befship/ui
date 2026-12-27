@@ -17,7 +17,7 @@ import { cn } from "@/lib/utils"
 
 const segmentedGroupVariants = cva(
   [
-    "inline-flex w-fit max-w-full items-stretch rounded-[2px] bg-black/[0.06] p-0.5",
+    "inline-flex w-fit max-w-full items-stretch rounded-[6px] bg-black/[0.06] p-0.5",
     "align-middle",
   ].join(" "),
   {
@@ -28,11 +28,11 @@ const segmentedGroupVariants = cva(
       },
       size: {
         /** Figma small: track ~26, items h~22 */
-        small: "min-h-[26px]",
+        small: "min-h-6 rounded-[4px]",
         /** Figma medium: track ~32, items h~28 */
         middle: "min-h-8",
         /** Figma large: track ~40, items h~36 */
-        large: "min-h-10",
+        large: "min-h-10 rounded-[8px]",
       },
     },
     defaultVariants: {
@@ -45,9 +45,9 @@ const segmentedGroupVariants = cva(
 const segmentedItemVariants = cva(
   [
     "relative inline-flex shrink-0 cursor-pointer items-center justify-center gap-1.5",
-    "rounded-[2px] border-0 bg-transparent font-normal text-[14px] leading-[22px]",
+    "rounded-[4px] border-0 bg-transparent font-normal text-[14px] leading-[22px]",
     "text-black/65 transition-colors outline-none select-none",
-    "hover:text-black/85",
+    "hover:text-black/[0.88]",
     "focus-visible:ring-2 focus-visible:ring-primary/40",
     "disabled:cursor-not-allowed disabled:text-black/25 disabled:hover:text-black/25",
     "data-[selected=true]:bg-white data-[selected=true]:text-[#262626]",
@@ -57,9 +57,9 @@ const segmentedItemVariants = cva(
   {
     variants: {
       size: {
-        small: "h-[22px] px-[7px]",
-        middle: "h-7 px-[11px] py-[3px]",
-        large: "h-9 px-[11px] py-[7px]",
+        small: "h-5 rounded-[2px] px-[7px]",
+        middle: "h-7 rounded-[4px] px-[11px] py-[3px]",
+        large: "h-9 rounded-[6px] px-[11px] py-[7px]",
       },
       block: {
         true: "flex-1",

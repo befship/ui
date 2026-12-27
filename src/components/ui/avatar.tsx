@@ -47,7 +47,7 @@ const avatarVariants = cva(
       shape: {
         circle: "rounded-full",
         /** Figma square radius 2 */
-        square: "rounded-[2px]",
+        square: "rounded-[6px]",
       },
     },
     defaultVariants: {
@@ -145,7 +145,7 @@ const Avatar = React.forwardRef<HTMLSpanElement, AvatarProps>(
     let bg = "#cccccc"
     let color = "#ffffff"
     if (hasText) {
-      bg = "#1890ff"
+      bg = "#1677ff"
       color = "#ffffff"
     } else if (showIcon) {
       bg = "#bfbfbf"

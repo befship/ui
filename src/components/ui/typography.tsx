@@ -41,7 +41,7 @@ const textVariants = cva("text-sm leading-[22px]", {
     },
     mark: { true: "bg-[#ffe58f] px-0.5", false: "" },
     code: {
-      true: "rounded-[2px] border border-border bg-muted px-1 py-0.5 font-mono text-[85%]",
+      true: "rounded-[4px] border border-border bg-muted px-1 py-0.5 font-mono text-[85%]",
       false: "",
     },
     delete: { true: "line-through", false: "" },
@@ -50,7 +50,7 @@ const textVariants = cva("text-sm leading-[22px]", {
     italic: { true: "italic", false: "" },
     disabled: { true: "text-muted-foreground cursor-not-allowed", false: "" },
     keyboard: {
-      true: "rounded-[2px] border border-border bg-muted px-1.5 font-mono text-[90%] shadow-[inset_0_-1px_0_rgba(0,0,0,0.1)]",
+      true: "rounded-[4px] border border-border bg-muted px-1.5 font-mono text-[90%] shadow-[inset_0_-1px_0_rgba(0,0,0,0.1)]",
       false: "",
     },
   },

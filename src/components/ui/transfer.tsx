@@ -68,18 +68,18 @@ export interface TransferProps
 }
 
 const transferListVariants = cva(
-  "flex w-[180px] flex-col overflow-hidden rounded-[2px] border border-border bg-background"
+  "flex w-[180px] flex-col overflow-hidden rounded-[8px] border border-border bg-background"
 )
 
 const transferItemVariants = cva(
   [
-    "flex h-[34px] cursor-pointer items-center gap-2 px-3 text-sm leading-[22px] text-foreground",
+    "flex h-8 cursor-pointer items-center gap-2 px-3 text-sm leading-[22px] text-foreground",
     "transition-colors hover:bg-muted",
   ].join(" "),
   {
     variants: {
       selected: {
-        true: "bg-primary-bg hover:bg-[#bae7ff]",
+        true: "bg-primary-bg hover:bg-[#bae0ff]",
         false: "",
       },
       disabled: {
@@ -279,7 +279,7 @@ function TransferList({
                     <button
                       type="button"
                       className={cn(
-                        "inline-flex size-5 shrink-0 items-center justify-center rounded-[2px] text-foreground-secondary",
+                        "inline-flex size-5 shrink-0 items-center justify-center rounded-[4px] text-foreground-secondary",
                         "hover:text-foreground",
                         (disabled || item.disabled) &&
                           "pointer-events-none opacity-40"

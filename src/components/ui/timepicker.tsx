@@ -16,18 +16,18 @@ import { Icon } from "./icon"
 
 const timePickerTriggerVariants = cva(
   [
-    "relative flex w-full min-w-[128px] cursor-pointer items-center gap-2 rounded-[2px] border border-border bg-background text-left text-sm leading-[22px]",
+    "relative flex w-full min-w-[128px] cursor-pointer items-center gap-2 rounded-[6px] border border-border bg-background text-left text-sm leading-[22px]",
     "transition-colors outline-none",
-    "hover:border-primary",
-    "focus-within:border-primary focus-within:shadow-[0_0_0_2px_rgba(24,144,255,0.2)]",
+    "hover:border-primary-hover",
+    "focus-within:border-primary focus-within:shadow-[0_0_0_2px_rgba(5,145,255,0.1)]",
     "disabled:pointer-events-none disabled:cursor-not-allowed disabled:bg-muted disabled:text-muted-foreground",
   ].join(" "),
   {
     variants: {
       size: {
-        sm: "h-6 px-3",
+        sm: "h-6 rounded-[4px] px-[7px]",
         default: "h-8 px-[11px]",
-        lg: "h-10 px-3 text-base leading-6",
+        lg: "h-10 rounded-[8px] px-[11px] text-base leading-6",
       },
       filled: {
         true: "text-foreground",
@@ -428,7 +428,7 @@ const TimePicker = React.forwardRef<HTMLButtonElement, TimePickerProps>(
             align="start"
             sideOffset={4}
             className={cn(
-              "z-50 overflow-hidden rounded-[2px] bg-background",
+              "z-50 overflow-hidden rounded-[8px] bg-background",
               "shadow-[0_3px_6px_-4px_rgba(0,0,0,0.12),0_6px_16px_0_rgba(0,0,0,0.08),0_9px_28px_8px_rgba(0,0,0,0.05)]",
               popupClassName
             )}
@@ -590,7 +590,7 @@ const TimeRangePicker = React.forwardRef<HTMLButtonElement, TimeRangePickerProps
             align="start"
             sideOffset={4}
             className={cn(
-              "z-50 overflow-hidden rounded-[2px] bg-background",
+              "z-50 overflow-hidden rounded-[8px] bg-background",
               "shadow-[0_3px_6px_-4px_rgba(0,0,0,0.12),0_6px_16px_0_rgba(0,0,0,0.08),0_9px_28px_8px_rgba(0,0,0,0.05)]",
               popupClassName
             )}

@@ -24,7 +24,7 @@ export type TimelineItemColor =
   | (string & {})
 
 const ITEM_COLORS: Record<string, string> = {
-  blue: "#1890ff",
+  blue: "#1677ff",
   red: "#ff4d4f",
   green: "#52c41a",
   gray: "rgba(0,0,0,0.25)",
@@ -134,7 +134,7 @@ const TimelineItem = React.forwardRef<HTMLLIElement, TimelineItemProps>(
     const contentBlock = (
       <div
         className={cn(
-          "relative top-[-6px] mb-[20px] break-words text-black/85",
+          "relative top-[-6px] mb-[20px] break-words text-black/[0.88]",
           __pending && "text-black/25"
         )}
       >

@@ -16,7 +16,7 @@ import { Icon } from "./icon"
 
 const paginationItemVariants = cva(
   [
-    "inline-flex items-center justify-center rounded-[2px] border text-sm leading-[22px]",
+    "inline-flex items-center justify-center rounded-[6px] border border-transparent text-sm leading-[22px]",
     "select-none transition-colors",
     "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40",
     "disabled:pointer-events-none disabled:bg-muted disabled:text-muted-foreground disabled:border-border",
@@ -27,24 +27,24 @@ const paginationItemVariants = cva(
         /** Figma Size=medium — 32² */
         default: "h-8 min-w-8 px-[7px]",
         /** Figma Size=small — 24² (mini) */
-        sm: "h-6 min-w-6 px-2 border-transparent bg-transparent",
+        sm: "h-6 min-w-6 px-2 bg-transparent",
       },
       active: {
-        true: "border-primary font-medium text-primary",
+        true: "border-primary bg-background font-semibold text-primary hover:border-primary-hover hover:text-primary-hover",
         false:
-          "border-border bg-background text-foreground hover:border-primary hover:text-primary",
+          "bg-background text-foreground hover:bg-black/[0.06]",
       },
     },
     compoundVariants: [
       {
         size: "sm",
         active: false,
-        class: "hover:border-transparent hover:bg-transparent hover:text-primary",
+        class: "hover:bg-transparent hover:text-primary",
       },
       {
         size: "sm",
         active: true,
-        class: "border-primary bg-transparent",
+        class: "border-primary bg-transparent font-semibold",
       },
     ],
     defaultVariants: {
@@ -312,7 +312,7 @@ const Pagination = React.forwardRef<HTMLElement, PaginationProps>(
           <label className="inline-flex items-center gap-2 text-foreground">
             <select
               className={cn(
-                "rounded-[2px] border border-border bg-background px-2 text-sm outline-none",
+                "rounded-[6px] border border-border bg-background px-2 text-sm outline-none",
                 size === "sm" ? "h-6" : "h-8",
                 "focus-visible:ring-2 focus-visible:ring-primary/40"
               )}
@@ -352,7 +352,7 @@ const Pagination = React.forwardRef<HTMLElement, PaginationProps>(
                 }
               }}
               className={cn(
-                "w-12 rounded-[2px] border border-border bg-background px-2 text-center text-sm outline-none",
+                "w-12 rounded-[6px] border border-border bg-background px-2 text-center text-sm outline-none",
                 size === "sm" ? "h-6" : "h-8",
                 "focus-visible:ring-2 focus-visible:ring-primary/40"
               )}

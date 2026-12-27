@@ -16,7 +16,7 @@ import { Icon } from "./icon"
 
 const checkboxControlVariants = cva(
   [
-    "relative inline-flex size-4 shrink-0 items-center justify-center rounded-[2px] border",
+    "relative inline-flex size-4 shrink-0 items-center justify-center rounded-[4px] border",
     "transition-colors",
     "peer-focus-visible:ring-2 peer-focus-visible:ring-primary/40",
   ].join(" "),

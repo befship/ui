@@ -33,8 +33,8 @@ const cardVariants = cva(
         false: "",
       },
       type: {
-        default: "rounded-[2px]",
-        inner: "rounded-[2px]",
+        default: "rounded-[8px]",
+        inner: "rounded-[8px]",
       },
     },
     defaultVariants: {

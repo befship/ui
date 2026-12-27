@@ -68,8 +68,7 @@ const treeNodeVariants = cva(
     variants: {
       state: {
         default: "text-foreground hover:bg-muted",
-        /** Figma Selected=true fill #bae7ff, radius 2 */
-        selected: "rounded-sm bg-[#bae7ff] text-foreground font-medium",
+        selected: "rounded-[4px] bg-[#bae0ff] text-foreground font-medium",
         disabled: "cursor-not-allowed text-muted-foreground hover:bg-transparent",
       },
       directory: {

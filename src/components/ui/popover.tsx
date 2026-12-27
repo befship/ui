@@ -16,7 +16,7 @@ import { cn } from "@/lib/utils"
 
 const popoverContentVariants = cva(
   [
-    "z-50 w-auto max-w-[100vw] rounded-[2px] bg-white text-foreground",
+    "z-50 w-auto max-w-[100vw] rounded-[8px] bg-white text-foreground",
     "shadow-[0_3px_6px_-4px_rgba(0,0,0,0.12),0_6px_16px_0_rgba(0,0,0,0.08),0_9px_28px_8px_rgba(0,0,0,0.05)]",
     "outline-none",
     "data-[state=open]:animate-in data-[state=closed]:animate-out",
@@ -185,12 +185,12 @@ const Popover = ({
           }}
         >
           {title != null && title !== false && title !== "" ? (
-            <div className="border-b border-border px-4 py-4 text-[14px] font-medium leading-[22px] text-black/85">
+            <div className="border-b border-border px-4 py-4 text-[14px] font-medium leading-[22px] text-black/[0.88]">
               {title}
             </div>
           ) : null}
           {content != null ? (
-            <div className="px-4 py-3 text-[14px] leading-[22px] text-black/85">
+            <div className="px-4 py-3 text-[14px] leading-[22px] text-black/[0.88]">
               {content}
             </div>
           ) : null}

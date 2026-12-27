@@ -283,10 +283,10 @@ const Slider = React.forwardRef<
           <SliderPrimitive.Thumb
             key={i}
             className={cn(
-              "relative block size-[14px] rounded-full border-2 border-[#91d5ff] bg-white",
+              "relative block size-[14px] rounded-full border-2 border-[#91caff] bg-white",
               "shadow-none transition-shadow outline-none",
-              "hover:border-primary hover:shadow-[0_0_0_5px_rgba(24,144,255,0.12)]",
-              "focus-visible:border-primary focus-visible:shadow-[0_0_0_5px_rgba(24,144,255,0.2)]",
+              "hover:border-primary hover:shadow-[0_0_0_5px_rgba(22,119,255,0.2)]",
+              "focus-visible:border-primary focus-visible:shadow-[0_0_0_5px_rgba(22,119,255,0.2)]",
               "disabled:pointer-events-none"
             )}
             onMouseEnter={() => setHoveredThumb(i)}
@@ -298,7 +298,7 @@ const Slider = React.forwardRef<
               <span
                 className={cn(
                   "pointer-events-none absolute z-10 whitespace-nowrap",
-                  "rounded-[2px] bg-[rgba(0,0,0,0.75)] px-2 py-0.5 text-xs text-white",
+                  "rounded-[6px] bg-[rgba(0,0,0,0.75)] px-2 py-0.5 text-xs text-white",
                   vertical
                     ? "right-full bottom-1/2 mr-2 translate-y-1/2"
                     : "bottom-[calc(100%+8px)] left-1/2 -translate-x-1/2"

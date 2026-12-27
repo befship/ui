@@ -23,7 +23,7 @@ const listVariants = cva(
   {
     variants: {
       bordered: {
-        true: "rounded-[2px] border border-solid border-[#f0f0f0]",
+        true: "rounded-[8px] border border-solid border-[#f0f0f0]",
         false: "border-0",
       },
       size: {

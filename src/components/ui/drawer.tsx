@@ -229,7 +229,9 @@ const Drawer = ({
         placement === "left" || placement === "right"
           ? "flex-row"
           : "flex-col",
-        !open && !entered && destroyOnClose ? "pointer-events-none" : null
+        // Kept mounted after close (no destroyOnClose) — the transparent
+        // mask must not keep swallowing clicks on the page underneath.
+        !open && "pointer-events-none"
       )}
       style={{ zIndex }}
       aria-hidden={!open}
@@ -253,6 +255,7 @@ const Drawer = ({
         className={cn(
           drawerPanelVariants({ placement }),
           entered && open ? "translate-x-0 translate-y-0" : closedTransform[placement],
+          !open && "pointer-events-none",
           className
         )}
         style={sizeStyle}
@@ -278,7 +281,7 @@ const Drawer = ({
             {title != null && title !== false ? (
               <div
                 id="ui-drawer-title"
-                className="min-w-0 flex-1 truncate text-[16px] font-medium leading-6 text-black/85"
+                className="min-w-0 flex-1 truncate text-[16px] font-medium leading-6 text-black/[0.88]"
               >
                 {title}
               </div>
@@ -292,7 +295,7 @@ const Drawer = ({
         ) : null}
         <div
           className={cn(
-            "min-h-0 flex-1 overflow-auto px-6 py-6 text-[14px] leading-[22px] text-black/85",
+            "min-h-0 flex-1 overflow-auto px-6 py-6 text-[14px] leading-[22px] text-black/[0.88]",
             bodyClassName
           )}
         >

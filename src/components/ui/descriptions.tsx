@@ -247,7 +247,7 @@ const DescriptionsRoot = React.forwardRef<HTMLDivElement, DescriptionsProps>(
           )}
 
           {bordered ? (
-            <div className="overflow-x-auto rounded-sm border border-[#f0f0f0]">
+            <div className="overflow-x-auto rounded-[8px] border border-[#f0f0f0]">
               {/*
                 Use table-auto (not fixed): with column=3 → 6 cells, table-fixed +
                 w-[1%] labels crush nowrap text so it paints over neighboring values.

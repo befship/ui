@@ -46,17 +46,17 @@ const radioButtonVariants = cva(
   [
     "relative inline-flex items-center justify-center border border-border bg-background text-sm leading-[22px] text-foreground",
     "transition-colors outline-none",
-    "hover:text-primary hover:border-primary",
-    "focus-visible:z-10 focus-visible:border-primary focus-visible:shadow-[0_0_0_2px_rgba(24,144,255,0.2)]",
+    "hover:text-primary-hover hover:border-primary-hover",
+    "focus-visible:z-10 focus-visible:border-primary focus-visible:shadow-[0_0_0_2px_rgba(5,145,255,0.1)]",
     "disabled:pointer-events-none disabled:bg-muted disabled:text-muted-foreground disabled:border-border",
-    "first:rounded-l-[2px] last:rounded-r-[2px] -ml-px first:ml-0",
+    "first:rounded-l-[6px] last:rounded-r-[6px] -ml-px first:ml-0",
   ].join(" "),
   {
     variants: {
       size: {
-        sm: "h-6 px-2",
-        default: "h-8 px-4",
-        lg: "h-10 px-4 text-base leading-6",
+        sm: "h-6 px-2 first:rounded-l-[4px] last:rounded-r-[4px]",
+        default: "h-8 px-[15px]",
+        lg: "h-10 px-[15px] text-base leading-6 first:rounded-l-[8px] last:rounded-r-[8px]",
       },
       checked: {
         true: "z-[1] border-primary text-primary",

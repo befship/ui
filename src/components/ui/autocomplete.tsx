@@ -15,19 +15,19 @@ import { cn } from "@/lib/utils"
 
 const autoCompleteInputVariants = cva(
   [
-    "flex h-8 w-full min-w-0 rounded-[2px] border border-border bg-background px-3 text-sm leading-[22px] text-foreground",
+    "flex h-8 w-full min-w-0 rounded-[6px] border border-border bg-background px-[11px] text-sm leading-[22px] text-foreground",
     "placeholder:text-muted-foreground",
     "transition-colors outline-none",
-    "hover:border-primary",
-    "focus:border-primary focus:shadow-[0_0_0_2px_rgba(24,144,255,0.2)]",
+    "hover:border-primary-hover",
+    "focus:border-primary focus:shadow-[0_0_0_2px_rgba(5,145,255,0.1)]",
     "disabled:pointer-events-none disabled:bg-muted disabled:text-muted-foreground disabled:border-border",
   ].join(" "),
   {
     variants: {
       size: {
-        sm: "h-6 px-2 text-sm",
-        default: "h-8 px-3",
-        lg: "h-10 px-3 text-base leading-6",
+        sm: "h-6 rounded-[4px] px-[7px] text-sm",
+        default: "h-8 px-[11px]",
+        lg: "h-10 rounded-[8px] px-[11px] text-base leading-6",
       },
     },
     defaultVariants: { size: "default" },
@@ -36,7 +36,7 @@ const autoCompleteInputVariants = cva(
 
 const autoCompletePanelVariants = cva(
   [
-    "z-50 max-h-64 min-w-[var(--radix-popover-trigger-width)] overflow-auto rounded-[2px] bg-background py-1",
+    "z-50 max-h-64 min-w-[var(--radix-popover-trigger-width)] overflow-auto rounded-[8px] bg-background py-1",
     "shadow-[0_3px_6px_-4px_rgba(0,0,0,0.12),0_6px_16px_0_rgba(0,0,0,0.08),0_9px_28px_8px_rgba(0,0,0,0.05)]",
   ].join(" ")
 )

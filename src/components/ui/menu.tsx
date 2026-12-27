@@ -42,7 +42,7 @@ const menuVariants = cva("m-0 list-none p-0 text-sm leading-[22px]", {
 
 const menuItemVariants = cva(
   [
-    "relative flex cursor-pointer select-none items-center gap-2.5 outline-none transition-colors",
+    "relative flex cursor-pointer select-none items-center gap-2.5 rounded-[8px] outline-none transition-colors",
     "[&_svg]:size-[14px] [&_svg]:shrink-0",
   ].join(" "),
   {
@@ -53,7 +53,7 @@ const menuItemVariants = cva(
         horizontal: "h-[46px] px-5",
       },
       theme: {
-        light: "text-foreground hover:text-primary",
+        light: "text-foreground hover:bg-black/[0.06]",
         dark: "text-[rgba(255,255,255,0.65)] hover:text-white",
       },
       selected: {
@@ -80,12 +80,6 @@ const menuItemVariants = cva(
         theme: "dark",
         selected: true,
         class: "bg-primary text-white",
-      },
-      {
-        mode: "inline",
-        selected: true,
-        theme: "light",
-        class: "after:absolute after:inset-y-0 after:right-0 after:w-0.5 after:bg-primary",
       },
       { level: 2, mode: "inline", class: "pl-12" },
       { level: 3, mode: "inline", class: "pl-16" },
@@ -258,7 +252,7 @@ function SubMenu({
             "m-0 list-none p-0",
             isPopup
               ? cn(
-                  "absolute z-50 min-w-[160px] rounded-[2px] py-1",
+                  "absolute z-50 min-w-[160px] rounded-[8px] py-1",
                   "shadow-[0_3px_6px_-4px_rgba(0,0,0,0.12),0_6px_16px_0_rgba(0,0,0,0.08),0_9px_28px_8px_rgba(0,0,0,0.05)]",
                   theme === "dark" ? "bg-layout-sider" : "bg-background",
                   mode === "horizontal" ? "left-0 top-full mt-0.5" : "left-full top-0 ml-1"

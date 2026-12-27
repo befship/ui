@@ -50,7 +50,7 @@ const STATUS_ICON: Record<
 > = {
   success: { name: "check-circle", color: "#52c41a", theme: "filled" },
   error: { name: "close-circle", color: "#ff4d4f", theme: "filled" },
-  info: { name: "exclamation-circle", color: "#1890ff", theme: "filled" },
+  info: { name: "exclamation-circle", color: "#1677ff", theme: "filled" },
   warning: { name: "warning", color: "#ffc53d", theme: "filled" },
 }
 
@@ -75,10 +75,10 @@ function Exception403({ className }: { className?: string }) {
         strokeWidth="6"
         strokeLinecap="round"
       />
-      <circle cx="168" cy="88" r="28" fill="#1890ff" opacity="0.15" />
+      <circle cx="168" cy="88" r="28" fill="#1677ff" opacity="0.15" />
       <path
         d="M158 88h20M168 78v20"
-        stroke="#1890ff"
+        stroke="#1677ff"
         strokeWidth="4"
         strokeLinecap="round"
       />
@@ -107,7 +107,7 @@ function Exception404({ className }: { className?: string }) {
         textAnchor="middle"
         fontSize="36"
         fontFamily="sans-serif"
-        fill="#1890ff"
+        fill="#1677ff"
       >
         404
       </text>
@@ -194,7 +194,7 @@ const Result = React.forwardRef<HTMLDivElement, ResultProps>(
           {icon != null ? icon : <DefaultIcon status={resolvedStatus} />}
         </div>
         {title != null ? (
-          <div className="text-2xl leading-8 font-normal text-black/85">
+          <div className="text-2xl leading-8 font-normal text-black/[0.88]">
             {title}
           </div>
         ) : null}

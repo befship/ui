@@ -18,19 +18,19 @@ import { Icon } from "./icon"
 
 const selectTriggerVariants = cva(
   [
-    "relative flex w-full min-w-0 cursor-pointer items-center justify-between gap-2 rounded-[2px] border border-border bg-background text-sm leading-[22px]",
+    "relative flex w-full min-w-0 cursor-pointer items-center justify-between gap-2 rounded-[6px] border border-border bg-background text-sm leading-[22px]",
     "transition-colors outline-none",
-    "hover:border-primary",
-    "focus-within:border-primary focus-within:shadow-[0_0_0_2px_rgba(24,144,255,0.2)]",
+    "hover:border-primary-hover",
+    "focus-within:border-primary focus-within:shadow-[0_0_0_2px_rgba(5,145,255,0.1)]",
     "disabled:pointer-events-none disabled:cursor-not-allowed disabled:bg-muted disabled:text-muted-foreground",
-    "data-[state=open]:border-primary data-[state=open]:shadow-[0_0_0_2px_rgba(24,144,255,0.2)]",
+    "data-[state=open]:border-primary data-[state=open]:shadow-[0_0_0_2px_rgba(5,145,255,0.1)]",
   ].join(" "),
   {
     variants: {
       size: {
-        sm: "min-h-6 px-2",
-        default: "min-h-8 px-3",
-        lg: "min-h-10 px-3 text-base leading-6",
+        sm: "min-h-6 rounded-[4px] px-[7px]",
+        default: "min-h-8 px-[11px]",
+        lg: "min-h-10 rounded-[8px] px-[11px] text-base leading-6",
       },
       filled: {
         true: "text-foreground",
@@ -68,7 +68,7 @@ const selectOptionVariants = cva(
 
 const selectTagVariants = cva(
   [
-    "inline-flex max-w-full items-center gap-1 rounded-[2px] bg-muted text-foreground",
+    "inline-flex max-w-full items-center gap-1 rounded-[4px] bg-muted text-foreground",
   ].join(" "),
   {
     variants: {
@@ -440,7 +440,7 @@ const Select = React.forwardRef<HTMLButtonElement, SelectProps>(
               if (showSearch) e.preventDefault()
             }}
             className={cn(
-              "z-50 max-h-64 min-w-[var(--radix-popover-trigger-width)] overflow-auto rounded-[2px] bg-background py-1",
+              "z-50 max-h-64 min-w-[var(--radix-popover-trigger-width)] overflow-auto rounded-[8px] bg-background py-1",
               "shadow-[0_3px_6px_-4px_rgba(0,0,0,0.12),0_6px_16px_0_rgba(0,0,0,0.08),0_9px_28px_8px_rgba(0,0,0,0.05)]",
               popupClassName
             )}

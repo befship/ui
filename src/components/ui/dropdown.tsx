@@ -18,7 +18,7 @@ import { Icon } from "./icon"
 
 const dropdownContentVariants = cva(
   [
-    "z-50 min-w-[118px] overflow-hidden rounded-[2px] bg-background py-1 text-sm text-foreground",
+    "z-50 min-w-[118px] overflow-hidden rounded-[8px] bg-background py-1 text-sm text-foreground",
     "shadow-[0_3px_6px_-4px_rgba(0,0,0,0.12),0_6px_16px_0_rgba(0,0,0,0.08),0_9px_28px_8px_rgba(0,0,0,0.05)]",
     "data-[state=open]:animate-in data-[state=closed]:animate-out",
     "data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0",

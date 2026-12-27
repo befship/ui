@@ -129,10 +129,10 @@ const cardTabVariants = cva(
         false: "",
       },
       position: {
-        top: "mb-[-1px] rounded-t-[2px] border-b-transparent",
-        bottom: "mt-[-1px] rounded-b-[2px] border-t-transparent",
-        left: "mr-[-1px] rounded-l-[2px] border-r-transparent",
-        right: "ml-[-1px] rounded-r-[2px] border-l-transparent",
+        top: "mb-[-1px] rounded-t-[8px] border-b-transparent",
+        bottom: "mt-[-1px] rounded-b-[8px] border-t-transparent",
+        left: "mr-[-1px] rounded-l-[8px] border-r-transparent",
+        right: "ml-[-1px] rounded-r-[8px] border-l-transparent",
       },
     },
     compoundVariants: [

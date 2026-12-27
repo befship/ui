@@ -39,7 +39,7 @@ const PRESET_COLORS: Record<
   default: {
     bg: lightPalette["gray-2"],
     border: lightPalette["gray-5"],
-    fg: "rgba(0,0,0,0.85)",
+    fg: "rgba(0,0,0,0.88)",
   },
   magenta: {
     bg: lightPalette["magenta-1"],
@@ -101,7 +101,7 @@ const PRESET_COLORS: Record<
 const tagVariants = cva(
   [
     "inline-flex max-w-full items-center gap-[3px] align-middle",
-    "h-[22px] rounded-[2px] border border-solid px-2 py-px",
+    "h-[22px] rounded-[4px] border border-solid px-2 py-px",
     "text-[12px] leading-5 font-normal whitespace-nowrap",
     "transition-colors",
   ].join(" "),
@@ -259,8 +259,8 @@ const CheckableTag = React.forwardRef<HTMLSpanElement, CheckableTagProps>(
           tagVariants(),
           "cursor-pointer select-none border-transparent",
           checked
-            ? "bg-[#1890ff] text-white hover:bg-[#40a9ff]"
-            : "bg-transparent text-black/85 hover:text-[#1890ff]",
+            ? "bg-[#1677ff] text-white hover:bg-[#4096ff]"
+            : "bg-transparent text-black/[0.88] hover:text-[#1677ff]",
           className
         )}
         style={style}

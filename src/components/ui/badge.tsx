@@ -24,7 +24,7 @@ const PRESET_COLORS: Record<string, string> = {
   orange: "#fa8c16",
   cyan: "#13c2c2",
   green: "#52c41a",
-  blue: "#1890ff",
+  blue: "#1677ff",
   purple: "#722ed1",
   geekblue: "#2f54eb",
   "geek blue": "#2f54eb",
@@ -33,7 +33,7 @@ const PRESET_COLORS: Record<string, string> = {
   gold: "#faad14",
   lime: "#a0d911",
   gray: "#d9d9d9",
-  processing: "#1890ff",
+  processing: "#1677ff",
 }
 
 export type BadgeStatus =
@@ -48,15 +48,15 @@ const STATUS_COLORS: Record<BadgeStatus, string> = {
   error: "#ff4d4f",
   default: "#d9d9d9",
   warning: "#faad14",
-  processing: "#1890ff",
+  processing: "#1677ff",
 }
 
 /** Count pill colors from Badge/Count Color axis */
 const COUNT_COLORS: Record<string, { bg: string; fg: string }> = {
   red: { bg: "#ff4d4f", fg: "#ffffff" },
   green: { bg: "#52c41a", fg: "#ffffff" },
-  blue: { bg: "#1890ff", fg: "#ffffff" },
-  "blue invert": { bg: "#e6f7ff", fg: "#1890ff" },
+  blue: { bg: "#1677ff", fg: "#ffffff" },
+  "blue invert": { bg: "#e6f4ff", fg: "#1677ff" },
   gray: { bg: "#f0f0f0", fg: "rgba(0,0,0,0.45)" },
 }
 
@@ -207,7 +207,7 @@ const BadgeRoot = React.forwardRef<HTMLSpanElement, BadgeProps>(
       return (
         <span
           ref={ref}
-          className={cn("inline-flex items-center gap-2 text-[14px] leading-[22px] text-black/85", className)}
+          className={cn("inline-flex items-center gap-2 text-[14px] leading-[22px] text-black/[0.88]", className)}
           style={style}
           {...props}
         >
@@ -311,7 +311,7 @@ const BadgeRoot = React.forwardRef<HTMLSpanElement, BadgeProps>(
         >
           {sup}
           {text != null ? (
-            <span className="ml-2 text-[14px] leading-[22px] text-black/85">
+            <span className="ml-2 text-[14px] leading-[22px] text-black/[0.88]">
               {text}
             </span>
           ) : null}
@@ -364,7 +364,7 @@ const BadgeRibbon = React.forwardRef<HTMLDivElement, BadgeRibbonProps>(
       color === "lime" ||
       (typeof color === "string" &&
         /^#(?:fadb14|faad14|a0d911)$/i.test(color))
-    const fg = isLight ? "rgba(0,0,0,0.85)" : "#ffffff"
+    const fg = isLight ? "rgba(0,0,0,0.88)" : "#ffffff"
     const isEnd = placement !== "start"
 
     return (

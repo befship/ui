@@ -25,7 +25,7 @@ export type NotificationPlacement =
 
 const TYPE_ICON: Record<NotificationType, { name: string; color: string }> = {
   success: { name: "check-circle", color: "#52c41a" },
-  info: { name: "info-circle", color: "#1890ff" },
+  info: { name: "info-circle", color: "#1677ff" },
   warning: { name: "exclamation-circle", color: "#faad14" },
   error: { name: "close-circle", color: "#ff4d4f" },
 }
@@ -33,7 +33,7 @@ const TYPE_ICON: Record<NotificationType, { name: string; color: string }> = {
 const notificationCardVariants = cva(
   [
     "pointer-events-auto relative box-border flex w-[384px] max-w-[calc(100vw-32px)] gap-3",
-    "rounded-[4px] bg-white px-6 py-4",
+    "rounded-[8px] bg-white px-6 py-4",
     "shadow-[0_3px_6px_-4px_rgba(0,0,0,0.12),0_6px_16px_0_rgba(0,0,0,0.08),0_9px_28px_8px_rgba(0,0,0,0.05)]",
   ].join(" ")
 )
@@ -141,12 +141,12 @@ function NoticeCard({
       {showIcon ? <NoticeIcon type={notice.type} icon={notice.icon} /> : null}
       <div className="min-w-0 flex-1 pr-5">
         {notice.message != null ? (
-          <div className="mb-1 text-[16px] leading-6 font-medium text-black/85">
+          <div className="mb-1 text-[16px] leading-6 font-medium text-black/[0.88]">
             {notice.message}
           </div>
         ) : null}
         {notice.description != null ? (
-          <div className="text-[14px] leading-[22px] text-black/65">
+          <div className="text-[14px] leading-[22px] text-black/[0.88]">
             {notice.description}
           </div>
         ) : null}
